@@ -1,0 +1,44 @@
+# Mesure du débit (Throughput) — Phase 1
+
+- **Date** : 2026-11-27
+- **Matériel** : NVIDIA GeForce RTX 3060 (12 Go VRAM, architecture Ampere sm_86), pilote `610.88`
+- **Logiciel** : Python `3.11.9`, PyTorch `2.14.1+cu130` (CUDA `13.0`, cuDNN `92400`), `NVlabs/stylegan2-ada-pytorch` (commit `d72cc7d`, code amont non modifié)
+
+## Protocole de mesure
+
+- **Aucun jeu de données téléchargé et aucun entraînement réel** : mesure réalisée sur des tenseurs aléatoires générés en mémoire GPU (`torch.randn` + étiquettes *one-hot* aléatoires sur 4 classes).
+- **Architecture testée** : StyleGAN2-ADA conditionnel officiel (`Generator`, `Discriminator`, `StyleGAN2Loss`, `AugmentPipe`) en configuration `auto` pour `64 × 64 px` sur 1 GPU :
+  - `img_resolution = 64`, `c_dim = 4`, `z_dim = 512`, `w_dim = 512`
+  - `channel_base = 16384` (`fmaps = 0.5`), `channel_max = 512`, `mapping_layers = 2`, `mbstd_group_size = 4`
+  - **Précision mixte activée** (`num_fp16_res = 4`, `conv_clamp = 256`, `cudnn.benchmark = True`)
+  - **Pipeline ADA actif** (`bgc` à probabilité `p = 0.5`)
+  - **Régularisation paresseuse incluse** : `Gmain` et `Dmain` à chaque itération, `Greg` (path length) toutes les 4 itérations, `Dreg` (R1) toutes les 16 itérations (gradients d'ordre 2 vérifiés sans erreur ni avertissement sur PyTorch 2.14).
+- **Implémentation des ops personnalisées (`upfirdn2d`, `bias_act`)** : **implémentation PyTorch de repli (`ref`)** du dépôt officiel, suite à l'échec de compilation CUDA dû à l'absence de compilateur C++ MSVC (`cl.exe`) sur la machine (voir `reports/decisions.md`, entrée D05).
+- **Chauffe & mesure** : 4 itérations de chauffe suivies de 32 itérations chronométrées avec synchronisation CUDA (`torch.cuda.synchronize()`).
+
+## Résultats mesurés
+
+| Batch size | Itérations mesurées | Images traitées | Durée mesurée | Vitesse (img/s) | Temps / kimg | **Débit (kimg/h)** | Pic VRAM allouée | Observations |
+| :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :--- |
+| **32** (`auto`) | 32 | 1 024 | 43,25 s | 23,67 img/s | 42,24 s/kimg | **85,23 kimg/h** | **6,01 Go** | Configuration optimale ; marge VRAM confortable |
+| 64 | 32 | 2 048 | 260,07 s | 7,87 img/s | 126,99 s/kimg | 28,35 kimg/h | 10,42 Go | Saturation VRAM (~11,8 Go utilisés avec WDDM) → paging lent |
+
+*Avertissements PyTorch pendant l'exécution : `0`.*
+
+## Calibration indicative du budget temps (à `batch_size = 32`, mode repli)
+
+Avec un débit mesuré de **85,2 kimg/h** en mode repli (`ref`), voici les durées brutes estimées par run complet (hors temps de calcul périodique des métriques FID/KID et sauvegarde des checkpoints horaires) :
+
+| Budget cible | Durée estimée (mode repli : ~85 kimg/h) | Ordre de grandeur attendu avec noyaux CUDA compilés (~2× à 3×) |
+| :---: | :---: | :---: |
+| 500 kimg | ~5,9 h | ~2,0 – 3,0 h |
+| 1 000 kimg | ~11,7 h | ~3,9 – 5,9 h |
+| 2 000 kimg | ~23,5 h | ~7,8 – 11,7 h |
+| 3 000 kimg | ~35,2 h | ~11,7 – 17,6 h |
+| 5 000 kimg | ~58,7 h | ~19,6 – 29,3 h |
+
+## Analyse pour la décision
+
+- **Point positif** : le dépôt officiel `NVlabs/stylegan2-ada-pytorch` tourne **sans modification et sans erreur** sur PyTorch `2.14.1+cu130` et RTX 3060 (y compris les gradients d'ordre 2 pour R1 et *path length* et la précision mixte FP16), avec `6,01 Go` de VRAM à `batch_size = 32`.
+- **Point de vigilance** : à **85,2 kimg/h** en mode repli, un run de 2 000 à 3 000 kimg demande **24 à 35 heures** par expérience (ce qui devient vite lourd lorsqu'on enchaîne Modèle A, Modèle B, ablations et éventuelles relances).
+- **Recommandation** : installer **Visual Studio Build Tools 2022 (C++)** afin de compiler les noyaux CUDA natifs (`upfirdn2d`, `bias_act`) et remesurer le débit avant de figer le budget définitif, sauf si la contrainte machine empêche cette installation (auquel cas le mode repli reste fonctionnel avec un budget calibré autour de 1 000–2 000 kimg).
