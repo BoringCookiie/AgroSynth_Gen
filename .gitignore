@@ -1,0 +1,39 @@
+# Environnements virtuels et Python
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.pytest_cache/
+.mypy_cache/
+
+# Données brutes et données traitées volumineuses (splits/ reste versionné)
+data/raw/*
+!data/raw/.gitkeep
+data/processed/*
+!data/processed/.gitkeep
+
+# Sorties d'expériences, logs et checkpoints
+experiments/*
+!experiments/.gitkeep
+runs/
+wandb/
+*.tfevents*
+
+# Poids de modèles et checkpoints
+*.pt
+*.pth
+*.pkl
+*.ckpt
+*.bin
+*.safetensors
+*.onnx
+
+# Fichiers temporaires, OS et IDE
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+*.log
+*.tmp

@@ -1,0 +1,8 @@
+name: agrosynth-gen
+channels:
+  - defaults
+dependencies:
+  - python=3.11.9
+  - pip
+  - pip:
+      # Les versions exactes seront épinglées après installation dans .venv

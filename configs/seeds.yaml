@@ -1,0 +1,24 @@
+# Graines aléatoires figées pour la reproductibilité d'AgroSynth Gen
+global_seed: 42
+
+# Déduplication, sous-échantillonnage (régime réduit) et découpage train/val/test
+data:
+  split_seed: 42
+  subsample_seed: 42
+
+# Générateur StyleGAN2-ADA (entraînement et échantillonnage)
+generator:
+  train_seed: 42
+  sample_seed: 42
+
+# Classifieur d'évaluation (minimum 3 graines indépendantes requis par le protocole)
+classifier:
+  seeds:
+    - 42
+    - 123
+    - 456
+
+# Rééchantillonnage statistique (IC 95 % par bootstrap)
+evaluation:
+  bootstrap_seed: 42
+  bootstrap_resamples: 1000
