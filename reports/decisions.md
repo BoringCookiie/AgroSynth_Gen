@@ -119,3 +119,34 @@ Ce document consigne toute décision technique, méthodologique ou architectural
 - **Mode effectif retenu (Option 1 — aucun mode hybride)** : **tout-`ref` par bascule homogène**. En mode `--allow-reference-fallback`, dès qu'au moins une op échoue, les **deux** ops (`upfirdn2d` et `bias_act`) basculent en `ref` afin de préserver la reproductibilité et d'éviter un régime hybride non mesuré.
 - **Transparence du reporting** : `src/utils/native_ops.py` et `scripts/check_native_ops.py` séparent désormais l'état **détecté** (`detected`, avant bascule) de l'état **effectif** (`effective`, après bascule homogène), et normalisent la casse des chemins par rapport à `build.ninja` (`ninja: no work to do.` vérifié sans recompilation).
 - **Validité du débit et du mode par défaut** : le débit de référence **`85,23 kimg/h`** (`batch_size = 32`, `64 × 64 px`, FP16) reste pleinement valide car il a été mesuré en **tout-`ref`** ; le mode CUDA natif reste **désactivé par défaut** tant que Smart App Control demeure sur `On`.
+
+---
+
+## [2026-12-01] D08 — Périmètre P1, déduplication, partitions figées et règles PlantDoc (Phase 2)
+
+- **Périmètre PlantVillage retenu (Option P1)** : restriction aux **`3 918` images** officiellement présentes dans `data/raw/plantvillage/leaf_grouping/leaf-map.json` (dépôt `spMohanty/PlantVillage-Dataset`, commit `7f7ecc7e1eaca78107e3affe7cb5abd9427e139a`) : `999` `healthy`, `999` `early_blight`, `920` `late_blight`, `1 000` `septoria_leaf_spot`.
+  - Les `2 353` images hors JSON (`GH_HL`, `GHLB2`, `JR_Sept.L.S`, `Keller.St_CG`, etc.) sont exclues et tracées dans `data/splits/plantvillage_excluded.csv` (`reason = hors_leaf_map_json`).
+  - **Justification** : assure `0 %` de singletons non tracés (`230–250` feuilles physiques officielles de 4 vues par classe) et élimine simultanément les `148` images à fond noir pur qui biaisaient exclusivement `Tomato___Late_blight` hors JSON. Limite documentée : échantillon non aléatoire issu des séries `RS_*` et `Matt.S_CG`.
+- **Déduplication & regroupement de partition (Option D2)** :
+  - **Déduplication** : `imagehash.phash` (64 bits), *Union-Find* à **`d ≤ 4`**, un représentant déterministe par groupe (`0` image supprimée sur P1).
+  - **Groupes de partition (intra-classe strict, aucune fusion entre classes)** : *Union-Find* combinant (1) les identifiants officiels `leaf-map.json`, (2) les surcharges déclaratives de `configs/groupings_overrides.yaml`, et (3) les paires intra-classe à **`pHash d ≤ 6`** (`2` fusions `pHash` : 1 en `late_blight`, 1 en `septoria_leaf_spot`).
+  - **Surcharge déclarée (`PV-SEPTORIA-87-88` dans `configs/groupings_overrides.yaml`)** : fusion explicite de `Tomato___Septoria_leaf_spot:::87.0` et `88.0` (`17e3282e-f327-4245-95b1-a4fee7b33838___Matt.S_CG 2619.JPG` et `a11dad0c-2ed0-4d57-bd0b-0b19a0d7f17c___Matt.S_CG 2622.JPG`), vrai doublon de même feuille physique à `d = 8` dû à une erreur de frontière dans `leaf-map.json`. Aucune fusion codée en dur dans `src/data/`.
+- **Tailles réelles des partitions PlantVillage (figées dans `data/splits/`)** :
+  - Stratification par classe et par **groupes entiers** (`split_seed = 42` dans `configs/seeds.yaml`), cible `38` groupes test / `12` groupes validation :
+    - `test.csv` : **616** images (`152` healthy, `152` early_blight, `156` late_blight, `156` septoria — écart de `+2` à `+6` sur la cible nominale `150` dû à la taille 4 ou 8 des groupes entiers).
+    - `val.csv` : **192** images (`48` par classe — écart de `-2` sur la cible nominale `50` pour `12` groupes de 4).
+    - `train_pool.csv` : **3 110** images (`799` healthy, `799` early_blight, `716` late_blight, `796` septoria).
+    - `train_reduced.csv` : **400** images (`100` par classe, tirées dans `train_pool` avec `subsample_seed = 42` — unique entrée réelle du générateur et du classifieur).
+- **Contrôle post-partition (partition finale)** :
+  - **Bloquant** : `0` paire intra-classe `d ≤ 6` à cheval, `0` groupe officiel à cheval, `0` surcharge à cheval (reproduit automatiquement dans `tests/test_splits.py`).
+  - **Informatif** : audit visuel exhaustif des **`88` paires intra-classe `d = 7–10` à cheval** (`9` à `d = 8`, `79` à `d = 10` ; grilles `reports/phash_threshold/final_d2_d7_10_page1.png` à `page8.png`) → **`88 / 88` feuilles physiques distinctes** (`0` vrai doublon).
+- **Règles PlantDoc (test externe pur — `data/splits/plantdoc_external.csv`)** :
+  - Périmètre `TRAIN + TEST` combinés (colonne `pd_split` conservée pour rapporter aussi `TEST` seul), après déduplication du nom partagé `early-blight-septoria-ls-fig-3.jpg` (copie `TEST` conservée).
+  - **H1 (`Tomato leaf`)** : seules les images pures (sans boîte de maladie) sont retenues (`12` images mixtes / `34` boîtes exclues).
+  - **Exclusions explicites** :
+    - `Basil%2Binfected%2Bby%2BTomato%2BSpotted%2BWilt%2BVirus.jpg` (`2` boîtes) : espèce non tomate (basilic TSWV) ; `mortgage-lifter-yellow-leaves-2.jpg` conservée après contrôle visuel (tomate saine dans les 7 boîtes).
+    - `3` paires de doublons exacts (`d = 0`) à labels contradictoires, **toutes copies exclues** (`6` images, `23` boîtes : `MPC105550...`, `b54d0e4002...`, `p1020084s.jpg` / `tomato_late-blight_04_zoom.jpg`).
+    - Proximité PlantVillage (`d ≤ 10`) : `3` images entières (`5008922249_880e15c21f.jpg`, `TomatoLateBlightTop.jpg`, `early-blight-or-target-spot-alternaria-solani-lesions-on-a-tomato-BY9J8R.jpg`) + `5` crops post-recadrage exclus (`0` paire PV ↔ PD à `d ≤ 10` vérifié en test).
+  - **Recadrage C1** : *clamping* aux bornes image, `min(w, h) ≥ 32 px` (`9` boîtes exclues), `max/min ≤ 3,0` (`10` boîtes exclues), `1` boîte invalide exclue ; carré centré étendu dans l'image sinon réflexion, redimensionnement **Lanczos `64 × 64 px`** dans `data/processed/plantdoc_c1_64/`.
+  - **Effectif final PlantDoc** : **`1 178` recadrages** (`350` healthy / `58` gr, `199` early_blight / `82` gr, `210` late_blight / `106` gr, `419` septoria / `142` gr ; `81` crops sur `TEST` seul).
+  - **Règle de bootstrap** : les doublons intra-PlantDoc de même label (`d ≤ 4`) partagent un `group_id` commun (`group_source = pHash`), et toutes les boîtes d'une même image partagent le même `group_id`. **Le bootstrap à 95 % s'effectue strictement par `group_id`, jamais par boîte.**
