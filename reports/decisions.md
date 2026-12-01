@@ -52,3 +52,28 @@ Ce document consigne toute décision technique, méthodologique ou architectural
 - **Correction proposée & statut** : **EN ATTENTE DE DÉCISION** avant la phase 2 :
   1. **Option A (recommandée)** : installer **Visual Studio Build Tools 2022** (*Desktop development with C++*), ajouter `cl.exe` au `PATH`, recompiler `upfirdn2d` + `bias_act` et remesurer le débit (gain attendu : ×2 à ×3).
   2. **Option B (repli)** : conserver l'implémentation PyTorch de référence (`ref`) sans compiler de noyaux CUDA et calibrer le budget d'entraînement sur `~85 kimg/h`.
+
+---
+
+## [2026-12-01] D06 — Validation de l'Option A (A1 + A2) : mode CUDA natif retenu, débit et budget Modèle A
+
+- **Contexte** : Visual Studio Community 2026 (v18) est installé dans `C:\Program Files\Microsoft Visual Studio\18\Community\` avec deux toolsets MSVC (`14.52.37025` par défaut et `14.44.35207` / v143). Le code amont de `src/models/stylegan2ada/` (y compris `custom_ops.py`) n'a subi **aucune modification**.
+- **Historique des tentatives (log complet dans `reports/cuda_build_log.txt`)** :
+  1. **Essai par défaut (MSVC `14.52.37025`, `cl.exe 19.52.37029`)** : `cl.exe` compile les `.cpp`, mais `nvcc 13.2.51` (`cudafe++`) plante avec `0xC0000005 (ACCESS_VIOLATION)` sur `upfirdn2d.cu` et `bias_act.cu`.
+  2. **Tentative A1 (`vcvars64.bat -vcvars_ver=14.44`, `cl.exe 19.44.35230`, `nvcc 13.2.51`, `ninja 1.13.2`, cache `torch_extensions` nettoyé)** : compilation et édition de liens **100 % réussies** (`upfirdn2d_plugin.pyd` et `bias_act_plugin.pyd` générés dans `%LOCALAPPDATA%\torch_extensions\torch_extensions\Cache\py311_cu130\`), mais `importlib.import_module()` échoue ligne 111 de `custom_ops.py` sous PyTorch `2.14` (`load()` n'ajoute plus le dossier de build à `sys.path`).
+  3. **Tentative A2 (ajout des deux dossiers de cache `.pyd` à `sys.path` dans un script lanceur externe, sans recompilation ni modification du sous-module)** :
+     - **Étape 2 (chargement natif)** : **SUCCÈS** — `upfirdn2d._init() -> True` (`upfirdn2d_plugin.pyd`), `bias_act._init() -> True` (`bias_act_plugin.pyd`), `0` avertissement de repli.
+     - **Étape 3 (équivalence numérique FP32, graine fixée `42`, seuil `< 1e-4`)** : **SUCCÈS** — écart maximal global = **`1,526e-05`** (`upfirdn2d` forward `0,000e+00`, backward `9,537e-07` ; `bias_act` forward `0,000e+00`, backward x `1,192e-07`, backward b `1,526e-05`).
+     - **Étape 4 (remesure du débit à `64 × 64 px`, FP16, `batch_size = 32`, applications gourmandes fermées)** : **`154,72 kimg/h`** (`42,98 img/s`, `23,27 s/kimg`, pic VRAM `5,40 Go`, `0` avertissement), soit un gain réel de **×1,82 (+81,5 %)** par rapport au mode repli (`85,23 kimg/h`, `6,01 Go` VRAM).
+- **Note technique conservée** : dans `src/models/stylegan2ada/torch_utils/ops/upfirdn2d.py` (ligne 28), `_init()` omet d'affecter `_inited = True` en cas d'échec (sans impact en mode natif grâce au cache `_cached_plugins` de `custom_ops.py`, mais à garder en tête si le repli devait être réactivé).
+- **Mode retenu** : **Mode CUDA natif (Option A2)**, lancé systématiquement avec `call "C:\Program Files\Microsoft Visual Studio\18\Community\VC\Auxiliary\Build\vcvars64.bat" -vcvars_ver=14.44` et ajout des dossiers de cache `torch_extensions` à `sys.path` côté script lanceur externe. Le mode repli (`ref`, `85,23 kimg/h`) reste documenté comme solution de secours.
+- **Budget retenu / proposé pour le Modèle A (`64 × 64 px`, 4 classes × 100 images = 400 images réelles)** :
+  - **Budget de calibration** : **`200 à 400 kimg`** (~1,3 à 2,6 h en mode CUDA natif ; ~2,3 à 4,7 h en repli) pour valider la convergence initiale, la stabilité des pertes, la dynamique ADA (`p`) et la séparation visuelle des 4 classes.
+  - **Budget final (plafond maximal)** : **`1 500 à 2 000 kimg`** (~9,7 à 12,9 h cumulées en mode CUDA natif ; ~17,6 à 23,5 h en repli), soit `3 750` à `5 000` passages sur les 400 images réelles — compromis réaliste limitant la mémorisation en régime *few-shot* tout en permettant des comparaisons à budget identique (Modèle A, Modèle B, ablations) avant le jalon de fin de S4.
+  - **Fréquence des checkpoints (≥ 1/heure)** : sauvegarde complète (`G`, `D`, `G_ema`, optimiseurs, état ADA, grilles) tous les **`100 kimg`** (~39 min en mode CUDA natif, ou déclencheur horaire explicite `≤ 45 min`), et tous les **`40 à 50 kimg`** (~28 à 35 min) en cas de bascule sur le mode repli.
+  - **Critères d'arrêt anticipé** :
+    1. Stagnation ou dégradation monotone du KID/FID (évalué strictement hors jeu de test sanctuarisé) sur 3 points d'évaluation consécutifs ;
+    2. Divergence numérique (`NaN`/`Inf`) ou *mode collapse* visible sur les grilles conditionnelles ;
+    3. Saturation prolongée de la probabilité ADA (`p ≥ 0,85`) accompagnée d'une perte de diversité ;
+    4. Chute anormale de la distance perceptuelle au plus proche voisin dans le *train* (indice de mémorisation / recopie) ;
+    5. Sélection systématique du **meilleur checkpoint intermédiaire** (hors jeu de test sanctuarisé), jamais aveuglément du dernier.
