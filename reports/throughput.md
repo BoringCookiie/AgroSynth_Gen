@@ -37,11 +37,13 @@ Avec un débit mesuré de **85,2 kimg/h** en mode repli (`ref`), voici les duré
 | 3 000 kimg | ~35,2 h | ~11,7 – 17,6 h |
 | 5 000 kimg | ~58,7 h | ~19,6 – 29,3 h |
 
-## Analyse pour la décision
+## Analyse pour la décision *(dépassée — remplacée par D06 et D07)*
+
+> **Note (2026-12-01)** : cette section initiale est **dépassée**. La recommandation d'installer Visual Studio Build Tools 2022 a été remplacée par les décisions **D06** (compilation avec MSVC 18 / v143 et mesure CUDA native ci-dessous) puis **D07** (mode effectif retenu : repli homogène tout-`ref` à `85,23 kimg/h` sous Smart App Control).
 
 - **Point positif** : le dépôt officiel `NVlabs/stylegan2-ada-pytorch` tourne **sans modification et sans erreur** sur PyTorch `2.14.1+cu130` et RTX 3060 (y compris les gradients d'ordre 2 pour R1 et *path length* et la précision mixte FP16), avec `6,01 Go` de VRAM à `batch_size = 32`.
 - **Point de vigilance** : à **85,2 kimg/h** en mode repli, un run de 2 000 à 3 000 kimg demande **24 à 35 heures** par expérience (ce qui devient vite lourd lorsqu'on enchaîne Modèle A, Modèle B, ablations et éventuelles relances).
-- **Recommandation** : installer **Visual Studio Build Tools 2022 (C++)** afin de compiler les noyaux CUDA natifs (`upfirdn2d`, `bias_act`) et remesurer le débit avant de figer le budget définitif, sauf si la contrainte machine empêche cette installation (auquel cas le mode repli reste fonctionnel avec un budget calibré autour de 1 000–2 000 kimg).
+- **Recommandation *(dépassée)*** : installer **Visual Studio Build Tools 2022 (C++)** afin de compiler les noyaux CUDA natifs (`upfirdn2d`, `bias_act`) et remesurer le débit avant de figer le budget définitif, sauf si la contrainte machine empêche cette installation (auquel cas le mode repli reste fonctionnel avec un budget calibré autour de 1 000–2 000 kimg).
 
 ---
 

@@ -57,6 +57,8 @@ Ce document consigne toute décision technique, méthodologique ou architectural
 
 ## [2026-12-01] D06 — Validation de l'Option A (A1 + A2) : mode CUDA natif retenu, débit et budget Modèle A
 
+> **Statut** : Partiellement remplacée par D07 : le mode effectif retenu est le repli `ref`. Les mesures CUDA natives restent valides et documentées.
+
 - **Contexte** : Visual Studio Community 2026 (v18) est installé dans `C:\Program Files\Microsoft Visual Studio\18\Community\` avec deux toolsets MSVC (`14.52.37025` par défaut et `14.44.35207` / v143). Le code amont de `src/models/stylegan2ada/` (y compris `custom_ops.py`) n'a subi **aucune modification**.
 - **Historique des tentatives (log complet dans `reports/cuda_build_log.txt`)** :
   1. **Essai par défaut (MSVC `14.52.37025`, `cl.exe 19.52.37029`)** : `cl.exe` compile les `.cpp`, mais `nvcc 13.2.51` (`cudafe++`) plante avec `0xC0000005 (ACCESS_VIOLATION)` sur `upfirdn2d.cu` et `bias_act.cu`.
@@ -82,10 +84,14 @@ Ce document consigne toute décision technique, méthodologique ou architectural
 
 ## [2026-12-01] D07 — Acte du mode repli explicite (`ref`) sous Smart App Control et validation du garde-fou
 
-- **Constat de sécurité (bloquant pour le mode natif)** : **Windows Smart App Control est activé (`On`)** sur la machine et bloque le chargement des extensions `.pyd` compilées localement non signées (`ImportError: DLL load failed while importing upfirdn2d_plugin: An Application Control policy has blocked this file`).
+- **Constat de sécurité (bloquant pour le mode natif complet)** : **Windows Smart App Control est activé (`On`)** sur la machine et bloque le chargement de `upfirdn2d_plugin.pyd` (binaire recompilé, non signé : `ImportError: DLL load failed while importing upfirdn2d_plugin: An Application Control policy has blocked this file`). En revanche, `bias_act_plugin.pyd`, déjà présent dans le cache, se charge normalement (`_init() -> True`, `0` avertissement). Tous les `.pyd` ne sont donc pas bloqués, mais l'échec sur `upfirdn2d` empêche un fonctionnement CUDA natif complet.
 - **Décision validée** :
   1. **Ne pas désactiver Smart App Control** et ne modifier ni `src/models/stylegan2ada/` ni `custom_ops.py`.
-  2. **Mode opérationnel retenu** : **repli PyTorch de référence (`ref`)**, mesuré à **`85,23 kimg/h`** (`batch_size = 32`, `64 × 64 px`, précision mixte FP16, `6,01 Go` VRAM), activé **uniquement de façon explicite** via l'option CLI `--allow-reference-fallback`.
+  2. **Mode opérationnel retenu (bascule homogène tout-`ref`, aucun mode hybride)** :
+     - `upfirdn2d` = `ref` (blocage Application Control) ;
+     - `bias_act` = `ref` (**forcé**, par repli homogène bien que `bias_act_plugin.pyd` soit chargeable).
+     - Activé **uniquement de façon explicite** via l'option CLI `--allow-reference-fallback`.
+     - Le débit de référence **`85,23 kimg/h`** (`batch_size = 32`, `64 × 64 px`, précision mixte FP16, `6,01 Go` VRAM) a été mesuré en **tout-`ref`** et reste donc la référence valide.
   3. **Conservation du chemin CUDA natif** : le chargeur natif (`src/utils/native_ops.py` + `configs/native_ops.yaml`) est conservé dans le code et documenté, mais **non utilisé / désactivé par défaut** tant que la politique de sécurité Windows ne change pas.
   4. **Garde-fou obligatoire (`src/utils/native_ops.py`)** :
      - Configuration externalisée dans `configs/native_ops.yaml` (racine du cache calculée dynamiquement depuis `%LOCALAPPDATA%`, `python_tag = py311`, `cuda_tag = cu130`, `allow_reference_fallback = false`, `reference_throughput_kimg_per_hour = 85.23`).
