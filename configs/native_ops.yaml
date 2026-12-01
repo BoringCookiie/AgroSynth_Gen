@@ -1,0 +1,25 @@
+# Configuration du chargement des plugins CUDA natifs StyleGAN2-ADA (D06, D07)
+# Si cache_root est null/vide, le chemin par défaut est calculé dynamiquement depuis :
+#   %LOCALAPPDATA%\torch_extensions\torch_extensions\Cache
+cache_root: null
+
+# Sous-dossier de cache généré par PyTorch cpp_extension : <python_tag>_<cuda_tag>
+python_tag: "py311"
+cuda_tag: "cu130"
+
+# Plugins CUDA natifs requis par StyleGAN2-ADA
+plugins:
+  - "upfirdn2d_plugin"
+  - "bias_act_plugin"
+
+# Chemin du sous-module StyleGAN2-ADA relatif à la racine du dépôt
+stylegan2ada_dir: "src/models/stylegan2ada"
+
+# Repli sur l'implémentation PyTorch de référence (désactivé par défaut — garde-fou D07)
+allow_reference_fallback: false
+reference_throughput_kimg_per_hour: 85.23
+
+# Outils MSVC utilisés lors de la compilation (documentation / référence de lancement)
+msvc:
+  vcvars64_path: "C:\\Program Files\\Microsoft Visual Studio\\18\\Community\\VC\\Auxiliary\\Build\\vcvars64.bat"
+  vcvars_ver: "14.44"

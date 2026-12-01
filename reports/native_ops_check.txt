@@ -1,0 +1,67 @@
+﻿=== VERIFICATION 1 : sans option (garde-fou actif, attendu code 1) ===
+EXIT_CODE: 1
+**********************************************************************
+** Visual Studio 2026 Developer Command Prompt v18.12.1
+** Copyright (c) 2026 Microsoft Corporation
+**********************************************************************
+[vcvarsall.bat] Environment initialized for: 'x64'
+=== AgroSynth Gen — Vérification des ops CUDA natives ===
+Date        : 2026-12-01T22:09:41
+Python      : 3.11.9 (tags/v3.11.9:de54cf5, Apr  2 2024, 10:12:12) [MSC v.1938 64 bit (AMD64)]
+PyTorch     : 2.14.1+cu130
+CUDA (torch): 13.0
+CUDA dispo  : True
+GPU         : NVIDIA GeForce RTX 3060 (sm_86, 12.00 Go VRAM)
+
+Configuration : C:\Users\aicha\Documents\01_Studies\projects\agroSynth\configs\native_ops.yaml
+Cache root    : C:\Users\aicha\AppData\Local\torch_extensions\torch_extensions\Cache
+Tag env       : py311_cu130
+Repli autorisé: False
+
+--- Présence des binaires compilés (.pyd) ---
+  - upfirdn2d_plugin: PRESENT (2765312 octets) -> C:\Users\aicha\AppData\Local\torch_extensions\torch_extensions\Cache\py311_cu130\upfirdn2d_plugin\upfirdn2d_plugin.pyd
+  - bias_act_plugin: PRESENT (694784 octets) -> C:\Users\aicha\AppData\Local\torch_extensions\torch_extensions\Cache\py311_cu130\bias_act_plugin\bias_act_plugin.pyd
+
+--- Résultat de ensure_native_ops() ---
+Setting up PyTorch plugin "upfirdn2d_plugin"... Failed!
+Setting up PyTorch plugin "bias_act_plugin"... Done.
+ERREUR : Échec du chargement CUDA natif : upfirdn2d: _init()=False, _plugin=None, fallback_warnings=1
+Arrêt par garde-fou (aucun repli silencieux autorisé).
+Vérifiez que la session a chargé `vcvars64.bat -vcvars_ver=14.44` et que les .pyd peuvent être chargés (Smart App Control), ou passez explicitement `--allow-reference-fallback` pour activer le mode repli documenté (D07).
+
+RESULTAT : ECHEC (code 1)
+
+========================================================================
+=== VERIFICATION 2 : avec --allow-reference-fallback (attendu code 0) ===
+EXIT_CODE: 0
+**********************************************************************
+** Visual Studio 2026 Developer Command Prompt v18.12.1
+** Copyright (c) 2026 Microsoft Corporation
+**********************************************************************
+[vcvarsall.bat] Environment initialized for: 'x64'
+=== AgroSynth Gen — Vérification des ops CUDA natives ===
+Date        : 2026-12-01T22:09:47
+Python      : 3.11.9 (tags/v3.11.9:de54cf5, Apr  2 2024, 10:12:12) [MSC v.1938 64 bit (AMD64)]
+PyTorch     : 2.14.1+cu130
+CUDA (torch): 13.0
+CUDA dispo  : True
+GPU         : NVIDIA GeForce RTX 3060 (sm_86, 12.00 Go VRAM)
+
+Configuration : C:\Users\aicha\Documents\01_Studies\projects\agroSynth\configs\native_ops.yaml
+Cache root    : C:\Users\aicha\AppData\Local\torch_extensions\torch_extensions\Cache
+Tag env       : py311_cu130
+Repli autorisé: True
+
+--- Présence des binaires compilés (.pyd) ---
+  - upfirdn2d_plugin: PRESENT (2765312 octets) -> C:\Users\aicha\AppData\Local\torch_extensions\torch_extensions\Cache\py311_cu130\upfirdn2d_plugin\upfirdn2d_plugin.pyd
+  - bias_act_plugin: PRESENT (694784 octets) -> C:\Users\aicha\AppData\Local\torch_extensions\torch_extensions\Cache\py311_cu130\bias_act_plugin\bias_act_plugin.pyd
+
+--- Résultat de ensure_native_ops() ---
+Setting up PyTorch plugin "upfirdn2d_plugin"... Failed!
+[WARNING] agrosynth.check_native_ops: MODE REPLI EXPLICITE (--allow-reference-fallback) : utilisation de l'implémentation PyTorch de référence (ref). Débit attendu : 85,23 kimg/h (batch_size=32, 64x64 px, FP16). Cause du repli : Échec du chargement CUDA natif : upfirdn2d: _init()=False, _plugin=None, fallback_warnings=1
+Setting up PyTorch plugin "bias_act_plugin"... Done.
+Mode actif : ref (fallback=True)
+  - upfirdn2d: _init()=False | _plugin=None
+  - bias_act: _init()=False | _plugin=None
+
+RESULTAT : OK avec repli explicite (--allow-reference-fallback, code 0)

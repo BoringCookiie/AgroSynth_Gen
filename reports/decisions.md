@@ -77,3 +77,30 @@ Ce document consigne toute décision technique, méthodologique ou architectural
     3. Saturation prolongée de la probabilité ADA (`p ≥ 0,85`) accompagnée d'une perte de diversité ;
     4. Chute anormale de la distance perceptuelle au plus proche voisin dans le *train* (indice de mémorisation / recopie) ;
     5. Sélection systématique du **meilleur checkpoint intermédiaire** (hors jeu de test sanctuarisé), jamais aveuglément du dernier.
+
+---
+
+## [2026-12-01] D07 — Acte du mode repli explicite (`ref`) sous Smart App Control et validation du garde-fou
+
+- **Constat de sécurité (bloquant pour le mode natif)** : **Windows Smart App Control est activé (`On`)** sur la machine et bloque le chargement des extensions `.pyd` compilées localement non signées (`ImportError: DLL load failed while importing upfirdn2d_plugin: An Application Control policy has blocked this file`).
+- **Décision validée** :
+  1. **Ne pas désactiver Smart App Control** et ne modifier ni `src/models/stylegan2ada/` ni `custom_ops.py`.
+  2. **Mode opérationnel retenu** : **repli PyTorch de référence (`ref`)**, mesuré à **`85,23 kimg/h`** (`batch_size = 32`, `64 × 64 px`, précision mixte FP16, `6,01 Go` VRAM), activé **uniquement de façon explicite** via l'option CLI `--allow-reference-fallback`.
+  3. **Conservation du chemin CUDA natif** : le chargeur natif (`src/utils/native_ops.py` + `configs/native_ops.yaml`) est conservé dans le code et documenté, mais **non utilisé / désactivé par défaut** tant que la politique de sécurité Windows ne change pas.
+  4. **Garde-fou obligatoire (`src/utils/native_ops.py`)** :
+     - Configuration externalisée dans `configs/native_ops.yaml` (racine du cache calculée dynamiquement depuis `%LOCALAPPDATA%`, `python_tag = py311`, `cuda_tag = cu130`, `allow_reference_fallback = false`, `reference_throughput_kimg_per_hour = 85.23`).
+     - Tout script d'entraînement ou de mesure doit appeler `ensure_native_ops()` avant de construire le modèle.
+     - **Sans `--allow-reference-fallback`** : arrêt immédiat avec `NativeOpsError` (code de sortie `1`, **aucun repli silencieux**).
+     - **Avec `--allow-reference-fallback`** : poursuite autorisée avec journalisation obligatoire d'un avertissement `MODE REPLI EXPLICITE` indiquant le débit attendu (`85,23 kimg/h`) et neutralisation en mémoire des tentatives répétées de recompilation (`upfirdn2d._inited = True`).
+  5. **Vérification & tests** : script CLI `scripts/check_native_ops.py` validé dans les deux modes (code `1` sans option, code `0` avec `--allow-reference-fallback`, sorties complètes archivées dans `reports/native_ops_check.txt`) et suite unitaire `tests/test_native_ops.py` verte sous `pytest`.
+- **Budget Modèle A recalibré sur le débit `ref` (`85,23 kimg/h`, `64 × 64 px`, 4 classes × 100 images = 400 images réelles)** :
+  - **Budget de calibration** : **`200 à 400 kimg`** (**~2,3 à 4,7 h**).
+  - **Plafond final** : **`1 500 à 2 000 kimg`** (**~17,6 à 23,5 h** cumulées, découpables en sessions grâce aux reprises sur checkpoint).
+  - **Fréquence des checkpoints (≥ 1/heure)** : sauvegarde complète (`G`, `D`, `G_ema`, optimiseurs, état ADA, grilles) tous les **`40 à 50 kimg`** (**toutes les ~28 à 35 min**, garantissant ≥ 1,7 checkpoint/heure).
+  - **Critères d'arrêt anticipé** (inchangés par rapport à D06) :
+    1. Stagnation ou dégradation monotone du KID/FID (évalué strictement hors jeu de test sanctuarisé) sur 3 évaluations consécutives ;
+    2. Divergence numérique (`NaN`/`Inf`) ou *mode collapse* visible sur les grilles conditionnelles ;
+    3. Saturation prolongée de la probabilité ADA (`p ≥ 0,85`) accompagnée d'une perte de diversité ;
+    4. Chute anormale de la distance perceptuelle au plus proche voisin dans le *train* (indice de mémorisation / recopie) ;
+    5. Sélection systématique du **meilleur checkpoint intermédiaire** (hors jeu de test sanctuarisé), jamais aveuglément du dernier.
+- **Point de propreté noté (non bloquant, non corrigé)** : sous Windows, `Path.resolve()` retourne une lettre de lecteur en majuscule (`C:\...`) alors que `build.ninja` initial (A1) enregistrait la minuscule (`c:\...`), ce qui déclenche une recompilation superflue en mode natif. Consigné pour propreté future ; sans effet sur le mode repli retenu.

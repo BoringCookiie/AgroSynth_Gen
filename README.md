@@ -45,6 +45,27 @@ Projet de recherche et d'ingénierie en IA générative visuelle visant à éval
 └── README.md
 ```
 
+## Procédure de lancement et garde-fou CUDA (D07)
+
+Sur ce poste Windows, **Smart App Control est activé (`On`)** et bloque le chargement des extensions `.pyd` compilées localement (non signées). Par décision validée (`reports/decisions.md`, entrée `D07`), la politique de sécurité Windows n'est pas modifiée :
+- **Mode opérationnel retenu** : **repli PyTorch explicite (`ref`, `85,23 kimg/h` à `64 × 64 px`, `batch_size = 32`, FP16)**, activé volontairement via `--allow-reference-fallback`.
+- **Mode CUDA natif** : conservé dans le code (`src/utils/native_ops.py`, `configs/native_ops.yaml`) et documenté, mais **désactivé par défaut** tant que la politique de sécurité ne change pas (le sous-module `src/models/stylegan2ada/` reste strictement intact).
+- **Garde-fou obligatoire** : tout script d'entraînement ou de mesure appelle `ensure_native_ops()` avant de construire le modèle. Sans `--allow-reference-fallback`, l'exécution s'arrête immédiatement en code `1` (aucun repli silencieux) ; avec `--allow-reference-fallback`, un avertissement `MODE REPLI EXPLICITE` indiquant le débit attendu est journalisé dans le run.
+
+1. **Vérifier le garde-fou (sans option → doit retourner code `1` si Smart App Control bloque les `.pyd`)** :
+   ```powershell
+   cmd /c 'set "PATH=%CD%\.venv\Scripts;%PATH%" && call "C:\Program Files\Microsoft Visual Studio\18\Community\VC\Auxiliary\Build\vcvars64.bat" -vcvars_ver=14.44 && .\.venv\Scripts\python.exe scripts\check_native_ops.py'
+   ```
+2. **Lancer la vérification en mode repli explicite retenu (`--allow-reference-fallback` → code `0`)** :
+   ```powershell
+   cmd /c 'set "PATH=%CD%\.venv\Scripts;%PATH%" && call "C:\Program Files\Microsoft Visual Studio\18\Community\VC\Auxiliary\Build\vcvars64.bat" -vcvars_ver=14.44 && .\.venv\Scripts\python.exe scripts\check_native_ops.py --allow-reference-fallback'
+   ```
+3. **Configuration** : les chemins du cache (`%LOCALAPPDATA%` par défaut), les tags (`py311`, `cu130`) et le débit de référence sont définis dans `configs/native_ops.yaml`.
+4. **Exécuter les tests unitaires** :
+   ```powershell
+   .\.venv\Scripts\python.exe -m pytest -v tests/
+   ```
+
 ## Journal des décisions
 
 Toutes les décisions techniques et scientifiques non triviales sont consignées dans `reports/decisions.md`.
