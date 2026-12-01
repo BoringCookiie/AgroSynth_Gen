@@ -137,6 +137,11 @@ Ce document consigne toute décision technique, méthodologique ou architectural
     - `val.csv` : **192** images (`48` par classe — écart de `-2` sur la cible nominale `50` pour `12` groupes de 4).
     - `train_pool.csv` : **3 110** images (`799` healthy, `799` early_blight, `716` late_blight, `796` septoria).
     - `train_reduced.csv` : **400** images (`100` par classe, tirées dans `train_pool` avec `subsample_seed = 42` — unique entrée réelle du générateur et du classifieur).
+- **Écart de taille de test** :
+  - Effectifs du split `test` PlantVillage : `healthy = 152`, `early_blight = 152`, `late_blight = 156`, `septoria_leaf_spot = 156` (38 groupes par classe).
+  - Cause : tailles multiples de 4 imposées par les groupes officiels de 4 vues par feuille physique (et présence d'un groupe fusionné de taille 8 en `late_blight` et `septoria_leaf_spot`).
+  - L'écart de `+6` par rapport à la cible nominale (`150`), soit `+1` au-delà de la tolérance initiale (`±5`) pour `late_blight` et `septoria_leaf_spot`, est explicitement accepté et documenté afin de préserver l'intégrité des groupes entiers.
+  - Validation : `48` images par classe (`12` groupes de 4), écart de `-2` par rapport à la cible nominale (`50`), accepté.
 - **Contrôle post-partition (partition finale)** :
   - **Bloquant** : `0` paire intra-classe `d ≤ 6` à cheval, `0` groupe officiel à cheval, `0` surcharge à cheval (reproduit automatiquement dans `tests/test_splits.py`).
   - **Informatif** : audit visuel exhaustif des **`88` paires intra-classe `d = 7–10` à cheval** (`9` à `d = 8`, `79` à `d = 10` ; grilles `reports/phash_threshold/final_d2_d7_10_page1.png` à `page8.png`) → **`88 / 88` feuilles physiques distinctes** (`0` vrai doublon).
