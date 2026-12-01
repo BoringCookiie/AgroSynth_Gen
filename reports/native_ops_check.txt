@@ -65,3 +65,92 @@ Mode actif : ref (fallback=True)
   - bias_act: _init()=False | _plugin=None
 
 RESULTAT : OK avec repli explicite (--allow-reference-fallback, code 0)
+
+========================================================================
+=== Diagnostic par op et bascule homogène ===
+
+--- Mode sans option (--verbose-ops, vérification ninja no work to do, attendu code 1) ---
+EXIT_CODE: 1
+**********************************************************************
+** Visual Studio 2026 Developer Command Prompt v18.12.1
+** Copyright (c) 2026 Microsoft Corporation
+**********************************************************************
+[vcvarsall.bat] Environment initialized for: 'x64'
+=== AgroSynth Gen — Vérification des ops CUDA natives ===
+Date        : 2026-12-01T22:18:21
+Python      : 3.11.9 (tags/v3.11.9:de54cf5, Apr  2 2024, 10:12:12) [MSC v.1938 64 bit (AMD64)]
+PyTorch     : 2.14.1+cu130
+CUDA (torch): 13.0
+CUDA dispo  : True
+GPU         : NVIDIA GeForce RTX 3060 (sm_86, 12.00 Go VRAM)
+
+Configuration : C:\Users\aicha\Documents\01_Studies\projects\agroSynth\configs\native_ops.yaml
+Cache root    : C:\Users\aicha\AppData\Local\torch_extensions\torch_extensions\Cache
+StyleGAN2-ADA : C:\Users\aicha\Documents\01_Studies\projects\agroSynth\src\models\stylegan2ada
+Tag env       : py311_cu130
+Repli autorisé: False
+
+--- Présence des binaires compilés (.pyd) ---
+  - upfirdn2d_plugin: PRESENT (2765312 octets) -> C:\Users\aicha\AppData\Local\torch_extensions\torch_extensions\Cache\py311_cu130\upfirdn2d_plugin\upfirdn2d_plugin.pyd
+  - bias_act_plugin: PRESENT (694784 octets) -> C:\Users\aicha\AppData\Local\torch_extensions\torch_extensions\Cache\py311_cu130\bias_act_plugin\bias_act_plugin.pyd
+
+--- Résultat de ensure_native_ops() ---
+Setting up PyTorch plugin "upfirdn2d_plugin"...
+ninja: no work to do.
+Setting up PyTorch plugin "bias_act_plugin"...
+ninja: no work to do.
+Done setting up PyTorch plugin "bias_act_plugin".
+
+--- État détecté (avant bascule) ---
+  - upfirdn2d: échec (ImportError: DLL load failed while importing upfirdn2d_plugin: An Application Control policy has blocked this file.) | _init()=False | warnings_repli=1
+  - bias_act: natif chargé (C:\Users\aicha\AppData\Local\torch_extensions\torch_extensions\Cache\py311_cu130\bias_act_plugin\bias_act_plugin.pyd) | _init()=True | warnings_repli=0
+
+--- État effectif (après garde-fou) ---
+  - Arrêt immédiat par garde-fou (aucun repli silencieux).
+
+ERREUR : Échec du chargement CUDA natif : upfirdn2d: _init()=False, _plugin=None, fallback_warnings=1 (ImportError: DLL load failed while importing upfirdn2d_plugin: An Application Control policy has blocked this file.)
+Arrêt par garde-fou (aucun repli silencieux autorisé).
+Vérifiez que la session a chargé `vcvars64.bat -vcvars_ver=14.44` et que les .pyd peuvent être chargés (Smart App Control), ou passez explicitement `--allow-reference-fallback` pour activer le mode repli homogène documenté (D07).
+
+RESULTAT : ECHEC (code 1)
+
+--- Mode avec --allow-reference-fallback (bascule homogène tout-ref, attendu code 0) ---
+EXIT_CODE: 0
+**********************************************************************
+** Visual Studio 2026 Developer Command Prompt v18.12.1
+** Copyright (c) 2026 Microsoft Corporation
+**********************************************************************
+[vcvarsall.bat] Environment initialized for: 'x64'
+=== AgroSynth Gen — Vérification des ops CUDA natives ===
+Date        : 2026-12-01T22:18:26
+Python      : 3.11.9 (tags/v3.11.9:de54cf5, Apr  2 2024, 10:12:12) [MSC v.1938 64 bit (AMD64)]
+PyTorch     : 2.14.1+cu130
+CUDA (torch): 13.0
+CUDA dispo  : True
+GPU         : NVIDIA GeForce RTX 3060 (sm_86, 12.00 Go VRAM)
+
+Configuration : C:\Users\aicha\Documents\01_Studies\projects\agroSynth\configs\native_ops.yaml
+Cache root    : C:\Users\aicha\AppData\Local\torch_extensions\torch_extensions\Cache
+StyleGAN2-ADA : C:\Users\aicha\Documents\01_Studies\projects\agroSynth\src\models\stylegan2ada
+Tag env       : py311_cu130
+Repli autorisé: True
+
+--- Présence des binaires compilés (.pyd) ---
+  - upfirdn2d_plugin: PRESENT (2765312 octets) -> C:\Users\aicha\AppData\Local\torch_extensions\torch_extensions\Cache\py311_cu130\upfirdn2d_plugin\upfirdn2d_plugin.pyd
+  - bias_act_plugin: PRESENT (694784 octets) -> C:\Users\aicha\AppData\Local\torch_extensions\torch_extensions\Cache\py311_cu130\bias_act_plugin\bias_act_plugin.pyd
+
+--- Résultat de ensure_native_ops() ---
+Setting up PyTorch plugin "upfirdn2d_plugin"... Failed!
+[WARNING] agrosynth.check_native_ops: MODE REPLI EXPLICITE (--allow-reference-fallback) : bascule homogène tout-en-ref (implémentation PyTorch de référence). Débit attendu : 85,23 kimg/h (batch_size=32, 64x64 px, FP16). Cause du repli : Échec du chargement CUDA natif : upfirdn2d: _init()=False, _plugin=None, fallback_warnings=1 (ImportError: DLL load failed while importing upfirdn2d_plugin: An Application Control policy has blocked this file.)
+Setting up PyTorch plugin "bias_act_plugin"... Done.
+
+--- État détecté (avant bascule) ---
+  - upfirdn2d: échec (ImportError: DLL load failed while importing upfirdn2d_plugin: An Application Control policy has blocked this file.) | _init()=False | warnings_repli=1
+  - bias_act: natif chargé (C:\Users\aicha\AppData\Local\torch_extensions\torch_extensions\Cache\py311_cu130\bias_act_plugin\bias_act_plugin.pyd) | _init()=True | warnings_repli=0
+
+--- État effectif (après garde-fou) ---
+  - upfirdn2d: ref (cause : ImportError: DLL load failed while importing upfirdn2d_plugin: An Application Control policy has blocked this file.)
+  - bias_act: ref (forcé, cause : repli homogène (au moins une autre op en échec))
+
+Mode actif : ref (fallback=True)
+RESULTAT : OK avec repli explicite homogène (--allow-reference-fallback, code 0)

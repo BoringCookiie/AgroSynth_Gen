@@ -16,6 +16,7 @@ import datetime
 import logging
 import sys
 from pathlib import Path
+from typing import Any
 
 import torch
 
@@ -38,7 +39,52 @@ def build_parser() -> argparse.ArgumentParser:
         description="Vérifie la disponibilité GPU et le chargement CUDA natif de StyleGAN2-ADA."
     )
     add_native_ops_cli_args(parser)
+    parser.add_argument(
+        "--verbose-ops",
+        action="store_true",
+        default=False,
+        help="Active custom_ops.verbosity='full' pour afficher la sortie ninja complète.",
+    )
     return parser
+
+
+def _print_detected_block(detected: dict[str, dict[str, Any]]) -> None:
+    print("\n--- État détecté (avant bascule) ---")
+    for op_name in ("upfirdn2d", "bias_act"):
+        info = detected.get(op_name)
+        if not info:
+            print(f"  - {op_name}: non évalué")
+            continue
+        status = info.get("status")
+        if status == "cuda":
+            print(
+                f"  - {op_name}: natif chargé ({info.get('pyd_path')}) | "
+                f"_init()={info.get('init')} | warnings_repli={info.get('fallback_warnings', 0)}"
+            )
+        elif status == "missing":
+            print(
+                f"  - {op_name}: absent ({info.get('error_summary')}) | "
+                f"_init()={info.get('init')} | warnings_repli={info.get('fallback_warnings', 0)}"
+            )
+        else:
+            err = info.get("error_summary") or "échec du chargement natif"
+            print(
+                f"  - {op_name}: échec ({err}) | "
+                f"_init()={info.get('init')} | warnings_repli={info.get('fallback_warnings', 0)}"
+            )
+
+
+def _print_effective_block(effective: dict[str, dict[str, Any]]) -> None:
+    print("\n--- État effectif (après garde-fou) ---")
+    for op_name in ("upfirdn2d", "bias_act"):
+        info = effective.get(op_name, {})
+        mode = info.get("mode", "inconnu")
+        if mode == "cuda":
+            print(f"  - {op_name}: cuda (natif : {info.get('pyd_path')})")
+        elif info.get("forced_ref"):
+            print(f"  - {op_name}: ref (forcé, cause : {info.get('reason')})")
+        else:
+            print(f"  - {op_name}: ref (cause : {info.get('reason')})")
 
 
 def main(argv: list[str] | None = None) -> int:
@@ -68,8 +114,17 @@ def main(argv: list[str] | None = None) -> int:
     plugin_dirs = resolve_plugin_dirs(cfg)
     pyd_status = check_pyd_presence(plugin_dirs)
 
+    if args.verbose_ops:
+        sg_str = str(cfg["stylegan2ada_dir"])
+        if sg_str not in sys.path:
+            sys.path.insert(0, sg_str)
+        from torch_utils import custom_ops  # type: ignore[import-not-found]
+
+        custom_ops.verbosity = "full"
+
     print(f"\nConfiguration : {cfg['config_path']}")
     print(f"Cache root    : {cfg['cache_root']}")
+    print(f"StyleGAN2-ADA : {cfg['stylegan2ada_dir']}")
     print(f"Tag env       : {cfg['python_tag']}_{cfg['cuda_tag']}")
     print(f"Repli autorisé: {args.allow_reference_fallback}")
 
@@ -90,22 +145,26 @@ def main(argv: list[str] | None = None) -> int:
             logger=logger,
         )
     except NativeOpsError as exc:
-        print(f"ERREUR : {exc}")
+        if exc.detected:
+            _print_detected_block(exc.detected)
+        print("\n--- État effectif (après garde-fou) ---")
+        print("  - Arrêt immédiat par garde-fou (aucun repli silencieux).")
+        print(f"\nERREUR : {exc}")
         print("\nRESULTAT : ECHEC (code 1)")
         return 1
 
-    print(f"Mode actif : {res['mode']} (fallback={res['fallback']})")
-    for op_name, op_info in res["ops"].items():
-        print(f"  - {op_name}: _init()={op_info['init']} | _plugin={op_info['plugin']!r}")
+    _print_detected_block(res["detected"])
+    _print_effective_block(res["effective"])
 
+    print(f"\nMode actif : {res['mode']} (fallback={res['fallback']})")
     if res["mode"] == "cuda" and cuda_ok:
-        print("\nRESULTAT : OK (mode CUDA natif actif, code 0)")
+        print("RESULTAT : OK (mode CUDA natif actif, code 0)")
         return 0
     if res["mode"] == "ref" and args.allow_reference_fallback:
-        print("\nRESULTAT : OK avec repli explicite (--allow-reference-fallback, code 0)")
+        print("RESULTAT : OK avec repli explicite homogène (--allow-reference-fallback, code 0)")
         return 0
 
-    print("\nRESULTAT : ECHEC (code 1)")
+    print("RESULTAT : ECHEC (code 1)")
     return 1
 
 

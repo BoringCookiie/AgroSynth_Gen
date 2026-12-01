@@ -104,3 +104,12 @@ Ce document consigne toute décision technique, méthodologique ou architectural
     4. Chute anormale de la distance perceptuelle au plus proche voisin dans le *train* (indice de mémorisation / recopie) ;
     5. Sélection systématique du **meilleur checkpoint intermédiaire** (hors jeu de test sanctuarisé), jamais aveuglément du dernier.
 - **Point de propreté noté (non bloquant, non corrigé)** : sous Windows, `Path.resolve()` retourne une lettre de lecteur en majuscule (`C:\...`) alors que `build.ninja` initial (A1) enregistrait la minuscule (`c:\...`), ce qui déclenche une recompilation superflue en mode natif. Consigné pour propreté future ; sans effet sur le mode repli retenu.
+
+### [2026-12-01] Complément D07 — Diagnostic par op et bascule homogène tout-en-`ref` (Option 1)
+
+- **État réel diagnostiqué par op** (processus unique sous `vcvars64.bat -vcvars_ver=14.44`) :
+  - `upfirdn2d` : **bloqué** (`_init() -> False`, `_plugin -> None`, `1` avertissement de repli : `ImportError: DLL load failed while importing upfirdn2d_plugin: An Application Control policy has blocked this file`) suite à la recompilation liée à la casse du lecteur (`C:\` vs `c:\`).
+  - `bias_act` : **natif chargé** (`_init() -> True`, `bias_act_plugin.pyd`, `0` avertissement).
+- **Mode effectif retenu (Option 1 — aucun mode hybride)** : **tout-`ref` par bascule homogène**. En mode `--allow-reference-fallback`, dès qu'au moins une op échoue, les **deux** ops (`upfirdn2d` et `bias_act`) basculent en `ref` afin de préserver la reproductibilité et d'éviter un régime hybride non mesuré.
+- **Transparence du reporting** : `src/utils/native_ops.py` et `scripts/check_native_ops.py` séparent désormais l'état **détecté** (`detected`, avant bascule) de l'état **effectif** (`effective`, après bascule homogène), et normalisent la casse des chemins par rapport à `build.ninja` (`ninja: no work to do.` vérifié sans recompilation).
+- **Validité du débit et du mode par défaut** : le débit de référence **`85,23 kimg/h`** (`batch_size = 32`, `64 × 64 px`, FP16) reste pleinement valide car il a été mesuré en **tout-`ref`** ; le mode CUDA natif reste **désactivé par défaut** tant que Smart App Control demeure sur `On`.
