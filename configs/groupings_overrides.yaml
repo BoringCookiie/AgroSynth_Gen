@@ -1,0 +1,19 @@
+# Surcharges explicites de regroupement de partition PlantVillage (D08 — Option D2)
+# Aucune fusion manuelle n'est codée en dur dans src/data/ : toute surcharge est déclarée ici.
+
+merges:
+  - id: "PV-SEPTORIA-87-88"
+    class: "septoria_leaf_spot"
+    official_group_ids:
+      - "Tomato___Septoria_leaf_spot:::87.0"
+      - "Tomato___Septoria_leaf_spot:::88.0"
+    images_concernees:
+      - path: "data/raw/plantvillage/raw/color/Tomato___Septoria_leaf_spot/17e3282e-f327-4245-95b1-a4fee7b33838___Matt.S_CG 2619.JPG"
+        dry_run_split: "test"
+      - path: "data/raw/plantvillage/raw/color/Tomato___Septoria_leaf_spot/a11dad0c-2ed0-4d57-bd0b-0b19a0d7f17c___Matt.S_CG 2622.JPG"
+        dry_run_split: "train_pool"
+    justification: >-
+      Vrai doublon de la même feuille physique détecté lors de l'audit visuel post-partition
+      (paire #4, distance pHash d = 8), dû à une erreur de frontière dans leaf-map.json
+      au commit 7f7ecc7e1eaca78107e3affe7cb5abd9427e139a.
+    effet: "Les deux groupes officiels sont fusionnés avant la partition."
