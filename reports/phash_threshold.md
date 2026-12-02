@@ -205,3 +205,46 @@ Attente de ta validation avant d'écrire `data/splits/*.csv` :
 | 9 | 8 | `septoria_leaf_spot` | `train_pool` ↔ `test` | `186.0` (`Matt.S_CG 7461`) ↔ `157.0` (`Matt.S_CG 6732`) | Feuilles différentes |
 
 *(Les 79 paires restantes à `d = 10`, #10 à #88 sur `final_d2_d7_10_page1.png` à `page8.png`, ont toutes été inspectées visuellement : `79 / 79` sont des feuilles physiques distinctes.)*
+
+---
+
+## 8. Audit post-partition sur la partition FINALE P1 v2 (5 classes, ajout TYLCV — D09)
+
+- **Date** : 2026-12-02
+- **Règle appliquée** : identique à la v1 (D08 / Option D2) étendue aux **5 classes** : périmètre P1 (`leaf-map.json` uniquement, `6 656` images retenues, `4 972` exclues dont `2 619` `UF.GRC_YLCV_Lab` pour TYLCV) ; déduplication `pHash d ≤ 4` intra-classe (`0` image supprimée dans P1) ; groupes de partition = `leaf-map.json` + surcharge déclarative `configs/groupings_overrides.yaml` (`PV-SEPTORIA-87-88`) + `pHash d ≤ 6` intra-classe (`9` fusions `pHash` au total dont `7` dans `tylcv`, plus `1` surcharge).
+- **Groupes par classe (avant partition)** :
+  - `healthy` : `250` groupes (`999` images ; tailles `{3: 1, 4: 249}`, `250` officiels)
+  - `early_blight` : `250` groupes (`999` images ; tailles `{3: 1, 4: 249}`, `250` officiels)
+  - `late_blight` : `229` groupes (`920` images ; tailles `{4: 228, 8: 1}`, `228` officiels + `1` `pHash`)
+  - `septoria_leaf_spot` : `248` groupes (`1 000` images ; tailles `{4: 246, 8: 2}`, `246` officiels + `1` `pHash` + `1` `surcharge`)
+  - `tylcv` : **`678` groupes** (`2 738` images ; `685` groupes officiels `leaf-map.json` ramenés à `678` après `7` fusions intra-classe `pHash d ≤ 6` ; tailles `{3: 2, 4: 669, 8: 7}`, `671` officiels + `7` `pHash`)
+- **Partition finale figée v2** (`test = 38` groupes, `val = 12` groupes, `train_pool = reste`, `train_reduced = 100`/classe = `500` images) :
+  - `healthy` : `test = 152` (38 gr), `val = 48` (12 gr), `train_pool = 799` (200 gr)
+  - `early_blight` : `test = 152` (38 gr), `val = 48` (12 gr), `train_pool = 799` (200 gr)
+  - `late_blight` : `test = 156` (38 gr), `val = 48` (12 gr), `train_pool = 716` (179 gr)
+  - `septoria_leaf_spot` : `test = 156` (38 gr), `val = 48` (12 gr), `train_pool = 796` (198 gr)
+  - `tylcv` : `test = 156` (38 gr), `val = 48` (12 gr), `train_pool = 2 534` (628 gr)
+- **Contrôle BLOQUANT** :
+  - Paires intra-classe `d ≤ 6` à cheval : **`0`**
+  - Groupes officiels `leaf-map.json` à cheval : **`0`**
+  - Groupes surchargés (`PV-SEPTORIA-87-88`) à cheval : **`0`**
+  - Images `UF.GRC_YLCV_Lab` hors P1 glissées dans les splits v2 : **`0`** (toutes les images `tylcv` retenues appartiennent aux séries officielles `YLCV_GCREC` et `YLCV_NREC`)
+- **Contrôle INFORMATIF (`d = 7–10` intra-classe à cheval)** : **`143` paires** au total (`16` à `d = 8`, `127` à `d = 10`, `0` à `d = 7` ou `9`), soit :
+  - **`88` paires** sur les 4 classes v1 (`early_blight` 16, `healthy` 23, `late_blight` 15, `septoria_leaf_spot` 34), strictement identiques à la section 7 (`88 / 88` feuilles physiques distinctes).
+  - **`55` nouvelles paires `tylcv`** (`7` à `d = 8` et `48` à `d = 10`), toutes inspectées visuellement sur les 5 grilles dédiées (`phash_threshold/final_v2_tylcv_d7_10_page1.png` à `page5.png`, également incluses dans `final_v2_d7_10_page1.png` à `page12.png`).
+  - **Verdict visuel exhaustif : `143 / 143` (`55 / 55` pour TYLCV) feuilles physiques distinctes — `0` vrai doublon à cheval, aucune surcharge supplémentaire nécessaire.**
+
+### Détail des 7 paires TYLCV à `d = 8` à cheval (page 1/5 de `final_v2_tylcv_d7_10`)
+
+| # (TYLCV) | `d` | Splits | Groupe A (`fichier`) ↔ Groupe B (`fichier`) | Verdict visuel |
+| :---: | :---: | :--- | :--- | :--- |
+| 1 | 8 | `train_pool` ↔ `test` | `499.0` (`YLCV_NREC 2244`) ↔ `220.0` (`YLCV_GCREC 2774`) | Feuilles différentes (sites et silhouettes distincts) |
+| 2 | 8 | `test` ↔ `train_pool` | `296.0` (`YLCV_GCREC 5244`) ↔ `664.0` (`YLCV_NREC 2908`) | Feuilles différentes (sites et lobes distincts) |
+| 3 | 8 | `train_pool` ↔ `test` | `176.0` (`YLCV_GCREC 2599`) ↔ `220.0` (`YLCV_GCREC 2775`) | Feuilles différentes (cloquage et pointe distincts) |
+| 4 | 8 | `val` ↔ `train_pool` | `321.0` (`YLCV_GCREC 5351`) ↔ `260.0` (`YLCV_GCREC 2934`) | Feuilles différentes (folioles basales distinctes) |
+| 5 | 8 | `test` ↔ `train_pool` | `125.0` (`YLCV_GCREC 2395`) ↔ `664.0` (`YLCV_NREC 2906`) | Feuilles différentes (sites et nervation distincts) |
+| 6 | 8 | `train_pool` ↔ `test` | `80.0` (`YLCV_GCREC 2214`) ↔ `666.0` (`YLCV_NREC 2914`) | Feuilles différentes (sites et lobes distincts) |
+| 7 | 8 | `test` ↔ `train_pool` | `516.0` (`YLCV_NREC 2315`) ↔ `278.0` (`YLCV_GCREC 5174`) | Feuilles différentes (sites et base foliaire distincts) |
+
+*(Les `48` paires TYLCV restantes à `d = 10`, #8 à #55 sur `final_v2_tylcv_d7_10_page1.png` à `page5.png`, ont toutes été inspectées visuellement, y compris la paire proche en numérotation #51 `113.0` `YLCV_GCREC 2346` ↔ `111.0` `YLCV_GCREC 2338` : `48 / 48` sont des feuilles physiques distinctes.)*
+

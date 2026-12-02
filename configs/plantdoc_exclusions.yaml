@@ -1,0 +1,29 @@
+# Exclusions déclaratives d'images PlantDoc (D08 et D09 — Phase 2 v2)
+# Aucune exclusion nominative n'est codée en dur dans src/data/prepare_data.py :
+# toute image PlantDoc exclue par règle éditoriale ou de qualité est déclarée ici.
+
+exclusions:
+  - filename: "tylcv-seminar-1-638.jpg"
+    class: "Tomato leaf yellow virus"
+    splits:
+      - "TRAIN"
+      - "TEST"
+    motif: "diapositive de présentation, fond noir, source non comparable"
+    decision: "exclue, en attente de confirmation de l'encadrante"
+    source_decision: "D09"
+
+  - filename: "glyphosate.jpg"
+    class: "Tomato leaf yellow virus"
+    splits:
+      - "TEST"
+    motif: "étiquette incertaine, confusion possible avec dégâts d'herbicide"
+    decision: "exclue, en attente de confirmation de l'encadrante"
+    source_decision: "D09"
+
+  - filename: "Basil%2Binfected%2Bby%2BTomato%2BSpotted%2BWilt%2BVirus.jpg"
+    class: "Tomato leaf"
+    splits:
+      - "TRAIN"
+    motif: "espèce non tomate (basilic infecté par Tomato Spotted Wilt Virus)"
+    decision: "exclue (validée D08)"
+    source_decision: "D08"

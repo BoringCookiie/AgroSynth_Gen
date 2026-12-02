@@ -60,3 +60,43 @@ Le dépôt contient `8 921` annotations (`8 469` TRAIN, `452` TEST) sur `29` cla
 | `Tomato leaf late blight` | 40 | 119 | 178 | 251 | 473 | 2 504 | 0 | 0 | 1 | 7 | 1 |
 | `Tomato Septoria leaf spot` | 16 | 64 | 94 | 174 | 325 | 1 556 | 2 | 3 | 18 | 43 | 4 |
 | **Total (1 267 boîtes)** | **16** | — | — | — | — | **2 504** | **5** | **10** | **48** | **100** | **11** |
+
+---
+
+## 4. Section v2 — Inventaire complémentaire TYLCV (`Tomato Yellow Leaf Curl Virus`)
+
+Ajout de la 5e classe (**TYLCV**, code interne `tylcv`) lors du passage de la phase 2 v1 (4 classes) à la v2 (5 classes), à partir des mêmes dépôts sources (`PlantVillage` commit `7f7ecc7e1eaca78107e3affe7cb5abd9427e139a` et `PlantDoc` commit `4730a23`).
+
+### 4.1. PlantVillage — `Tomato___Tomato_Yellow_Leaf_Curl_Virus`
+
+| Indicateur | Valeur | Détail |
+| :--- | :---: | :--- |
+| **Nombre total d'images** | **5 357** | 100 % `.JPG`, 100 % `256 × 256` px, RGB, **0** image corrompue |
+| **Doublons exacts (total / couverts)** | **0 / 0** | `0` doublon SHA-256 et `0` doublon pHash (`d = 0`) |
+| **Types de fonds (total 5 357)** | `5 316` gris/neutre (`99,2 %`) | **`0` fond noir (`0,0 %`)**, `41` coloré/autre |
+| **Couvertes par `leaf-map.json` (périmètre P1)** | **2 738 (`51,11 %`)** | **`685` groupes officiels** (`683` de taille 4, `2` de taille 3) ; fonds : `2 697` gris/neutre (`98,5 %`), `0` noir, `41` autre |
+| **Couvertes uniquement par radical (`.k`)** | **0 (`0,00 %`)** | Aucun multi-vues hors JSON |
+| **Singletons hors `leaf-map.json` (exclus P1)** | **2 619 (`48,89 %`)** | 100 % issus de la série `UF.GRC_YLCV_Lab` (numérotation séquentielle sans suffixe multi-vues, 100 % gris/neutre) |
+
+- **Vérification du critère de capacité P1** : la part de singletons hors JSON (`48,89 %`) ne déclenche pas d'arrêt car le périmètre P1 exclut systématiquement toute image hors `leaf-map.json`. Les **`685` groupes officiels (`2 738` images)** couvrent très largement les besoins de partition (`38` groupes test + `12` groupes validation = `50` groupes, laissant `~635` groupes / `~2 538` images dans `train_pool`, bien au-delà du minimum de `100` images).
+- **Traçabilité des exclusions** : les `2 619` images hors `leaf-map.json` seront listées individuellement dans `data/splits/v2/plantvillage_excluded.csv` avec le motif `outside_leaf_map_json`.
+
+### 4.2. PlantDoc — `Tomato leaf yellow virus`
+
+| Classe PlantDoc | Images uniques brutes (TRAIN / TEST) | Images distinctes après dédup fichier partagé | Boîtes brutes (TRAIN / TEST) | Résolutions images (W × H) | Types de fonds | Anomalies / recouvrement | Boîtes hors bornes / invalides |
+| :--- | :---: | :---: | :---: | :--- | :--- | :--- | :---: |
+| `Tomato leaf yellow virus` | **76** (70 / 6) | **75** (69 / 6) | **829** (787 / 42)<br>*(824 après dédup)* | W : `115..4320` (méd `638`)<br>H : `159..3405` (méd `512`) | **Naturel** : `72` (`96,0 %`), `2` blanc (`2,7 %`), `1` noir (`1,3 %`) | **0** image mixte (aucune boîte d'une autre classe) ; **1** fichier partagé `TRAIN`/`TEST` (`tylcv-seminar-1-638.jpg`) | `0 / 0` |
+
+#### Distribution des tailles de boîtes (`min(w, h)`) sur les `824` boîtes (après déduplication du fichier partagé)
+
+| Classe PlantDoc | `min` | `p10` | `p25` | Médiane | `p75` | `max` | `< 24 px` | `< 32 px` | `< 48 px` | `< 64 px` | Ratio `max/min > 3,0` | Boîtes C1 valides |
+| :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
+| `Tomato leaf yellow virus` | 10 | 28 | 40 | 65 | 110 | 958 | 40 | 121 | 275 | 403 | 5 | **700** (`74/75` images) |
+
+> **Remarque d'inventaire (PlantDoc TYLCV)** : forte densité de petites boîtes par image (médiane `65 px` contre `156–251 px` sur les 4 classes v1 ; moyenne ~11 boîtes/image), souvent sur plants complets en champ ou en serre ; `700` boîtes (`85,0 %`) passent les filtres C1 (`min(w,h) >= 32 px` et `ratio <= 3,0`).
+
+### 4.3. Planches de validation experte (étape 2)
+
+- PlantVillage (20 images aléatoires couvertes par `leaf-map.json`, `seed = 42`) : `reports/tylcv_expert_review.png`
+- PlantDoc (20 images aléatoires avec boîtes annotées et recadrage C1 `64 × 64`, `seed = 42`) : `reports/tylcv_expert_review_plantdoc.png`
+
