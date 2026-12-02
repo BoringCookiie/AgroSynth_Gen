@@ -1,15 +1,18 @@
-"""Préparation complète et reproductible des données Phase 2 (PlantVillage P1 + PlantDoc C1).
+"""Préparation complète et reproductible des données Phase 2 v2 (5 classes : PlantVillage P1 + PlantDoc C1).
 
-Respecte strictement D08 :
-- Périmètre PlantVillage P1 : uniquement les images couvertes par leaf-map.json (3 918 images).
-- Déduplication pHash d <= 4 (un représentant déterministe par groupe).
+Respecte strictement D08 et D09 :
+- 5 classes tomate : healthy, early_blight, late_blight, septoria_leaf_spot, tylcv.
+- Périmètre PlantVillage P1 : uniquement les images couvertes par leaf-map.json (6 656 images sur 5 classes).
+- Déduplication pHash d <= 4 intra-classe (un représentant déterministe par groupe).
 - Groupes de partition : leaf-map.json + configs/groupings_overrides.yaml + pHash d <= 6 intra-classe.
-- Aucune fusion inter-classes ; aucune fusion manuelle codée en dur.
-- Partition par groupes entiers (cible test ≈ 38 groupes, val ≈ 12 groupes, train_pool = reste).
-- Régime réduit : 100 images/classe tirées dans train_pool avec configs/seeds.yaml.
-- PlantDoc : H1 (images pures pour Tomato leaf), exclusion basilic, exclusion des 3 paires d=0
-  contradictoires (toutes copies), exclusion à d <= 10 de PlantVillage, group_id intra-PlantDoc,
-  recadrage C1 (clamping, min(w,h)>=32, max/min<=3.0, carré centré/réflexion, Lanczos 64x64).
+- Aucune fusion inter-classes ; aucune fusion ni exclusion nominative codée en dur.
+- Partition par groupes entiers (cible test = 38 groupes, val = 12 groupes, train_pool = reste).
+- Régime réduit : 100 images/classe tirées dans train_pool avec configs/seeds.yaml (500 images au total).
+- PlantDoc : exclusions déclaratives de configs/plantdoc_exclusions.yaml, règle H1 (images pures pour
+  Tomato leaf), exclusion des doublons d=0 à labels contradictoires (toutes copies), exclusion à d <= 10
+  de PlantVillage, group_id par image / quasi-doublon intra-PlantDoc, recadrage C1 (clamping, min(w,h)>=32,
+  max/min<=3.0, carré centré/réflexion, Lanczos 64x64).
+- Listes figées écrites dans data/splits/v2/ (v1 archivée intacte dans data/splits/v1/).
 """
 
 from __future__ import annotations
@@ -47,10 +50,11 @@ PV_ROOT = REPO_ROOT / "data" / "raw" / "plantvillage"
 PV_COLOR = PV_ROOT / "raw" / "color"
 LEAF_MAP_PATH = PV_ROOT / "leaf_grouping" / "leaf-map.json"
 PD_ROOT = REPO_ROOT / "data" / "raw" / "plantdoc"
-PD_CROP_OUT = REPO_ROOT / "data" / "processed" / "plantdoc_c1_64"
-SPLITS_DIR = REPO_ROOT / "data" / "splits"
+PD_CROP_OUT = REPO_ROOT / "data" / "processed" / "plantdoc_c1_64_v2"
+SPLITS_DIR = REPO_ROOT / "data" / "splits" / "v2"
 SEEDS_CONFIG = REPO_ROOT / "configs" / "seeds.yaml"
 OVERRIDES_CONFIG = REPO_ROOT / "configs" / "groupings_overrides.yaml"
+PD_EXCLUSIONS_CONFIG = REPO_ROOT / "configs" / "plantdoc_exclusions.yaml"
 AUDIT_GRID_DIR = REPO_ROOT / "reports" / "phash_threshold"
 
 PV_CLASSES = [
@@ -58,6 +62,7 @@ PV_CLASSES = [
     ("Tomato___Early_blight", "early_blight"),
     ("Tomato___Late_blight", "late_blight"),
     ("Tomato___Septoria_leaf_spot", "septoria_leaf_spot"),
+    ("Tomato___Tomato_Yellow_Leaf_Curl_Virus", "tylcv"),
 ]
 
 PD_CLASS_MAP = {
@@ -65,10 +70,7 @@ PD_CLASS_MAP = {
     "Tomato Early blight leaf": "early_blight",
     "Tomato leaf late blight": "late_blight",
     "Tomato Septoria leaf spot": "septoria_leaf_spot",
-}
-
-EXCLUDED_PD_NON_TOMATO = {
-    "Basil%2Binfected%2Bby%2BTomato%2BSpotted%2BWilt%2BVirus.jpg": "espece_non_tomate_basilic_tswv",
+    "Tomato leaf yellow virus": "tylcv",
 }
 
 TARGET_TEST_GROUPS = 38
@@ -79,6 +81,7 @@ PARTITION_PHASH_DIST = 6
 CROSS_DATASET_MAX_DIST = 10
 PD_MIN_SIDE = 32
 PD_MAX_ASPECT = 3.0
+PD_MIN_GROUPS_TYLCV = 20
 TARGET_SIZE = 64
 
 
@@ -196,7 +199,7 @@ def render_cross_split_grids(records: list[dict], pairs: list[tuple[int, int, in
             )
 
         fig.suptitle(
-            f"Partition FINALE P1 (D2) — Paires intra-classe d=7..10 à cheval (page {page+1}/{n_pages}, total={len(pairs)})",
+            f"Partition FINALE P1 v2 (5 classes) — Paires intra-classe d=7..10 à cheval (page {page+1}/{n_pages}, total={len(pairs)})",
             fontsize=11,
             fontweight="bold",
             y=0.995,
@@ -247,9 +250,12 @@ def build_plantvillage_p1(seeds_cfg: dict[str, Any], overrides_cfg: dict[str, An
                 "sha256": sha256_file(p),
             })
 
-    # 1. Déduplication pHash d <= 4 (un représentant déterministe par groupe)
+    # 1. Déduplication pHash d <= 4 intra-classe (un représentant déterministe par groupe)
     hashes_raw = np.array([r["phash_u64"] for r in p1_raw], dtype=np.uint64)
-    pairs_le4 = find_hamming_pairs(hashes_raw, max_dist=DEDUP_MAX_DIST)
+    pairs_le4 = [
+        p for p in find_hamming_pairs(hashes_raw, max_dist=DEDUP_MAX_DIST)
+        if p1_raw[p[0]]["class"] == p1_raw[p[1]]["class"]
+    ]
     uf_dedup = UnionFind(len(p1_raw))
     for i, j, _ in pairs_le4:
         uf_dedup.union(i, j)
@@ -449,6 +455,7 @@ def build_plantvillage_p1(seeds_cfg: dict[str, Any], overrides_cfg: dict[str, An
 def build_plantdoc_external(
     pv_all_hashes_u64: np.ndarray,
     pv_p1_hashes_u64: np.ndarray,
+    pd_exclusions_cfg: dict[str, Any],
     *,
     write_crops: bool = True,
 ) -> dict[str, Any]:
@@ -465,16 +472,19 @@ def build_plantdoc_external(
     sub = df[df["class"].isin(PD_CLASS_MAP.keys())].copy()
     exclusions_log: list[dict[str, Any]] = []
 
-    # 1. Exclusion espèce non tomate (basilic)
-    for fn, motif in EXCLUDED_PD_NON_TOMATO.items():
-        m = sub["filename"] == fn
+    # 1. Exclusions déclaratives lues depuis configs/plantdoc_exclusions.yaml (aucune codée en dur)
+    for entry in pd_exclusions_cfg.get("exclusions", []):
+        fn = entry["filename"]
+        splits_target = set(entry.get("splits", ["TRAIN", "TEST"]))
+        motif = entry.get("motif", "exclusion_declarative")
+        m = (sub["filename"] == fn) & (sub["pd_split"].isin(splits_target))
         if m.any():
             exclusions_log.append({
-                "filename": fn,
+                "filename": f"{fn} ({'+'.join(sorted(splits_target))})",
                 "n_boxes_raw": int(m.sum()),
-                "motif": motif,
+                "motif": f"exclusion_declarative_yaml: {motif}",
             })
-            sub = sub[~m]
+            sub = sub[~m].copy()
 
     # 2. Règle H1 : Tomato leaf uniquement sur images pures (aucune autre classe sur l'image)
     h1_excluded_imgs = set()
@@ -683,9 +693,9 @@ def build_plantdoc_external(
                 ch_u64 = int(ch_hex, 16)
                 img_crops_temp.append((b_i, b, crop_im, ch_u64, ch_hex))
 
-        # Vérifier cross-distance crop vs PV (P1 et all PV)
+        # Vérifier cross-distance crop vs PV (tout PV 5 classes, incluant P1)
         c_arr = np.array([x[3] for x in img_crops_temp], dtype=np.uint64)
-        cross_crop_pv = find_cross_hamming_pairs(pv_p1_hashes_u64, c_arr, max_dist=CROSS_DATASET_MAX_DIST)
+        cross_crop_pv = find_cross_hamming_pairs(pv_all_hashes_u64, c_arr, max_dist=CROSS_DATASET_MAX_DIST)
         bad_crop_indices = {j_c for _, j_c, _ in cross_crop_pv}
         if bad_crop_indices:
             crop_pv_excluded += len(bad_crop_indices)
@@ -718,7 +728,33 @@ def build_plantdoc_external(
                 "sha256": file_sha,
                 "pd_split": b["pd_split"],
                 "n_boxes": n_boxes_kept,
+                "_orig_filename": b["filename"],
             })
+
+    # Statistiques détaillées par classe et contrôle STOP (TYLCV >= 20 groupes)
+    per_class_stats: dict[str, dict[str, int]] = {}
+    for _, cls in PV_CLASSES:
+        rows_c = [r for r in crop_rows if r["class"] == cls]
+        imgs_c = {(r["pd_split"], r["_orig_filename"]) for r in rows_c}
+        test_rows_c = [r for r in rows_c if r["pd_split"] == "TEST"]
+        test_imgs_c = {(r["pd_split"], r["_orig_filename"]) for r in test_rows_c}
+        grps_c = {r["group_id"] for r in rows_c}
+        per_class_stats[cls] = {
+            "n_images": len(imgs_c),
+            "n_boxes_c1": len(rows_c),
+            "n_groups": len(grps_c),
+            "n_test_images": len(test_imgs_c),
+            "n_test_boxes": len(test_rows_c),
+        }
+
+    if per_class_stats["tylcv"]["n_groups"] < PD_MIN_GROUPS_TYLCV:
+        raise RuntimeError(
+            f"STOP : PlantDoc TYLCV n'a que {per_class_stats['tylcv']['n_groups']} groupes (< {PD_MIN_GROUPS_TYLCV})"
+        )
+
+    # Nettoyer le champ auxiliaire avant export
+    for r in crop_rows:
+        r.pop("_orig_filename", None)
 
     return {
         "crop_rows": crop_rows,
@@ -727,6 +763,7 @@ def build_plantdoc_external(
         "pv_leak_details": pv_leak_details,
         "geom_excluded": dict(geom_excluded),
         "crop_pv_excluded": crop_pv_excluded,
+        "per_class_stats": per_class_stats,
         "n_retained_images": len({(r["pd_split"], Path(r["path"]).name.rsplit("_b", 1)[0]) for r in crop_rows}),
         "n_groups": len({r["group_id"] for r in crop_rows}),
     }
@@ -779,18 +816,19 @@ def write_all_splits(pv_res: dict[str, Any], pd_res: dict[str, Any]) -> None:
 
 
 def main(argv: list[str] | None = None) -> int:
-    parser = argparse.ArgumentParser(description="Prépare les partitions figées P1 + PlantDoc C1 (Phase 2).")
+    parser = argparse.ArgumentParser(description="Prépare les partitions figées P1 v2 (5 classes) + PlantDoc C1.")
     parser.add_argument(
         "--audit-only",
         action="store_true",
-        help="Exécute la partition finale P1 et génère les grilles d=7..10 sans écrire data/splits/*.csv.",
+        help="Exécute la partition finale P1 v2, les grilles d=7..10 et l'audit PlantDoc sans écrire de CSV ni de crops.",
     )
     args = parser.parse_args(argv)
 
     seeds_cfg = load_yaml(SEEDS_CONFIG)
     overrides_cfg = load_yaml(OVERRIDES_CONFIG)
+    pd_exclusions_cfg = load_yaml(PD_EXCLUSIONS_CONFIG)
 
-    print("=== 1. Construction P1 PlantVillage (D2 : leaf-map + surcharges + pHash d<=6) ===", flush=True)
+    print("=== 1. Construction P1 PlantVillage v2 (5 classes : leaf-map + surcharges + pHash d<=6) ===", flush=True)
     pv_res = build_plantvillage_p1(seeds_cfg, overrides_cfg)
     print(f"Images P1 retenues : {len(pv_res['records'])} | exclues : {len(pv_res['excluded_rows'])}", flush=True)
     print(f"Surcharges appliquées : {pv_res['applied_overrides']}", flush=True)
@@ -807,39 +845,50 @@ def main(argv: list[str] | None = None) -> int:
         f"cross_off={len(pv_res['cross_off'])}, cross_override={len(pv_res['cross_override'])}",
         flush=True,
     )
-    print(f"Contrôle INFORMATIF : {len(pv_res['cross_7_10'])} paires intra-classe d=7..10 à cheval", flush=True)
-    for idx, (i, j, d, sa, sb) in enumerate(pv_res["cross_7_10"], 1):
+    cross_7_10 = pv_res["cross_7_10"]
+    by_cls_7_10 = Counter(pv_res["records"][i]["class"] for i, _, _, _, _ in cross_7_10)
+    by_dist_7_10 = Counter(d for _, _, d, _, _ in cross_7_10)
+    print(
+        f"Contrôle INFORMATIF : {len(cross_7_10)} paires intra-classe d=7..10 à cheval "
+        f"(par dist={dict(sorted(by_dist_7_10.items()))}, par classe={dict(by_cls_7_10)})",
+        flush=True,
+    )
+    for idx, (i, j, d, sa, sb) in enumerate(cross_7_10, 1):
         ra, rb = pv_res["records"][i], pv_res["records"][j]
-        if d <= 8:
+        if d <= 8 or ra["class"] == "tylcv":
             print(
-                f"  [d={d}] #{idx:2d}: {ra['class']} | {sa}<->{sb} | "
+                f"  [d={d}] #{idx:3d}: {ra['class']:20s} | {sa}<->{sb} | "
                 f"{ra['official_id'].split(':::')[-1]} ({ra['name']}) <-> "
                 f"{rb['official_id'].split(':::')[-1]} ({rb['name']})",
                 flush=True,
             )
 
-    grids = render_cross_split_grids(pv_res["records"], pv_res["cross_7_10"], prefix="final_d2_d7_10")
-    print(f"Grilles d=7..10 finales générées ({len(grids)} pages).", flush=True)
+    tylcv_7_10 = [p for p in cross_7_10 if pv_res["records"][p[0]]["class"] == "tylcv"]
+    grids_all = render_cross_split_grids(pv_res["records"], cross_7_10, prefix="final_v2_d7_10")
+    grids_tylcv = render_cross_split_grids(pv_res["records"], tylcv_7_10, prefix="final_v2_tylcv_d7_10")
+    print(
+        f"Grilles d=7..10 finales v2 générées : {len(grids_all)} pages globales, "
+        f"{len(grids_tylcv)} pages dédiées TYLCV ({len(tylcv_7_10)} paires).",
+        flush=True,
+    )
 
-    if args.audit_only:
-        print("Mode --audit-only : aucune liste CSV ni recadrage écrit.", flush=True)
-        return 0
-
-    print("\n=== 2. Traitement & recadrage C1 PlantDoc ===", flush=True)
+    print("\n=== 2. Traitement & recadrage C1 PlantDoc (v2, 5 classes) ===", flush=True)
     pd_res = build_plantdoc_external(
         pv_res["all_pv_hashes_u64"],
         pv_res["p1_hashes_u64"],
-        write_crops=True,
+        pd_exclusions_cfg,
+        write_crops=not args.audit_only,
     )
-    print(f"PlantDoc crops retenus : {len(pd_res['crop_rows'])} | groupes={pd_res['n_groups']}", flush=True)
-    pd_cls_counts = Counter(r["class"] for r in pd_res["crop_rows"])
-    pd_cls_test = Counter(r["class"] for r in pd_res["crop_rows"] if r["pd_split"] == "TEST")
-    pd_cls_groups = defaultdict(set)
-    for r in pd_res["crop_rows"]:
-        pd_cls_groups[r["class"]].add(r["group_id"])
+    print(
+        f"PlantDoc crops retenus : {len(pd_res['crop_rows'])} | "
+        f"images={pd_res['n_retained_images']} | groupes={pd_res['n_groups']}",
+        flush=True,
+    )
     for _, cls in PV_CLASSES:
+        st = pd_res["per_class_stats"][cls]
         print(
-            f"  {cls:20s}: total={pd_cls_counts[cls]:3d} crops ({len(pd_cls_groups[cls]):3d} groupes) | TEST_seul={pd_cls_test[cls]:2d}",
+            f"  {cls:20s}: images={st['n_images']:3d} | crops_C1={st['n_boxes_c1']:3d} | "
+            f"groupes={st['n_groups']:3d} | TEST_seul={st['n_test_images']:2d} img / {st['n_test_boxes']:2d} crops",
             flush=True,
         )
     print(f"Exclusions géométriques PlantDoc : {pd_res['geom_excluded']}", flush=True)
@@ -848,9 +897,13 @@ def main(argv: list[str] | None = None) -> int:
     for ex in pd_res["exclusions_log"]:
         print(f"  - {ex['motif']}: {ex['filename']} ({ex['n_boxes_raw']} boîtes)", flush=True)
 
-    print("\n=== 3. Écriture des listes figées dans data/splits/ ===", flush=True)
+    if args.audit_only:
+        print("\nMode --audit-only : aucune liste CSV ni recadrage écrit.", flush=True)
+        return 0
+
+    print("\n=== 3. Écriture des listes figées dans data/splits/v2/ ===", flush=True)
     write_all_splits(pv_res, pd_res)
-    print("Listes CSV écrites avec succès.", flush=True)
+    print("Listes CSV v2 écrites avec succès.", flush=True)
     return 0
 
 
