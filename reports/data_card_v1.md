@@ -92,3 +92,20 @@ PlantDoc est utilisé **exclusivement comme jeu de test externe** (jamais en ent
 4. **Labels bruités dans PlantDoc** : issu d'un *scraping* web annoté manuellement, PlantDoc contient un bruit d'étiquetage documenté (illustrés par l'erreur d'espèce sur le basilic et les 3 doublons exacts à labels contradictoires). Aucun filtrage manuel subjectif supplémentaire n'a été pratiqué afin d'éviter un biais de sélection.
 5. **Faible taille du split `TEST` officiel de PlantDoc** : `TEST` seul ne compte que `81` recadrages (`13` à `27` par classe), d'où des intervalles de confiance bootstrap larges ; l'usage conjoint `TRAIN + TEST` (`1 178` recadrages sur `388` groupes) améliore la puissance statistique tout en conservant le rapport séparé sur `TEST` seul.
 6. **Résolution `64 × 64 px`** : à cette résolution, les petites ponctuations nécrotiques caractéristiques de `Septoria leaf spot` sont partiellement lissées, ce qui peut accroître la confusion avec `Early blight` sur les images de terrain PlantDoc.
+
+---
+
+## 6. Archivage (v1 — 4 classes)
+
+- **Date d'archivage** : 2026-12-02
+- **Tag Git figé** : `phase2-v1-4classes` (posé sur le commit `b27b392`, avant déplacement des listes)
+- **Emplacement archivé** : `data/splits/v1/` (fichiers déplacés sans aucune modification)
+
+| Fichier archivé (`data/splits/v1/`) | Nb lignes | Empreinte `sha256` |
+| :--- | :---: | :--- |
+| `train_pool.csv` | 3 110 | `a1e1e9ab4fe715316f4201542a452f9ba6d7257398f067db275b8dbb5e0c1c05` |
+| `train_reduced.csv` | 400 | `58bda6454c17a246c0eee02110340fb549fbca0ddb5c7e289e7a7625c62effbb` |
+| `val.csv` | 192 | `047c37cb2dd698de301043d209d38d852248d00abc7430a2ee491fb1056b721a` |
+| `test.csv` | 616 | `d751b7993092c14fdd4702306fe5d8d210d0855fd0808fa1006b33e687fd60ff` |
+| `plantdoc_external.csv` | 1 178 | `969bddfdb12bd91c7ebaaa0655a8237478ce101c837728b0a67470c32e8721a9` |
+| `plantvillage_excluded.csv` | 2 353 | `40259ebafff2f8e108870091892a6ae0dc2649b830bca487bd9ae8b427e2614c` |
