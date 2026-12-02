@@ -53,10 +53,11 @@ def splits() -> dict[str, pd.DataFrame]:
 
 
 def test_required_columns_and_allowed_values(splits: dict[str, pd.DataFrame]) -> None:
-    """Vérifie la présence des colonnes obligatoires et les valeurs autorisées sur les 5 classes."""
+    """Vérifie la présence des colonnes obligatoires, l'unicité des chemins et les valeurs autorisées."""
     for name in ("train_pool", "train_reduced", "val", "test"):
         df = splits[name]
         assert list(df.columns) == REQUIRED_PV_COLS, f"Colonnes inattendues dans {name}.csv"
+        assert df["path"].is_unique, f"Chemins dupliqués dans {name}.csv"
         assert set(df["class"]) == set(CLASSES), f"Classes manquantes ou inattendues dans {name}.csv"
         assert set(df["source"]) == {"plantvillage"}
         assert set(df["group_source"]).issubset({"officiel", "surcharge", "pHash"})
@@ -64,6 +65,7 @@ def test_required_columns_and_allowed_values(splits: dict[str, pd.DataFrame]) ->
 
     pd_df = splits["plantdoc_external"]
     assert list(pd_df.columns) == REQUIRED_PD_COLS
+    assert pd_df["path"].is_unique, "Chemins de recadrages dupliqués dans plantdoc_external.csv"
     assert set(pd_df["class"]) == set(CLASSES), "Toutes les 5 classes doivent être présentes dans plantdoc_external.csv"
     assert set(pd_df["source"]) == {"plantdoc"}
     assert set(pd_df["pd_split"]).issubset({"TRAIN", "TEST"})

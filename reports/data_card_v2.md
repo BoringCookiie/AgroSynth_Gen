@@ -27,7 +27,7 @@
 | `train_reduced.csv` | 500 | `d6516d16115c5a153cbc3b77538e4aeaf0087ebd7be38561682699e3ba75a6f2` |
 | `val.csv` | 240 | `200b76cf9b1a10a7334d7d0a3e4bff192c9f39e2c1e0f8074bf9b783910f5025` |
 | `test.csv` | 772 | `c096bbea12fb25bafdaf1a2b0de79b8e694e8238f6f4012eade7e5f890aaeec5` |
-| `plantdoc_external.csv` | 1 861 | `10c72e543d91ad0f90b0b94626641c3008ac6a2d93179cf217b20492a01be200` |
+| `plantdoc_external.csv` | 1 861 | `f8a138baf93e0de37f6ba8c2507285936277e3b6653b840499aae17aa237fd81` |
 | `plantvillage_excluded.csv` | 4 972 | `77e56cd407880f2ceb2c200d721dce2177648b3605a582a2042c44de4f9e20eb` |
 
 ---

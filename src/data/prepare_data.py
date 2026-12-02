@@ -681,7 +681,12 @@ def build_plantdoc_external(
         boxes = valid_boxes_by_img[key]
         g_id, g_src = key_to_group[key]
         img_path = boxes[0]["img_path"]
-        stem_safe = Path(boxes[0]["extracted_filename"]).stem[:60]
+        full_stem = Path(boxes[0]["extracted_filename"]).stem
+        if len(full_stem) > 60:
+            stem_h = hashlib.sha1(boxes[0]["filename"].encode("utf-8")).hexdigest()[:8]
+            stem_safe = f"{full_stem[:51]}_{stem_h}"
+        else:
+            stem_safe = full_stem
 
         img_crops_temp = []
         with Image.open(img_path) as im:
