@@ -1,5 +1,7 @@
 # Data Card v1 — AgroSynth Gen
 
+> **Statut : Remplacée par v2 (D09)** — Voir [data_card_v2.md](data_card_v2.md) pour les partitions actives à 5 classes (`data/splits/v2/`). Les listes v1 à 4 classes restent archivées dans `data/splits/v1/` (tag `phase2-v1-4classes`).
+
 - **Version** : `v1.0` (Phase 2 — Partitions figées avant toute génération)
 - **Date** : 2026-12-01
 - **Espèce** : Tomate (*Solanum lycopersicum*)

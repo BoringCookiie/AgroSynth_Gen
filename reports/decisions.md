@@ -8,7 +8,7 @@ Ce document consigne toute décision technique, méthodologique ou architectural
 
 - **Résolution** : `64 × 64 px`
 - **Espèce** : `tomate`
-- **Classes** : `4` (1 classe saine + 3 classes de maladies, à confirmer après inspection réelle du jeu de données en phase 2)
+- **Classes** : `4` (1 classe saine + 3 classes de maladies, à confirmer après inspection réelle du jeu de données en phase 2) — **classes remplacées par D09 (5 classes : ajout de TYLCV)**.
 - **Régime réduit** : `100` images réelles par classe (appliqué de manière équitable au générateur comme au classifieur)
 - **Environnement matériel** : machine locale équipée d'un GPU NVIDIA GeForce RTX 3060 (12 Go VRAM), pilote NVIDIA 610.88, CUDA Toolkit 13.2 (UMD 13.3)
 
@@ -155,3 +155,41 @@ Ce document consigne toute décision technique, méthodologique ou architectural
   - **Recadrage C1** : *clamping* aux bornes image, `min(w, h) ≥ 32 px` (`9` boîtes exclues), `max/min ≤ 3,0` (`10` boîtes exclues), `1` boîte invalide exclue ; carré centré étendu dans l'image sinon réflexion, redimensionnement **Lanczos `64 × 64 px`** dans `data/processed/plantdoc_c1_64/`.
   - **Effectif final PlantDoc** : **`1 178` recadrages** (`350` healthy / `58` gr, `199` early_blight / `82` gr, `210` late_blight / `106` gr, `419` septoria / `142` gr ; `81` crops sur `TEST` seul).
   - **Règle de bootstrap** : les doublons intra-PlantDoc de même label (`d ≤ 4`) partagent un `group_id` commun (`group_source = pHash`), et toutes les boîtes d'une même image partagent le même `group_id`. **Le bootstrap à 95 % s'effectue strictement par `group_id`, jamais par boîte.**
+
+---
+
+## [2026-12-02] D09 — Passage à 5 classes (ajout de TYLCV — Phase 2 v2)
+
+> **Statut de gouvernance** : **Décisions prises par l'équipe en l'absence de retour de l'encadrante dans les délais, à faire valider a posteriori** (concerne la validation experte de la planche PlantVillage TYLCV, l'exclusion déclarative de `tylcv-seminar-1-638.jpg` et `glyphosate.jpg` dans PlantDoc, et le faible effectif résiduel du split `TEST` officiel de PlantDoc pour TYLCV).
+
+- **Classes retenues (5 — remplace les 4 classes de D01)** :
+  1. `healthy` (`Tomato___healthy` / `Tomato leaf`)
+  2. `early_blight` (`Tomato___Early_blight` / `Tomato Early blight leaf`)
+  3. `late_blight` (`Tomato___Late_blight` / `Tomato leaf late blight`)
+  4. `septoria_leaf_spot` (`Tomato___Septoria_leaf_spot` / `Tomato Septoria leaf spot`)
+  5. **`tylcv`** (`Tomato___Tomato_Yellow_Leaf_Curl_Virus` / `Tomato leaf yellow virus`)
+- **Raison du choix de TYLCV** : la phase 2 v1 ne comportant encore aucun modèle entraîné, le passage à 5 classes n'entraîne aucune perte de résultats. TYLCV introduit une pathologie **virale** aux symptômes morphologiques et chromatiques distincts (chlorose internervaire, cloquage, enroulement foliaire) complétant les 3 maladies fongiques (taches/nécroses), tout en étant directement représentée dans PlantVillage (`5 357` images) et PlantDoc (`76` images brutes, `0` image mixte, vérifié dans `reports/tylcv_presence_check.md`).
+- **Archivage v1** : les 6 listes de la v1 (4 classes) sont archivées sans modification dans `data/splits/v1/` sous le tag Git `phase2-v1-4classes` (commit `b27b392`, archivage commit `1b5522b`), et `reports/data_card_v1.md` est marquée remplacée par v2.
+- **Validation experte TYLCV (PlantVillage)** : acceptée sur la planche de 20 images aléatoires couvertes par `leaf-map.json` (`reports/tylcv_expert_review.png`, `seed = 42`), présentant toutes des symptômes cohérents de TYLCV sur fond studio uniforme (`0` fond noir).
+- **Couverture `leaf-map.json` et groupes TYLCV (périmètre P1)** :
+  - Sur `5 357` images brutes (`256 × 256` RGB, `0` doublon exact), **`2 738` images (`51,11 %`)** sont couvertes par `leaf-map.json` (`685` groupes officiels : `683` de taille 4 et `2` de taille 3 ; séries `YLCV_GCREC` et `YLCV_NREC`).
+  - **`2 619` images (`48,89 %`)** hors `leaf-map.json` (100 % série `UF.GRC_YLCV_Lab`) sont exclues et tracées dans `data/splits/v2/plantvillage_excluded.csv`.
+  - Après déduplication `pHash d ≤ 4` intra-classe (`0` supprimée sur P1) et regroupement *Union-Find* (`leaf-map.json` + `configs/groupings_overrides.yaml` + `pHash d ≤ 6` intra-classe : `7` fusions `pHash` dans `tylcv`, `9` au total sur 5 classes), TYLCV compte **`678` groupes de partition** (`671` officiels + `7` `pHash`, tailles `{3: 2, 4: 669, 8: 7}`).
+- **Effectifs réels des partitions PlantVillage v2 (figées dans `data/splits/v2/`)** :
+  - `train_pool.csv` : **`5 644`** (`799` healthy, `799` early_blight, `716` late_blight, `796` septoria_leaf_spot, `2 534` tylcv).
+  - `train_reduced.csv` : **`500`** (`100` par classe, `subsample_seed = 42`).
+  - `val.csv` : **`240`** (`48` par classe, `12` groupes/classe ; écart de `-2` sur la cible `50`, accepté).
+  - `test.csv` : **`772`** (`152` healthy, `152` early_blight, `156` late_blight, `156` septoria_leaf_spot, `156` tylcv ; `38` groupes/classe ; écart de `+2` à `+6` sur la cible `150` dû aux groupes entiers de 4 et 8 vues, accepté comme en D08).
+  - Contrôles post-partition v2 : bloquant = **`0`** violation (`cross_le6 = 0`, `cross_off = 0`, `cross_override = 0`) ; informatif = **`143` paires `d = 7–10` à cheval** (`88` v1 + `55` `tylcv`) toutes inspectées visuellement → **`143 / 143` feuilles physiques distinctes** (`0` vrai doublon, `reports/phash_threshold.md` §8).
+- **Exclusions déclaratives et effectifs PlantDoc v2 (`configs/plantdoc_exclusions.yaml` + `data/splits/v2/plantdoc_external.csv`)** :
+  - Toutes les exclusions nominatives PlantDoc sont externalisées dans `configs/plantdoc_exclusions.yaml` (aucune codée en dur dans `src/data/prepare_data.py`) :
+    1. `tylcv-seminar-1-638.jpg` (`TRAIN` et `TEST`, `10` boîtes) : exclue — diapositive de présentation, fond noir, source non comparable (élimine aussi l'unique fichier partagé `TRAIN`/`TEST` de TYLCV).
+    2. `glyphosate.jpg` (`TEST`, `6` boîtes) : exclue — étiquette incertaine, confusion possible avec dégâts d'herbicide.
+    3. `Basil%2Binfected%2Bby%2BTomato%2BSpotted%2BWilt%2BVirus.jpg` (`TRAIN`, `2` boîtes) : exclue — espèce non tomate (reprise de D08).
+  - Effectifs PlantDoc v2 retenus après recadrage C1 (`64 × 64` Lanczos, `data/processed/plantdoc_c1_64_v2/`) et exclusions (`H1`, `3` paires `d = 0` contradictoires, `4` images + `10` crops à `d ≤ 10` de PlantVillage) :
+    - Total : **`1 861` recadrages C1** sur **`468` images uniques** et **`458` groupes** (`110` crops / `42` images sur `TEST` seul).
+    - **TYLCV PlantDoc** : **`72` images uniques**, **`689` boîtes C1 valides**, **`71` groupes** (`≥ 20`), dont **`4` images / `29` recadrages** seulement sur le split `TEST` officiel résiduel. L'évaluation externe de TYLCV repose donc presque entièrement sur `TRAIN`, en **F1 macro avec bootstrap 95 % par `group_id`**.
+- **Impact sur la configuration et la phase 3 (`c_dim = 5`)** :
+  - Aucun fichier YAML existant de `configs/` (`seeds.yaml`, `native_ops.yaml`, `groupings_overrides.yaml`) ne code en dur le nombre de classes ; le code de préparation (`src/data/prepare_data.py`) et les tests (`tests/test_splits.py`) sont passés à `5` classes.
+  - **Point à appliquer obligatoirement en phase 3** : configurer la dimension de conditionnement du générateur StyleGAN2-ADA à **`c_dim = 5`** (non modifié en phase 2, sous-module `src/models/stylegan2ada/` strictement intact). Le jeu d'entraînement réel réduit passe de `400` à **`500` images** (`5 × 100`), soit `3 000` à `4 000` passages pour le plafond `1 500–2 000 kimg` (budget D07 conservé).
+
