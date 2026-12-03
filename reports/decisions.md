@@ -212,3 +212,10 @@ Ce document consigne toute décision technique, méthodologique ou architectural
 - **Sélection du meilleur checkpoint** : KID minimal sur `val.csv` (FID en départage), jamais le dernier par défaut. `test.csv` et PlantDoc ne sont pas lus.
 - **Arrêt anticipé** (actif après 400 kimg, formalisation des critères D06/D07/D09) : (1) ni le KID ni le FID n'ont amélioré leur minimum antérieur sur 3 évaluations consécutives ; (2) NaN/Inf ; (3) `p ≥ 0,85` sur 3 évaluations et diversité en baisse d'au moins 20 % par rapport à son maximum ; (4) médiane LPIPS (généré → plus proche voisin `train`) < 0,50 × médiane (`val` → plus proche voisin `train`). Le critère visuel (mode collapse) est contrôlé à la main sur les grilles.
 - **Réseaux de mesure préentraînés** : Inception-v3 et VGG16-LPIPS NVIDIA (`stylegan2-ada-pytorch`) servent aux métriques uniquement, jamais à une perte, au filtrage ou à l'initialisation de G/D. Empreintes SHA-256 dans `configs/model_a.yaml`.
+
+## [2026-12-03] D11 — Modèle A : fin du run, checkpoint retenu et pause/reprise (Phase 3)
+
+- **Fin** : plafond de 2 000 kimg atteint (19,98 h d'entraînement) ; aucun critère d'arrêt anticipé D10 satisfait. Débit réel moyen 100,1 kimg/h (le 88,0 de D10 est le débit au banc).
+- **Checkpoint retenu** : `ckpt-001900.pt` (KID `val` minimal = 0,00726), règle D10 appliquée telle quelle. Les KID de 1 603 à 2 000 kimg sont à égalité au bruit près ; le FID est meilleur à 1 702 kimg.
+- **Pause demandée par l'utilisateur** à 1 702,272 kimg, reprise du même checkpoint avec configuration inchangée. Écarts : statistiques ADA entre deux ajustements non sauvegardées ; égalité au bit près non vérifiée ; débit plus bas après la reprise (90,6 contre 102,0 kimg/h), cause non établie.
+- **Réservé à l'encadrante** : exploitabilité des images, résolution, nombre de classes, réseaux de mesure (`reports/phase3_point_s4.md`). Rien n'est décidé ici.

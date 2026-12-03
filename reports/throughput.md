@@ -77,3 +77,7 @@ Avec un débit mesuré de **85,2 kimg/h** en mode repli (`ref`), voici les duré
 | 3 000 kimg | ~35,2 h | **~19,4 h** |
 
 - **Fréquence de checkpoints en mode natif (≥ 1/heure)** : à `154,72 kimg/h` (`~2,58 kimg/min`), un checkpoint complet tous les **`100 kimg`** (~39 min) — ou déclenché par minuterie horaire (`≤ 45 min`) — garantit strictement plus d'une sauvegarde par heure.
+
+## Run réel du Modèle A (RTX 4060 Laptop 8 Go, mode `ref`, 2026-12-02/03)
+
+2 000 kimg en 19,98 h d'entraînement, soit **100,1 kimg/h** (102,0 avant la pause, 90,6 après ; cause non établie), hors évaluations (6,5 min) et checkpoints (19 s). Pic VRAM 6,50 Go allouée, 7,05 Go réservée. Banc préalable : 88,0 kimg/h (D10).

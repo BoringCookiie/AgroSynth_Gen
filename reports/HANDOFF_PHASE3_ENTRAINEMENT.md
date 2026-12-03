@@ -26,11 +26,11 @@ conda activate agrosynth-gen
 # 3. Télécharger PlantVillage + PlantDoc aux commits figés, recadrer PlantDoc C1 et vérifier les SHA-256
 python scripts/download_data.py
 
-# 4. Vérifier que toute la suite de tests passe (attendu : 22 passed)
+# 4. Vérifier que toute la suite de tests passe (attendu : 32 passed)
 python -m pytest -v tests/
 ```
 
-Si `download_data.py` affiche `SUCCÈS : 9017 références vérifiées (0 fichier manquant, 0 écart SHA-256)` et `pytest` affiche **`22 passed`**, votre poste est **100 % prêt**.
+Si `download_data.py` affiche `SUCCÈS : 9017 références vérifiées (0 fichier manquant, 0 écart SHA-256)` et `pytest` affiche **`32 passed`**, votre poste est **100 % prêt**.
 
 ---
 
@@ -159,7 +159,7 @@ Le but scientifique du projet est de mesurer l'**utilité réelle** des images g
 
 ## 6. Documents clés déjà disponibles dans le dépôt
 - [`README.md`](../README.md) : vue d'ensemble et démarrage rapide.
-- [`reports/decisions.md`](decisions.md) : historique complet `D01 → D09` (dont `D07` CUDA/budget et `D09` passage à 5 classes).
+- [`reports/decisions.md`](decisions.md) : historique complet `D01 → D11` (dont `D07` CUDA/budget et `D09` passage à 5 classes).
 - [`reports/data_card_v2.md`](data_card_v2.md) : fiche complète des données actives (5 classes, SHA-256, limites).
 - [`reports/throughput.md`](throughput.md) : benchmarks de débit StyleGAN2-ADA (`64 × 64`, FP16, RTX 3060).
 - [`configs/seeds.yaml`](../configs/seeds.yaml) : toutes les graines figées du projet.

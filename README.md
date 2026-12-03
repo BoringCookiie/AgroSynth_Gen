@@ -2,7 +2,7 @@
 
 Projet de recherche et d'ingénierie en IA générative visuelle visant à évaluer rigoureusement l'**utilité applicative** d'images synthétiques générées par **StyleGAN2-ADA** (entraîné **depuis zéro**, sans poids préentraînés, en régime *few-shot*) pour la classification de maladies foliaires de la tomate.
 
-> **État d'avancement** : **Phase 1 (environnement & socle CUDA)** et **Phase 2 v2 (données, 5 classes, splits figés & contrôles anti-fuite)** sont **closes**. Le dépôt est prêt pour la **Phase 3 (entraînement du générateur StyleGAN2-ADA et du classifieur d'évaluation)** sur tout poste local équipé d'un GPU NVIDIA.
+> **État d'avancement** : **Phase 1 (environnement & socle CUDA)** et **Phase 2 v2 (données, 5 classes, splits figés & contrôles anti-fuite)** sont **closes**. **Phase 3, Modèle A** : entraîné jusqu'à 2 000 kimg et évalué (voir [`reports/phase3_rapport_final.md`](reports/phase3_rapport_final.md)) ; exploitabilité des images à valider par l'encadrante ([`reports/phase3_point_s4.md`](reports/phase3_point_s4.md)). Classifieur et Modèle B non commencés.
 
 ---
 
@@ -45,7 +45,7 @@ python scripts/download_data.py
 ```bash
 python -m pytest -v tests/
 ```
-Résultat attendu : **`22 passed`** (vérifie le garde-fou CUDA, les 5 classes, l'absence de fuite entre splits, l'absence d'images hors `leaf-map.json`, l'exclusion des fichiers PlantDoc bannis, et l'identité de l'archive v1 avec le tag `phase2-v1-4classes`).
+Résultat attendu : **`32 passed`** (vérifie le garde-fou CUDA, les 5 classes, l'absence de fuite entre splits, l'absence d'images hors `leaf-map.json`, l'exclusion des fichiers PlantDoc bannis, et l'identité de l'archive v1 avec le tag `phase2-v1-4classes`).
 
 ---
 
@@ -169,7 +169,7 @@ Le projet intègre un garde-fou (`src/utils/native_ops.py` + `configs/native_ops
 │   ├── test_native_ops.py          # 10 tests garde-fou CUDA
 │   └── test_splits.py              # 12 tests anti-fuite et intégrité des partitions v2 + archive v1
 ├── reports/
-│   ├── decisions.md                # Journal complet des décisions D01 → D09
+│   ├── decisions.md                # Journal complet des décisions D01 → D11
 │   ├── data_card_v2.md             # Data Card ACTIVE (5 classes, limites, SHA-256)
 │   ├── data_card_v1.md             # Archive Data Card v1 (4 classes, remplacée par v2)
 │   ├── data_inventory.md           # Inventaire brut PlantVillage + PlantDoc (v1 + section v2 TYLCV)
@@ -177,6 +177,9 @@ Le projet intègre un garde-fou (`src/utils/native_ops.py` + `configs/native_ops
 │   ├── phash_threshold.md          # Audits pHash et vérification visuelle exhaustive (143/143 paires d=7-10)
 │   ├── tylcv_presence_check.md     # Vérification initiale TYLCV dans les deux datasets
 │   ├── tylcv_expert_review*.png    # Planches visuelles de validation experte TYLCV (PV + PD)
+│   ├── phase3_rapport_final.md     # Modèle A : rapport final (résultats, limites)
+│   ├── phase3_point_s4.md          # Point S4 et dossier pour l'encadrante
+│   ├── phase3_model_a/             # Planches, courbes et JSON d'évaluation
 │   └── throughput.md               # Benchmarks de débit StyleGAN2-ADA (CUDA natif vs ref)
 ├── environment.yml                 # Dépendances Python épinglées
 └── README.md
