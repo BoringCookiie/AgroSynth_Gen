@@ -25,6 +25,7 @@ import yaml
 from PIL import Image
 
 from src.data.gan_dataset import CLASSES, load_split_images
+from src.models.auxiliary_classifier import classification_consistency, file_sha256, load_frozen_auxiliary
 from src.training.early_stop import check_early_stop
 from src.utils.native_ops import ensure_native_ops
 
@@ -46,6 +47,10 @@ def load_config(path: Path) -> dict:
         raise ValueError("Ordre des classes différent de l'encodage documenté.")
     if not cfg["data"]["train_split"].endswith("v2/train_reduced.csv") or not cfg["data"]["val_split"].endswith("v2/val.csv"):
         raise ValueError("Seuls v2/train_reduced.csv (entraînement) et v2/val.csv (évaluation) sont autorisés.")
+    auxiliary = cfg.get("auxiliary")
+    if auxiliary is not None:
+        if not auxiliary.get("checkpoint") or not isinstance(auxiliary.get("lambda_cls"), (int, float)) or not math.isfinite(auxiliary["lambda_cls"]) or auxiliary["lambda_cls"] <= 0:
+            raise ValueError("B exige un checkpoint auxiliaire et lambda_cls strictement positif et fini.")
     return cfg
 
 
@@ -144,6 +149,14 @@ class Trainer:
         torch.backends.cuda.matmul.allow_tf32 = False
         torch.backends.cudnn.allow_tf32 = False
         self.G, self.D = build_networks(cfg, self.device)
+        self.auxiliary = None
+        self.auxiliary_sha256 = None
+        if cfg.get("auxiliary") is not None:
+            aux_path = Path(cfg["auxiliary"]["checkpoint"])
+            if not aux_path.is_absolute():
+                aux_path = REPO_ROOT / aux_path
+            self.auxiliary = load_frozen_auxiliary(aux_path, self.device, expected_split=cfg["data"]["train_split"])
+            self.auxiliary_sha256 = file_sha256(aux_path)
         disable_unsupported_gradfix()
 
         import copy
@@ -204,6 +217,8 @@ class Trainer:
             pl_mean=self.loss.pl_mean.detach().cpu(),
             rng=dict(torch=torch.get_rng_state(), cuda=torch.cuda.get_rng_state(), numpy=np.random.get_state()),
         )
+        if self.auxiliary_sha256 is not None:
+            data["auxiliary_sha256"] = self.auxiliary_sha256
         tmp = path.with_suffix(".tmp")
         torch.save(data, tmp)
         os.replace(tmp, path)
@@ -220,6 +235,8 @@ class Trainer:
         data = torch.load(path, map_location="cpu", weights_only=False)
         if data["config"] != self.cfg:
             raise RuntimeError("La configuration a changé depuis le checkpoint : reprise refusée.")
+        if self.auxiliary_sha256 is not None and data.get("auxiliary_sha256") != self.auxiliary_sha256:
+            raise RuntimeError("Les poids de l'auxiliaire ont changé depuis le checkpoint B : reprise refusée.")
         for name in ("G", "D", "G_ema"):
             getattr(self, name).load_state_dict(data[name])
         self.opt_G.load_state_dict(data["opt_G"])
@@ -264,6 +281,10 @@ class Trainer:
         opt.zero_grad(set_to_none=True)
         module.requires_grad_(True)
         self.loss.accumulate_gradients(phase=phase, real_img=real, real_c=real_c, gen_z=z, gen_c=c, sync=True, gain=interval)
+        if phase == "Gmain" and self.auxiliary is not None:
+            cls_loss = classification_consistency(self.G, self.auxiliary, z, c, self.cfg["auxiliary"]["lambda_cls"])
+            self._stats.report("Loss/G/cls", cls_loss.detach())
+            cls_loss.backward()
         module.requires_grad_(False)
         for p in module.parameters():
             if p.grad is not None:

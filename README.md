@@ -2,7 +2,7 @@
 
 Projet de recherche et d'ingénierie en IA générative visuelle visant à évaluer rigoureusement l'**utilité applicative** d'images synthétiques générées par **StyleGAN2-ADA** (entraîné **depuis zéro**, sans poids préentraînés, en régime *few-shot*) pour la classification de maladies foliaires de la tomate.
 
-> **État d'avancement** : **Phase 1 (environnement & socle CUDA)** et **Phase 2 v2 (données, 5 classes, splits figés & contrôles anti-fuite)** sont **closes**. **Phase 3, Modèle A** : entraîné jusqu'à 2 000 kimg et évalué (voir [`reports/phase3_rapport_final.md`](reports/phase3_rapport_final.md)) ; exploitabilité des images à valider par l'encadrante ([`reports/phase3_point_s4.md`](reports/phase3_point_s4.md)). Classifieur et Modèle B non commencés.
+> **État d'avancement** : **Phase 1** et **Phase 2 v2** sont closes. **Phase 3, Modèle A** : entraîné jusqu'à 2 000 kimg et évalué (voir [`reports/phase3_rapport_final.md`](reports/phase3_rapport_final.md)) ; poids non versionnés. **Phase 4, Modèle B** : code et tests CPU présents, auxiliaire et B non entraînés. L'exploitabilité des images de A reste à valider par l'encadrante ([`reports/phase3_point_s4.md`](reports/phase3_point_s4.md)). Le classifieur d'évaluation applicative reste à créer séparément.
 
 ---
 
@@ -140,6 +140,32 @@ Le projet intègre un garde-fou (`src/utils/native_ops.py` + `configs/native_ops
 ---
 
 ## 5. Arborescence et documentation de référence
+
+### Phase 4 — Modèle B
+
+`configs/auxiliary.yaml` définit un petit CNN à cinq sorties, entraîné par
+`scripts/train_auxiliary.py` uniquement sur `v2/train_reduced.csv`. La validation
+`v2/val.csv` choisit `experiments/auxiliary_cls_seed42/best.pt` au F1 macro
+(perte de validation en départage). Aucun test ni image PlantDoc n'entre dans cet
+entraînement. Le checkpoint enregistre l'ordre des classes et l'empreinte du CSV.
+
+`configs/model_b.yaml` reprend le budget de A et ajoute `auxiliary.checkpoint`
+et `auxiliary.lambda_cls`. `scripts/train_model_b.py` utilise l'entraîneur de A,
+avec une entropie croisée de classe ajoutée à `Gmain` uniquement. Les paramètres
+de l'auxiliaire sont gelés en mode `eval()`, tandis que le gradient de cette perte
+traverse l'auxiliaire vers le générateur. B démarre de zéro dans un dossier de run
+distinct ; la sonde de diagnostic de A et le futur classifieur d'évaluation ne
+sont pas utilisés comme auxiliaire.
+
+Sur le poste GPU, après reconstruction des données et de l'archive GAN :
+
+```powershell
+python scripts/train_auxiliary.py --device cuda
+python scripts/train_model_b.py --allow-reference-fallback --stop-kimg 0.128 --no-eval --run-dir experiments/model_b_smoke
+python scripts/train_model_b.py --allow-reference-fallback
+```
+
+Le run court écrit dans un dossier distinct et ne remplace pas le run complet.
 
 ```text
 .

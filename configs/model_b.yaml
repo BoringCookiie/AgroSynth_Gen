@@ -1,0 +1,73 @@
+# Modèle B — mêmes données et budget que A, avec cohérence de classe auxiliaire.
+# Toutes les valeurs sont fixées AVANT l'entraînement et ne doivent pas être modifiées en cours de run.
+#.
+
+run_name: model_b_cls_seed42
+mode: ref                       # bascule homogène tout-ref via --allow-reference-fallback (D07)
+
+auxiliary:
+  checkpoint: experiments/auxiliary_cls_seed42/best.pt
+  lambda_cls: 0.1               # poids de CE auxiliaire ajouté à Gmain seulement
+
+data:
+  train_split: data/splits/v2/train_reduced.csv     # UNIQUE source réelle d'entraînement
+  val_split: data/splits/v2/val.csv                 # métriques intermédiaires et sélection uniquement
+  train_zip: data/processed/gan_train_reduced_64_v2.zip
+  resolution: 64
+  classes: [healthy, early_blight, late_blight, septoria_leaf_spot, tylcv]   # ordre = étiquette entière
+
+model:                          # configuration amont "auto" 64x64 1 GPU
+  z_dim: 512
+  w_dim: 512
+  mapping_layers: 2
+  channel_base: 16384
+  channel_max: 512
+  num_fp16_res: 4
+  conv_clamp: 256
+  mbstd_group_size: 4
+
+training:
+  seed: 42                      # configs/seeds.yaml : generator.train_seed
+  batch_size: 32
+  lr: 0.0025
+  beta2: 0.99
+  eps: 1.0e-8
+  r1_gamma: 0.0256              # 0,0002 * 64^2 / 32 (heuristique amont "auto")
+  pl_weight: 2
+  g_reg_interval: 4
+  d_reg_interval: 16
+  ema_kimg: 10
+  ema_rampup: 0.05
+  mirror: false
+  ada_target: 0.6
+  ada_interval: 4
+  ada_kimg: 500
+  augpipe: bgc
+  calibration_kimg: 400         # jalon de calibration (200 à 400 kimg)
+  total_kimg: 2000              # plafond (D06/D07/D09 : 1500-2000)
+  kimg_per_tick: 4
+  checkpoint_kimg: 50           # plafond D07 du mode ref : 40-50 kimg
+  checkpoint_minutes: 50        # garde-fou temporel : jamais plus de 50 min sans checkpoint
+  eval_kimg: 100                # KID/FID/anti-mémorisation sur val
+
+sampling:
+  seed: 42                      # configs/seeds.yaml : generator.sample_seed
+  grid_cols: 8
+
+evaluation:
+  gen_per_class: 480            # 2400 images équilibrées, graines fixes, donc même bruit à chaque point
+  kid_subsets: 100
+  kid_subset_size: 200
+  lpips_per_class: 100
+  # Critères d'arrêt anticipé (D06/D07/D09), actifs à partir de calibration_kimg
+  early_stop:
+    patience_evals: 3           # KID ET FID sans nouveau minimum sur 3 évaluations consécutives
+    ada_p_saturation: 0.85
+    diversity_drop: 0.20        # chute vs meilleure diversité relevée (combinée à la saturation d'ADA)
+    nn_ratio_min: 0.50          # médiane NN(gén->train) / médiane NN(val->train)
+
+# Réseaux de MESURE (NVIDIA, téléchargés dans experiments/metric_nets/), empreintes SHA-256 relevées au téléchargement.
+metric_nets_url: https://nvlabs-fi-cdn.nvidia.com/stylegan2-ada-pytorch/pretrained/metrics/
+metric_nets:
+  inception-2015-12-05.pt: f58cb9b6ec323ed63459aa4fb441fe750cfe39fafad6da5cb504a16f19e958f4
+  vgg16.pt: b437eb095feaeb0b83eb3fa11200ebca4548ee39a07fb944a417ddc516cc07c3

@@ -1,0 +1,11 @@
+run_name: auxiliary_cls_seed42
+train_split: data/splits/v2/train_reduced.csv
+val_split: data/splits/v2/val.csv
+classes: [healthy, early_blight, late_blight, septoria_leaf_spot, tylcv]
+resolution: 64
+seed: 42
+epochs: 50
+batch_size: 32
+lr: 0.001
+weight_decay: 0.0001
+patience: 10

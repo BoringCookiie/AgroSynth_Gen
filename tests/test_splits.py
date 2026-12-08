@@ -190,7 +190,7 @@ def test_excluded_plantdoc_images_absent_from_all_v2_splits() -> None:
         "glyphosate",
         "basil%2binfected",
     ]
-    for csv_path in sorted(SPLITS_V2_DIR.glob("*.csv")):
+    for csv_path in sorted(p for p in SPLITS_V2_DIR.glob("*.csv") if not p.name.startswith("._")):
         content_lower = csv_path.read_text(encoding="utf-8").lower()
         for token in forbidden_tokens:
             assert token not in content_lower, f"Image exclue ({token}) trouvée dans {csv_path.name}"

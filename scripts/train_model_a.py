@@ -24,9 +24,10 @@ from src.training.stylegan2ada_trainer import EXIT_DIVERGED, Diverged, Trainer, 
 from src.utils.native_ops import add_native_ops_cli_args
 
 
-def main() -> int:
-    ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument("--config", type=Path, default=REPO_ROOT / "configs/model_a.yaml")
+def main(default_config: Path = REPO_ROOT / "configs/model_a.yaml") -> int:
+    description = __doc__ if default_config.name == "model_a.yaml" else "Entraîne le Modèle B avec une perte de cohérence auxiliaire."
+    ap = argparse.ArgumentParser(description=description, formatter_class=argparse.RawDescriptionHelpFormatter)
+    ap.add_argument("--config", type=Path, default=default_config)
     ap.add_argument("--run-dir", type=Path, default=None)
     ap.add_argument("--stop-kimg", type=float, default=None, help="Arrêt avant le plafond (tests).")
     ap.add_argument("--no-eval", action="store_true")
