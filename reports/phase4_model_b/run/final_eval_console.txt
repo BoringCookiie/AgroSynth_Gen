@@ -1,0 +1,98 @@
+MODE REPLI EXPLICITE (--allow-reference-fallback) : bascule homogène tout-en-ref (implémentation PyTorch de référence). Débit attendu : 85,23 kimg/h (batch_size=32, 64x64 px, FP16). Cause du repli : Plugins CUDA natifs introuvables dans le cache configuré : upfirdn2d / upfirdn2d_plugin (<LOCALAPPDATA>\torch_extensions\torch_extensions\Cache\py311_cu130\upfirdn2d_plugin\upfirdn2d_plugin.pyd) ; bias_act / bias_act_plugin (<LOCALAPPDATA>\torch_extensions\torch_extensions\Cache\py311_cu130\bias_act_plugin\bias_act_plugin.pyd)
+<CONDA_ENV>\Lib\site-packages\torch\jit\_serialization.py:176: FutureWarning: `torch.jit.load` is deprecated. Please switch to `torch.export`.
+  warnings.warn(
+<CONDA_ENV>\Lib\site-packages\torch\jit\_serialization.py:176: FutureWarning: `torch.jit.load` is deprecated. Please switch to `torch.export`.
+  warnings.warn(
+<CONDA_ENV>\Lib\site-packages\torch\jit\_serialization.py:176: FutureWarning: `torch.jit.load` is deprecated. Please switch to `torch.export`.
+  warnings.warn(
+<CONDA_ENV>\Lib\site-packages\torch\jit\_serialization.py:176: FutureWarning: `torch.jit.load` is deprecated. Please switch to `torch.export`.
+  warnings.warn(
+<CONDA_ENV>\Lib\site-packages\torch\jit\_serialization.py:176: FutureWarning: `torch.jit.load` is deprecated. Please switch to `torch.export`.
+  warnings.warn(
+<CONDA_ENV>\Lib\site-packages\torch\jit\_serialization.py:176: FutureWarning: `torch.jit.load` is deprecated. Please switch to `torch.export`.
+  warnings.warn(
+<CONDA_ENV>\Lib\site-packages\torch\jit\_serialization.py:176: FutureWarning: `torch.jit.load` is deprecated. Please switch to `torch.export`.
+  warnings.warn(
+<CONDA_ENV>\Lib\site-packages\torch\jit\_serialization.py:176: FutureWarning: `torch.jit.load` is deprecated. Please switch to `torch.export`.
+  warnings.warn(
+{
+ "run": {
+  "cur_nimg": 2000000,
+  "batch_idx": 62500,
+  "train_seconds": 92539.43223834038,
+  "eval_seconds": 407.08668184280396,
+  "ckpt_seconds": 19.253453254699707,
+  "sessions": 2,
+  "best": {
+   "kimg": 1900.672,
+   "nimg": 1900672,
+   "kid": 0.005181005927154647,
+   "fid": 51.0083453114853
+  },
+  "stop_reason": "plafond total_kimg atteint",
+  "lost_seconds": 0.0,
+  "finished": true
+ },
+ "gpu": {
+  "train_hours": 25.705397843983437,
+  "eval_minutes": 6.784778030713399,
+  "ckpt_seconds": 19.253453254699707,
+  "lost_seconds": 0.0,
+  "kimg_per_hour": 77.80467013733136,
+  "peak_vram_gb": 6.500267028808594,
+  "peak_vram_reserved_gb": 7.037109375,
+  "mean_power_w": 71.71823762376238,
+  "max_temp_c": 68.0
+ },
+ "memorization": {
+  "n_generated": 2400,
+  "seed": 123,
+  "reference": "train_reduced (500) + miroirs (500)",
+  "gen_to_train": {
+   "min": 0.23064476251602173,
+   "p01": 0.24749521911144257,
+   "p05": 0.27132895588874817,
+   "median": 0.32991915941238403
+  },
+  "val_to_train": {
+   "min": 0.25187215209007263,
+   "p01": 0.2751270532608032,
+   "p05": 0.30535346269607544,
+   "median": 0.35365062952041626
+  },
+  "fraction_gen_below_val_p01": 0.06333333333333334,
+  "val_p01": 0.2751270532608032,
+  "fraction_gen_below_val_min": 0.01375,
+  "gen_to_val_median": 0.37234997749328613,
+  "train_to_val_median": 0.37756338715553284,
+  "gen_to_train_subset240_median": 0.35139766335487366,
+  "per_class_gen_to_train_median": [
+   0.3112001121044159,
+   0.36139580607414246,
+   0.376390278339386,
+   0.3149750828742981,
+   0.3156691789627075
+  ],
+  "per_class_val_to_train_median": [
+   0.329550564289093,
+   0.3931578993797302,
+   0.39661359786987305,
+   0.35365062952041626,
+   0.33876922726631165
+  ],
+  "nn_same_class_fraction": [
+   0.9895833333333334,
+   0.7354166666666667,
+   0.7479166666666667,
+   0.9458333333333333,
+   0.9708333333333333
+  ],
+  "distinct_train_nn_per_class": [
+   57,
+   109,
+   122,
+   81,
+   74
+  ]
+ }
+}

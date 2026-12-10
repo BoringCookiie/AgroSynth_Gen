@@ -37,3 +37,15 @@ Thumbs.db
 .idea/
 *.log
 *.tmp
+
+# Exception Phase 4 : poids sélectionnés du Modèle B et du classifieur auxiliaire,
+# versionnés via Git LFS (voir .gitattributes). Les autres checkpoints restent locaux.
+!experiments/model_b_cls_seed42/
+experiments/model_b_cls_seed42/*
+!experiments/model_b_cls_seed42/checkpoints/
+experiments/model_b_cls_seed42/checkpoints/*
+!experiments/model_b_cls_seed42/checkpoints/ckpt-001900.pt
+!experiments/model_b_cls_seed42/checkpoints/ckpt-002000.pt
+!experiments/auxiliary_cls_seed42/
+experiments/auxiliary_cls_seed42/*
+!experiments/auxiliary_cls_seed42/best.pt

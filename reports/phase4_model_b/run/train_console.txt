@@ -1,0 +1,623 @@
+2026-12-08 21:33:57,257 WARNING agrosynth.train: MODE REPLI EXPLICITE (--allow-reference-fallback) : bascule homogène tout-en-ref (implémentation PyTorch de référence). Débit attendu : 85,23 kimg/h (batch_size=32, 64x64 px, FP16). Cause du repli : Plugins CUDA natifs introuvables dans le cache configuré : upfirdn2d / upfirdn2d_plugin (<LOCALAPPDATA>\torch_extensions\torch_extensions\Cache\py311_cu130\upfirdn2d_plugin\upfirdn2d_plugin.pyd) ; bias_act / bias_act_plugin (<LOCALAPPDATA>\torch_extensions\torch_extensions\Cache\py311_cu130\bias_act_plugin\bias_act_plugin.pyd)
+<CONDA_ENV>\Lib\site-packages\torch\jit\_serialization.py:176: FutureWarning: `torch.jit.load` is deprecated. Please switch to `torch.export`.
+  warnings.warn(
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+I0000 00:00:1796765659.168077  267272 port.cc:153] oneDNN custom operations are on. You may see slightly different numerical results due to floating-point round-off errors from different computation orders. To turn them off, set the environment variable `TF_ENABLE_ONEDNN_OPTS=0`.
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+I0000 00:00:1796765662.125496  267272 port.cc:153] oneDNN custom operations are on. You may see slightly different numerical results due to floating-point round-off errors from different computation orders. To turn them off, set the environment variable `TF_ENABLE_ONEDNN_OPTS=0`.
+2026-12-08 21:34:25,665 INFO agrosynth.train: Entraînement de 0 à 2000000 images (mode ref)
+2026-12-08 21:37:46,613 INFO agrosynth.train: kimg 4.0 | 50.6 s/kimg | p=0.005 | G=9.775 D=0.388 | 59.0°C
+2026-12-08 21:40:48,728 INFO agrosynth.train: kimg 7.9 | 45.9 s/kimg | p=0.012 | G=6.161 D=0.411 | 61.0°C
+2026-12-08 21:43:51,231 INFO agrosynth.train: kimg 11.9 | 46.0 s/kimg | p=0.019 | G=3.949 D=0.563 | 64.0°C
+2026-12-08 21:46:51,907 INFO agrosynth.train: kimg 15.9 | 45.5 s/kimg | p=0.025 | G=3.158 D=0.504 | 64.0°C
+2026-12-08 21:49:58,009 INFO agrosynth.train: kimg 19.8 | 46.9 s/kimg | p=0.030 | G=3.356 D=0.528 | 64.0°C
+2026-12-08 21:53:10,327 INFO agrosynth.train: kimg 23.8 | 48.4 s/kimg | p=0.035 | G=3.016 D=0.598 | 66.0°C
+2026-12-08 21:56:19,915 INFO agrosynth.train: kimg 27.8 | 47.8 s/kimg | p=0.038 | G=2.817 D=0.608 | 65.0°C
+2026-12-08 21:59:22,890 INFO agrosynth.train: kimg 31.7 | 46.1 s/kimg | p=0.042 | G=2.731 D=0.689 | 63.0°C
+2026-12-08 22:02:25,554 INFO agrosynth.train: kimg 35.7 | 46.0 s/kimg | p=0.047 | G=2.769 D=0.590 | 65.0°C
+2026-12-08 22:05:24,856 INFO agrosynth.train: kimg 39.7 | 45.2 s/kimg | p=0.050 | G=2.620 D=0.694 | 61.0°C
+2026-12-08 22:08:31,483 INFO agrosynth.train: kimg 43.6 | 47.0 s/kimg | p=0.054 | G=2.474 D=0.680 | 64.0°C
+2026-12-08 22:11:38,742 INFO agrosynth.train: kimg 47.6 | 47.2 s/kimg | p=0.059 | G=2.777 D=0.623 | 63.0°C
+2026-12-08 22:14:47,337 INFO agrosynth.train: kimg 51.6 | 47.5 s/kimg | p=0.062 | G=2.592 D=0.738 | 59.0°C
+2026-12-08 22:14:48,113 INFO agrosynth.train: Checkpoint : ckpt-000051.pt
+2026-12-08 22:17:52,384 INFO agrosynth.train: kimg 55.6 | 46.4 s/kimg | p=0.065 | G=2.676 D=0.719 | 59.0°C
+2026-12-08 22:20:58,699 INFO agrosynth.train: kimg 59.5 | 46.9 s/kimg | p=0.066 | G=2.506 D=0.746 | 62.0°C
+2026-12-08 22:23:56,477 INFO agrosynth.train: kimg 63.5 | 44.8 s/kimg | p=0.067 | G=2.437 D=0.740 | 60.0°C
+2026-12-08 22:27:01,239 INFO agrosynth.train: kimg 67.5 | 46.5 s/kimg | p=0.070 | G=2.384 D=0.774 | 62.0°C
+2026-12-08 22:30:05,496 INFO agrosynth.train: kimg 71.4 | 46.4 s/kimg | p=0.071 | G=2.499 D=0.766 | 58.0°C
+2026-12-08 22:33:01,989 INFO agrosynth.train: kimg 75.4 | 44.5 s/kimg | p=0.074 | G=2.651 D=0.682 | 58.0°C
+2026-12-08 22:36:05,789 INFO agrosynth.train: kimg 79.4 | 46.3 s/kimg | p=0.076 | G=2.464 D=0.763 | 60.0°C
+2026-12-08 22:39:05,149 INFO agrosynth.train: kimg 83.3 | 45.2 s/kimg | p=0.078 | G=2.583 D=0.725 | 60.0°C
+2026-12-08 22:42:11,381 INFO agrosynth.train: kimg 87.3 | 46.9 s/kimg | p=0.075 | G=2.292 D=0.766 | 62.0°C
+2026-12-08 22:45:13,499 INFO agrosynth.train: kimg 91.3 | 45.9 s/kimg | p=0.078 | G=2.475 D=0.735 | 59.0°C
+2026-12-08 22:48:06,197 INFO agrosynth.train: kimg 95.2 | 43.5 s/kimg | p=0.079 | G=2.404 D=0.760 | 60.0°C
+2026-12-08 22:51:10,280 INFO agrosynth.train: kimg 99.2 | 46.4 s/kimg | p=0.080 | G=2.463 D=0.721 | 60.0°C
+2026-12-08 22:54:13,137 INFO agrosynth.train: kimg 103.2 | 46.1 s/kimg | p=0.081 | G=2.466 D=0.756 | 59.0°C
+<CONDA_ENV>\Lib\site-packages\torch\jit\_serialization.py:176: FutureWarning: `torch.jit.load` is deprecated. Please switch to `torch.export`.
+  warnings.warn(
+2026-12-08 22:54:34,401 INFO agrosynth.train: Éval 103.2 kimg : KID=0.14818 FID=185.78 sonde=0.517 NN/val=1.113 div=0.436 (21s)
+2026-12-08 22:54:34,909 INFO agrosynth.train: Checkpoint : ckpt-000103.pt
+2026-12-08 22:57:34,020 INFO agrosynth.train: kimg 107.1 | 45.1 s/kimg | p=0.082 | G=2.527 D=0.755 | 62.0°C
+2026-12-08 23:00:27,185 INFO agrosynth.train: kimg 111.1 | 43.6 s/kimg | p=0.086 | G=2.613 D=0.691 | 59.0°C
+2026-12-08 23:03:25,018 INFO agrosynth.train: kimg 115.1 | 44.8 s/kimg | p=0.084 | G=2.240 D=0.820 | 62.0°C
+2026-12-08 23:06:32,234 INFO agrosynth.train: kimg 119.0 | 47.2 s/kimg | p=0.085 | G=2.296 D=0.766 | 59.0°C
+2026-12-08 23:09:33,110 INFO agrosynth.train: kimg 123.0 | 45.6 s/kimg | p=0.086 | G=2.426 D=0.751 | 62.0°C
+2026-12-08 23:12:31,248 INFO agrosynth.train: kimg 127.0 | 44.9 s/kimg | p=0.083 | G=2.239 D=0.787 | 61.0°C
+2026-12-08 23:15:33,914 INFO agrosynth.train: kimg 130.9 | 46.0 s/kimg | p=0.083 | G=2.257 D=0.791 | 59.0°C
+2026-12-08 23:18:31,483 INFO agrosynth.train: kimg 134.9 | 44.7 s/kimg | p=0.083 | G=2.220 D=0.794 | 61.0°C
+2026-12-08 23:21:31,740 INFO agrosynth.train: kimg 138.9 | 45.4 s/kimg | p=0.084 | G=2.444 D=0.718 | 61.0°C
+2026-12-08 23:24:34,185 INFO agrosynth.train: kimg 142.8 | 46.0 s/kimg | p=0.084 | G=2.428 D=0.757 | 62.0°C
+2026-12-08 23:27:35,291 INFO agrosynth.train: kimg 146.8 | 45.6 s/kimg | p=0.084 | G=2.179 D=0.811 | 61.0°C
+2026-12-08 23:30:29,964 INFO agrosynth.train: kimg 150.8 | 44.0 s/kimg | p=0.084 | G=2.357 D=0.759 | 59.0°C
+2026-12-08 23:30:30,691 INFO agrosynth.train: Checkpoint : ckpt-000150.pt
+2026-12-08 23:33:24,703 INFO agrosynth.train: kimg 154.8 | 43.8 s/kimg | p=0.084 | G=2.411 D=0.737 | 62.0°C
+2026-12-08 23:36:25,899 INFO agrosynth.train: kimg 158.7 | 45.6 s/kimg | p=0.083 | G=2.362 D=0.751 | 61.0°C
+2026-12-08 23:39:25,436 INFO agrosynth.train: kimg 162.7 | 45.2 s/kimg | p=0.083 | G=2.414 D=0.764 | 61.0°C
+2026-12-08 23:42:26,957 INFO agrosynth.train: kimg 166.7 | 45.7 s/kimg | p=0.083 | G=2.346 D=0.749 | 59.0°C
+2026-12-08 23:45:27,461 INFO agrosynth.train: kimg 170.6 | 45.5 s/kimg | p=0.083 | G=2.362 D=0.721 | 60.0°C
+2026-12-08 23:48:19,301 INFO agrosynth.train: kimg 174.6 | 43.3 s/kimg | p=0.084 | G=2.519 D=0.713 | 62.0°C
+2026-12-08 23:51:22,250 INFO agrosynth.train: kimg 178.6 | 46.1 s/kimg | p=0.087 | G=2.460 D=0.713 | 55.0°C
+2026-12-08 23:54:17,439 INFO agrosynth.train: kimg 182.5 | 44.1 s/kimg | p=0.086 | G=2.376 D=0.741 | 62.0°C
+2026-12-08 23:57:13,551 INFO agrosynth.train: kimg 186.5 | 44.3 s/kimg | p=0.086 | G=2.297 D=0.731 | 60.0°C
+2026-12-09 00:00:04,181 INFO agrosynth.train: kimg 190.5 | 43.0 s/kimg | p=0.088 | G=2.551 D=0.702 | 58.0°C
+2026-12-09 00:02:56,976 INFO agrosynth.train: kimg 194.4 | 43.5 s/kimg | p=0.089 | G=2.419 D=0.714 | 54.0°C
+2026-12-09 00:05:58,425 INFO agrosynth.train: kimg 198.4 | 45.7 s/kimg | p=0.092 | G=2.614 D=0.681 | 61.0°C
+2026-12-09 00:08:50,232 INFO agrosynth.train: kimg 202.4 | 43.3 s/kimg | p=0.096 | G=2.564 D=0.705 | 58.0°C
+<CONDA_ENV>\Lib\site-packages\torch\jit\_serialization.py:176: FutureWarning: `torch.jit.load` is deprecated. Please switch to `torch.export`.
+  warnings.warn(
+2026-12-09 00:09:10,601 INFO agrosynth.train: Éval 202.4 kimg : KID=0.08518 FID=123.05 sonde=0.645 NN/val=1.014 div=0.662 (20s)
+2026-12-09 00:09:11,104 INFO agrosynth.train: Checkpoint : ckpt-000202.pt
+2026-12-09 00:12:10,330 INFO agrosynth.train: kimg 206.3 | 45.1 s/kimg | p=0.099 | G=2.429 D=0.720 | 58.0°C
+2026-12-09 00:15:07,832 INFO agrosynth.train: kimg 210.3 | 44.7 s/kimg | p=0.102 | G=2.408 D=0.714 | 58.0°C
+2026-12-09 00:18:03,749 INFO agrosynth.train: kimg 214.3 | 44.3 s/kimg | p=0.104 | G=2.331 D=0.752 | 60.0°C
+2026-12-09 00:21:02,128 INFO agrosynth.train: kimg 218.2 | 44.9 s/kimg | p=0.104 | G=2.390 D=0.718 | 60.0°C
+2026-12-09 00:23:55,066 INFO agrosynth.train: kimg 222.2 | 43.6 s/kimg | p=0.105 | G=2.387 D=0.723 | 61.0°C
+2026-12-09 00:26:52,099 INFO agrosynth.train: kimg 226.2 | 44.6 s/kimg | p=0.106 | G=2.264 D=0.748 | 61.0°C
+2026-12-09 00:29:52,239 INFO agrosynth.train: kimg 230.1 | 45.4 s/kimg | p=0.106 | G=2.377 D=0.743 | 61.0°C
+2026-12-09 00:32:47,101 INFO agrosynth.train: kimg 234.1 | 44.0 s/kimg | p=0.107 | G=2.279 D=0.751 | 57.0°C
+2026-12-09 00:35:43,995 INFO agrosynth.train: kimg 238.1 | 44.5 s/kimg | p=0.106 | G=2.159 D=0.751 | 58.0°C
+2026-12-09 00:38:48,048 INFO agrosynth.train: kimg 242.0 | 46.4 s/kimg | p=0.106 | G=2.355 D=0.730 | 58.0°C
+2026-12-09 00:41:42,350 INFO agrosynth.train: kimg 246.0 | 43.9 s/kimg | p=0.108 | G=2.298 D=0.724 | 61.0°C
+2026-12-09 00:44:39,694 INFO agrosynth.train: kimg 250.0 | 44.7 s/kimg | p=0.109 | G=2.346 D=0.731 | 56.0°C
+2026-12-09 00:47:40,779 INFO agrosynth.train: kimg 254.0 | 45.6 s/kimg | p=0.109 | G=2.229 D=0.735 | 61.0°C
+2026-12-09 00:47:41,519 INFO agrosynth.train: Checkpoint : ckpt-000253.pt
+2026-12-09 00:50:42,800 INFO agrosynth.train: kimg 257.9 | 45.7 s/kimg | p=0.110 | G=2.296 D=0.707 | 59.0°C
+2026-12-09 00:53:47,499 INFO agrosynth.train: kimg 261.9 | 46.5 s/kimg | p=0.110 | G=2.320 D=0.723 | 59.0°C
+2026-12-09 00:56:48,848 INFO agrosynth.train: kimg 265.9 | 45.7 s/kimg | p=0.112 | G=2.258 D=0.737 | 61.0°C
+2026-12-09 00:59:45,401 INFO agrosynth.train: kimg 269.8 | 44.5 s/kimg | p=0.114 | G=2.306 D=0.708 | 60.0°C
+2026-12-09 01:02:49,373 INFO agrosynth.train: kimg 273.8 | 46.3 s/kimg | p=0.115 | G=2.314 D=0.726 | 61.0°C
+2026-12-09 01:05:54,226 INFO agrosynth.train: kimg 277.8 | 46.6 s/kimg | p=0.117 | G=2.402 D=0.700 | 57.0°C
+2026-12-09 01:08:55,258 INFO agrosynth.train: kimg 281.7 | 45.6 s/kimg | p=0.118 | G=2.318 D=0.694 | 57.0°C
+2026-12-09 01:11:46,095 INFO agrosynth.train: kimg 285.7 | 43.0 s/kimg | p=0.121 | G=2.347 D=0.708 | 61.0°C
+2026-12-09 01:14:48,175 INFO agrosynth.train: kimg 289.7 | 45.9 s/kimg | p=0.120 | G=2.200 D=0.737 | 60.0°C
+2026-12-09 01:17:46,314 INFO agrosynth.train: kimg 293.6 | 44.9 s/kimg | p=0.122 | G=2.316 D=0.717 | 57.0°C
+2026-12-09 01:20:51,706 INFO agrosynth.train: kimg 297.6 | 46.7 s/kimg | p=0.122 | G=2.179 D=0.760 | 61.0°C
+2026-12-09 01:23:53,407 INFO agrosynth.train: kimg 301.6 | 45.8 s/kimg | p=0.123 | G=2.325 D=0.723 | 58.0°C
+<CONDA_ENV>\Lib\site-packages\torch\jit\_serialization.py:176: FutureWarning: `torch.jit.load` is deprecated. Please switch to `torch.export`.
+  warnings.warn(
+2026-12-09 01:24:13,385 INFO agrosynth.train: Éval 301.6 kimg : KID=0.04632 FID=88.95 sonde=0.772 NN/val=0.975 div=0.794 (20s)
+2026-12-09 01:24:13,919 INFO agrosynth.train: Checkpoint : ckpt-000301.pt
+2026-12-09 01:27:15,594 INFO agrosynth.train: kimg 305.5 | 45.7 s/kimg | p=0.122 | G=2.342 D=0.736 | 53.0°C
+2026-12-09 01:30:12,021 INFO agrosynth.train: kimg 309.5 | 44.4 s/kimg | p=0.121 | G=2.212 D=0.738 | 57.0°C
+2026-12-09 01:33:14,961 INFO agrosynth.train: kimg 313.5 | 46.1 s/kimg | p=0.121 | G=2.305 D=0.723 | 57.0°C
+2026-12-09 01:36:18,316 INFO agrosynth.train: kimg 317.4 | 46.2 s/kimg | p=0.123 | G=2.272 D=0.716 | 60.0°C
+2026-12-09 01:39:20,361 INFO agrosynth.train: kimg 321.4 | 45.8 s/kimg | p=0.125 | G=2.302 D=0.705 | 61.0°C
+2026-12-09 01:42:15,689 INFO agrosynth.train: kimg 325.4 | 44.2 s/kimg | p=0.127 | G=2.185 D=0.725 | 61.0°C
+2026-12-09 01:45:08,033 INFO agrosynth.train: kimg 329.3 | 43.4 s/kimg | p=0.129 | G=2.345 D=0.704 | 57.0°C
+2026-12-09 01:47:55,934 INFO agrosynth.train: kimg 333.3 | 42.3 s/kimg | p=0.129 | G=2.196 D=0.735 | 61.0°C
+2026-12-09 01:50:52,386 INFO agrosynth.train: kimg 337.3 | 44.4 s/kimg | p=0.132 | G=2.313 D=0.728 | 61.0°C
+2026-12-09 01:53:53,233 INFO agrosynth.train: kimg 341.2 | 45.5 s/kimg | p=0.133 | G=2.149 D=0.748 | 55.0°C
+2026-12-09 01:56:51,279 INFO agrosynth.train: kimg 345.2 | 44.8 s/kimg | p=0.135 | G=2.290 D=0.728 | 60.0°C
+2026-12-09 01:59:51,565 INFO agrosynth.train: kimg 349.2 | 45.4 s/kimg | p=0.134 | G=2.132 D=0.754 | 59.0°C
+2026-12-09 02:02:51,065 INFO agrosynth.train: kimg 353.2 | 45.2 s/kimg | p=0.132 | G=2.164 D=0.745 | 60.0°C
+2026-12-09 02:02:51,801 INFO agrosynth.train: Checkpoint : ckpt-000353.pt
+2026-12-09 02:05:43,706 INFO agrosynth.train: kimg 357.1 | 43.3 s/kimg | p=0.135 | G=2.232 D=0.728 | 58.0°C
+2026-12-09 02:08:48,836 INFO agrosynth.train: kimg 361.1 | 46.6 s/kimg | p=0.135 | G=2.227 D=0.727 | 55.0°C
+2026-12-09 02:11:41,991 INFO agrosynth.train: kimg 365.1 | 43.6 s/kimg | p=0.134 | G=2.153 D=0.743 | 61.0°C
+2026-12-09 02:14:37,516 INFO agrosynth.train: kimg 369.0 | 44.2 s/kimg | p=0.135 | G=2.190 D=0.720 | 62.0°C
+2026-12-09 02:17:35,564 INFO agrosynth.train: kimg 373.0 | 44.8 s/kimg | p=0.134 | G=2.135 D=0.758 | 60.0°C
+2026-12-09 02:20:37,561 INFO agrosynth.train: kimg 377.0 | 45.8 s/kimg | p=0.133 | G=2.225 D=0.729 | 61.0°C
+2026-12-09 02:23:32,410 INFO agrosynth.train: kimg 380.9 | 44.0 s/kimg | p=0.134 | G=2.332 D=0.692 | 59.0°C
+2026-12-09 02:26:30,758 INFO agrosynth.train: kimg 384.9 | 44.9 s/kimg | p=0.135 | G=2.206 D=0.725 | 60.0°C
+2026-12-09 02:29:25,935 INFO agrosynth.train: kimg 388.9 | 44.1 s/kimg | p=0.134 | G=2.209 D=0.741 | 58.0°C
+2026-12-09 02:32:26,510 INFO agrosynth.train: kimg 392.8 | 45.5 s/kimg | p=0.136 | G=2.223 D=0.710 | 55.0°C
+2026-12-09 02:35:29,864 INFO agrosynth.train: kimg 396.8 | 46.2 s/kimg | p=0.138 | G=2.235 D=0.717 | 60.0°C
+2026-12-09 02:38:29,503 INFO agrosynth.train: kimg 400.8 | 45.2 s/kimg | p=0.140 | G=2.276 D=0.681 | 57.0°C
+<CONDA_ENV>\Lib\site-packages\torch\jit\_serialization.py:176: FutureWarning: `torch.jit.load` is deprecated. Please switch to `torch.export`.
+  warnings.warn(
+2026-12-09 02:38:50,138 INFO agrosynth.train: Éval 400.8 kimg : KID=0.03616 FID=80.68 sonde=0.823 NN/val=0.971 div=0.847 (20s)
+2026-12-09 02:38:50,684 INFO agrosynth.train: Checkpoint : ckpt-000400.pt
+2026-12-09 02:41:54,679 INFO agrosynth.train: kimg 404.7 | 46.3 s/kimg | p=0.140 | G=2.180 D=0.737 | 60.0°C
+2026-12-09 02:44:49,505 INFO agrosynth.train: kimg 408.7 | 44.0 s/kimg | p=0.141 | G=2.097 D=0.732 | 57.0°C
+2026-12-09 02:47:49,869 INFO agrosynth.train: kimg 412.7 | 45.4 s/kimg | p=0.141 | G=2.256 D=0.719 | 60.0°C
+2026-12-09 02:50:51,712 INFO agrosynth.train: kimg 416.6 | 45.8 s/kimg | p=0.141 | G=2.178 D=0.728 | 57.0°C
+2026-12-09 02:53:49,725 INFO agrosynth.train: kimg 420.6 | 44.8 s/kimg | p=0.142 | G=2.164 D=0.705 | 55.0°C
+2026-12-09 02:56:54,857 INFO agrosynth.train: kimg 424.6 | 46.6 s/kimg | p=0.145 | G=2.335 D=0.683 | 60.0°C
+2026-12-09 02:59:53,004 INFO agrosynth.train: kimg 428.5 | 44.9 s/kimg | p=0.146 | G=2.263 D=0.690 | 60.0°C
+2026-12-09 03:02:55,016 INFO agrosynth.train: kimg 432.5 | 45.8 s/kimg | p=0.148 | G=2.295 D=0.713 | 60.0°C
+2026-12-09 03:05:57,960 INFO agrosynth.train: kimg 436.5 | 46.1 s/kimg | p=0.149 | G=2.229 D=0.710 | 59.0°C
+2026-12-09 03:08:47,016 INFO agrosynth.train: kimg 440.4 | 42.6 s/kimg | p=0.150 | G=2.306 D=0.698 | 59.0°C
+2026-12-09 03:11:43,357 INFO agrosynth.train: kimg 444.4 | 44.4 s/kimg | p=0.150 | G=2.129 D=0.723 | 54.0°C
+2026-12-09 03:14:43,510 INFO agrosynth.train: kimg 448.4 | 45.4 s/kimg | p=0.150 | G=2.229 D=0.719 | 58.0°C
+2026-12-09 03:17:45,367 INFO agrosynth.train: kimg 452.4 | 45.8 s/kimg | p=0.151 | G=2.220 D=0.707 | 57.0°C
+2026-12-09 03:17:46,088 INFO agrosynth.train: Checkpoint : ckpt-000452.pt
+2026-12-09 03:20:42,090 INFO agrosynth.train: kimg 456.3 | 44.3 s/kimg | p=0.151 | G=2.207 D=0.704 | 58.0°C
+2026-12-09 03:23:38,939 INFO agrosynth.train: kimg 460.3 | 44.5 s/kimg | p=0.152 | G=2.156 D=0.736 | 54.0°C
+2026-12-09 03:26:37,822 INFO agrosynth.train: kimg 464.3 | 45.0 s/kimg | p=0.154 | G=2.212 D=0.723 | 56.0°C
+2026-12-09 03:29:42,562 INFO agrosynth.train: kimg 468.2 | 46.5 s/kimg | p=0.152 | G=2.176 D=0.737 | 59.0°C
+2026-12-09 03:32:35,586 INFO agrosynth.train: kimg 472.2 | 43.6 s/kimg | p=0.154 | G=2.158 D=0.708 | 61.0°C
+2026-12-09 03:35:31,533 INFO agrosynth.train: kimg 476.2 | 44.3 s/kimg | p=0.154 | G=2.135 D=0.730 | 54.0°C
+2026-12-09 03:38:34,571 INFO agrosynth.train: kimg 480.1 | 46.1 s/kimg | p=0.154 | G=2.147 D=0.726 | 56.0°C
+2026-12-09 03:41:33,135 INFO agrosynth.train: kimg 484.1 | 45.0 s/kimg | p=0.157 | G=2.175 D=0.714 | 55.0°C
+2026-12-09 03:44:32,644 INFO agrosynth.train: kimg 488.1 | 45.2 s/kimg | p=0.157 | G=2.223 D=0.702 | 60.0°C
+2026-12-09 03:47:29,952 INFO agrosynth.train: kimg 492.0 | 44.7 s/kimg | p=0.157 | G=2.122 D=0.733 | 58.0°C
+2026-12-09 03:50:25,671 INFO agrosynth.train: kimg 496.0 | 44.2 s/kimg | p=0.159 | G=2.133 D=0.720 | 57.0°C
+2026-12-09 03:53:21,842 INFO agrosynth.train: kimg 500.0 | 44.4 s/kimg | p=0.160 | G=2.120 D=0.734 | 60.0°C
+2026-12-09 03:56:33,205 INFO agrosynth.train: kimg 503.9 | 48.2 s/kimg | p=0.159 | G=2.127 D=0.724 | 55.0°C
+<CONDA_ENV>\Lib\site-packages\torch\jit\_serialization.py:176: FutureWarning: `torch.jit.load` is deprecated. Please switch to `torch.export`.
+  warnings.warn(
+2026-12-09 03:56:53,337 INFO agrosynth.train: Éval 503.9 kimg : KID=0.02731 FID=73.69 sonde=0.815 NN/val=0.988 div=0.895 (20s)
+2026-12-09 03:56:53,860 INFO agrosynth.train: Checkpoint : ckpt-000503.pt
+2026-12-09 03:59:51,655 INFO agrosynth.train: kimg 507.9 | 44.8 s/kimg | p=0.162 | G=2.272 D=0.681 | 57.0°C
+2026-12-09 04:02:46,968 INFO agrosynth.train: kimg 511.9 | 44.2 s/kimg | p=0.162 | G=2.180 D=0.720 | 59.0°C
+2026-12-09 04:05:43,328 INFO agrosynth.train: kimg 515.8 | 44.4 s/kimg | p=0.163 | G=2.169 D=0.705 | 59.0°C
+2026-12-09 04:08:39,425 INFO agrosynth.train: kimg 519.8 | 44.3 s/kimg | p=0.164 | G=2.110 D=0.728 | 59.0°C
+2026-12-09 04:11:30,938 INFO agrosynth.train: kimg 523.8 | 43.2 s/kimg | p=0.164 | G=2.126 D=0.709 | 57.0°C
+2026-12-09 04:14:31,988 INFO agrosynth.train: kimg 527.7 | 45.6 s/kimg | p=0.164 | G=2.160 D=0.722 | 59.0°C
+2026-12-09 04:17:27,895 INFO agrosynth.train: kimg 531.7 | 44.3 s/kimg | p=0.164 | G=2.104 D=0.722 | 57.0°C
+2026-12-09 04:20:29,091 INFO agrosynth.train: kimg 535.7 | 45.6 s/kimg | p=0.165 | G=2.252 D=0.696 | 59.0°C
+2026-12-09 04:23:28,067 INFO agrosynth.train: kimg 539.6 | 45.1 s/kimg | p=0.166 | G=2.218 D=0.684 | 59.0°C
+2026-12-09 04:26:31,749 INFO agrosynth.train: kimg 543.6 | 46.3 s/kimg | p=0.169 | G=2.282 D=0.696 | 59.0°C
+2026-12-09 04:29:31,069 INFO agrosynth.train: kimg 547.6 | 45.2 s/kimg | p=0.168 | G=2.141 D=0.724 | 57.0°C
+2026-12-09 04:32:35,521 INFO agrosynth.train: kimg 551.6 | 46.5 s/kimg | p=0.168 | G=2.105 D=0.734 | 59.0°C
+2026-12-09 04:32:36,248 INFO agrosynth.train: Checkpoint : ckpt-000551.pt
+2026-12-09 04:35:38,260 INFO agrosynth.train: kimg 555.5 | 45.8 s/kimg | p=0.167 | G=2.094 D=0.711 | 59.0°C
+2026-12-09 04:38:34,777 INFO agrosynth.train: kimg 559.5 | 44.5 s/kimg | p=0.169 | G=2.265 D=0.710 | 58.0°C
+2026-12-09 04:41:27,329 INFO agrosynth.train: kimg 563.5 | 43.5 s/kimg | p=0.172 | G=2.243 D=0.693 | 59.0°C
+2026-12-09 04:44:23,973 INFO agrosynth.train: kimg 567.4 | 44.5 s/kimg | p=0.173 | G=2.202 D=0.696 | 58.0°C
+2026-12-09 04:47:21,335 INFO agrosynth.train: kimg 571.4 | 44.7 s/kimg | p=0.172 | G=2.108 D=0.731 | 59.0°C
+2026-12-09 04:50:28,309 INFO agrosynth.train: kimg 575.4 | 47.1 s/kimg | p=0.171 | G=2.135 D=0.719 | 58.0°C
+2026-12-09 04:53:34,677 INFO agrosynth.train: kimg 579.3 | 46.9 s/kimg | p=0.172 | G=2.228 D=0.690 | 56.0°C
+2026-12-09 04:56:37,115 INFO agrosynth.train: kimg 583.3 | 45.9 s/kimg | p=0.174 | G=2.193 D=0.713 | 55.0°C
+2026-12-09 04:59:30,874 INFO agrosynth.train: kimg 587.3 | 43.8 s/kimg | p=0.177 | G=2.206 D=0.712 | 58.0°C
+2026-12-09 05:02:30,725 INFO agrosynth.train: kimg 591.2 | 45.3 s/kimg | p=0.176 | G=2.067 D=0.734 | 56.0°C
+2026-12-09 05:05:33,033 INFO agrosynth.train: kimg 595.2 | 45.9 s/kimg | p=0.175 | G=2.062 D=0.724 | 59.0°C
+2026-12-09 05:08:30,761 INFO agrosynth.train: kimg 599.2 | 44.8 s/kimg | p=0.176 | G=2.168 D=0.712 | 56.0°C
+2026-12-09 05:11:32,130 INFO agrosynth.train: kimg 603.1 | 45.7 s/kimg | p=0.174 | G=2.244 D=0.699 | 58.0°C
+<CONDA_ENV>\Lib\site-packages\torch\jit\_serialization.py:176: FutureWarning: `torch.jit.load` is deprecated. Please switch to `torch.export`.
+  warnings.warn(
+2026-12-09 05:11:52,179 INFO agrosynth.train: Éval 603.1 kimg : KID=0.02178 FID=68.56 sonde=0.870 NN/val=0.962 div=0.891 (20s)
+2026-12-09 05:11:52,693 INFO agrosynth.train: Checkpoint : ckpt-000603.pt
+2026-12-09 05:14:54,781 INFO agrosynth.train: kimg 607.1 | 45.9 s/kimg | p=0.175 | G=2.236 D=0.704 | 55.0°C
+2026-12-09 05:17:50,737 INFO agrosynth.train: kimg 611.1 | 44.3 s/kimg | p=0.175 | G=2.181 D=0.704 | 57.0°C
+2026-12-09 05:20:46,067 INFO agrosynth.train: kimg 615.0 | 44.2 s/kimg | p=0.176 | G=2.118 D=0.730 | 57.0°C
+2026-12-09 05:23:40,549 INFO agrosynth.train: kimg 619.0 | 43.9 s/kimg | p=0.177 | G=2.110 D=0.726 | 59.0°C
+2026-12-09 05:26:39,230 INFO agrosynth.train: kimg 623.0 | 45.0 s/kimg | p=0.176 | G=2.077 D=0.710 | 59.0°C
+2026-12-09 05:29:40,617 INFO agrosynth.train: kimg 626.9 | 45.7 s/kimg | p=0.178 | G=2.306 D=0.696 | 60.0°C
+2026-12-09 05:32:33,143 INFO agrosynth.train: kimg 630.9 | 43.4 s/kimg | p=0.180 | G=2.260 D=0.684 | 58.0°C
+2026-12-09 05:35:37,259 INFO agrosynth.train: kimg 634.9 | 46.4 s/kimg | p=0.181 | G=2.185 D=0.699 | 59.0°C
+2026-12-09 05:38:30,251 INFO agrosynth.train: kimg 638.8 | 43.6 s/kimg | p=0.182 | G=2.117 D=0.722 | 59.0°C
+2026-12-09 05:41:25,205 INFO agrosynth.train: kimg 642.8 | 44.1 s/kimg | p=0.183 | G=2.102 D=0.721 | 59.0°C
+2026-12-09 05:44:15,110 INFO agrosynth.train: kimg 646.8 | 42.8 s/kimg | p=0.185 | G=2.238 D=0.691 | 53.0°C
+2026-12-09 05:47:06,469 INFO agrosynth.train: kimg 650.8 | 43.2 s/kimg | p=0.187 | G=2.113 D=0.715 | 56.0°C
+2026-12-09 05:47:07,215 INFO agrosynth.train: Checkpoint : ckpt-000650.pt
+2026-12-09 05:50:13,113 INFO agrosynth.train: kimg 654.7 | 46.8 s/kimg | p=0.189 | G=2.091 D=0.716 | 57.0°C
+2026-12-09 05:53:21,688 INFO agrosynth.train: kimg 658.7 | 47.5 s/kimg | p=0.189 | G=2.060 D=0.744 | 53.0°C
+2026-12-09 05:56:26,502 INFO agrosynth.train: kimg 662.7 | 46.5 s/kimg | p=0.188 | G=2.186 D=0.700 | 58.0°C
+2026-12-09 05:59:22,542 INFO agrosynth.train: kimg 666.6 | 44.3 s/kimg | p=0.190 | G=2.131 D=0.699 | 59.0°C
+2026-12-09 06:02:21,909 INFO agrosynth.train: kimg 670.6 | 45.2 s/kimg | p=0.189 | G=2.182 D=0.707 | 59.0°C
+2026-12-09 06:05:14,579 INFO agrosynth.train: kimg 674.6 | 43.5 s/kimg | p=0.189 | G=2.159 D=0.710 | 58.0°C
+2026-12-09 06:08:15,134 INFO agrosynth.train: kimg 678.5 | 45.5 s/kimg | p=0.192 | G=2.193 D=0.716 | 57.0°C
+2026-12-09 06:11:03,423 INFO agrosynth.train: kimg 682.5 | 42.4 s/kimg | p=0.194 | G=2.081 D=0.742 | 60.0°C
+2026-12-09 06:14:03,941 INFO agrosynth.train: kimg 686.5 | 45.5 s/kimg | p=0.194 | G=2.142 D=0.707 | 61.0°C
+2026-12-09 06:17:00,688 INFO agrosynth.train: kimg 690.4 | 44.5 s/kimg | p=0.196 | G=2.153 D=0.699 | 63.0°C
+2026-12-09 06:19:57,698 INFO agrosynth.train: kimg 694.4 | 44.6 s/kimg | p=0.197 | G=2.155 D=0.708 | 60.0°C
+2026-12-09 06:22:56,924 INFO agrosynth.train: kimg 698.4 | 45.1 s/kimg | p=0.199 | G=2.134 D=0.726 | 51.0°C
+2026-12-09 06:25:56,943 INFO agrosynth.train: kimg 702.3 | 45.3 s/kimg | p=0.201 | G=2.119 D=0.709 | 54.0°C
+<CONDA_ENV>\Lib\site-packages\torch\jit\_serialization.py:176: FutureWarning: `torch.jit.load` is deprecated. Please switch to `torch.export`.
+  warnings.warn(
+2026-12-09 06:26:17,533 INFO agrosynth.train: Éval 702.3 kimg : KID=0.01983 FID=67.59 sonde=0.855 NN/val=0.993 div=0.920 (20s)
+2026-12-09 06:26:18,070 INFO agrosynth.train: Checkpoint : ckpt-000702.pt
+2026-12-09 06:29:20,033 INFO agrosynth.train: kimg 706.3 | 45.8 s/kimg | p=0.202 | G=2.073 D=0.733 | 57.0°C
+2026-12-09 06:32:27,159 INFO agrosynth.train: kimg 710.3 | 47.1 s/kimg | p=0.202 | G=2.056 D=0.754 | 58.0°C
+2026-12-09 06:35:26,612 INFO agrosynth.train: kimg 714.2 | 45.2 s/kimg | p=0.203 | G=2.122 D=0.723 | 57.0°C
+2026-12-09 06:38:25,445 INFO agrosynth.train: kimg 718.2 | 45.0 s/kimg | p=0.206 | G=2.125 D=0.722 | 56.0°C
+2026-12-09 06:41:24,083 INFO agrosynth.train: kimg 722.2 | 45.0 s/kimg | p=0.208 | G=2.085 D=0.721 | 55.0°C
+2026-12-09 06:44:26,730 INFO agrosynth.train: kimg 726.1 | 46.0 s/kimg | p=0.207 | G=2.077 D=0.748 | 59.0°C
+2026-12-09 06:47:25,453 INFO agrosynth.train: kimg 730.1 | 45.0 s/kimg | p=0.209 | G=2.132 D=0.706 | 58.0°C
+2026-12-09 06:50:30,871 INFO agrosynth.train: kimg 734.1 | 46.7 s/kimg | p=0.209 | G=2.060 D=0.732 | 58.0°C
+2026-12-09 06:53:26,644 INFO agrosynth.train: kimg 738.0 | 44.3 s/kimg | p=0.210 | G=2.081 D=0.740 | 56.0°C
+2026-12-09 06:56:26,507 INFO agrosynth.train: kimg 742.0 | 45.3 s/kimg | p=0.212 | G=2.080 D=0.755 | 57.0°C
+2026-12-09 06:59:24,333 INFO agrosynth.train: kimg 746.0 | 44.8 s/kimg | p=0.212 | G=2.086 D=0.723 | 59.0°C
+2026-12-09 07:02:31,192 INFO agrosynth.train: kimg 750.0 | 47.1 s/kimg | p=0.212 | G=2.088 D=0.746 | 55.0°C
+2026-12-09 07:05:26,403 INFO agrosynth.train: kimg 753.9 | 44.1 s/kimg | p=0.212 | G=2.051 D=0.731 | 59.0°C
+2026-12-09 07:05:27,128 INFO agrosynth.train: Checkpoint : ckpt-000753.pt
+2026-12-09 07:08:22,892 INFO agrosynth.train: kimg 757.9 | 44.3 s/kimg | p=0.212 | G=2.064 D=0.721 | 59.0°C
+2026-12-09 07:11:18,130 INFO agrosynth.train: kimg 761.9 | 44.1 s/kimg | p=0.212 | G=2.126 D=0.713 | 58.0°C
+2026-12-09 07:14:14,740 INFO agrosynth.train: kimg 765.8 | 44.5 s/kimg | p=0.214 | G=2.167 D=0.694 | 55.0°C
+2026-12-09 07:17:14,395 INFO agrosynth.train: kimg 769.8 | 45.2 s/kimg | p=0.214 | G=2.135 D=0.731 | 53.0°C
+2026-12-09 07:20:14,644 INFO agrosynth.train: kimg 773.8 | 45.4 s/kimg | p=0.216 | G=2.126 D=0.701 | 57.0°C
+2026-12-09 07:23:12,525 INFO agrosynth.train: kimg 777.7 | 44.8 s/kimg | p=0.216 | G=2.096 D=0.744 | 59.0°C
+2026-12-09 07:26:01,848 INFO agrosynth.train: kimg 781.7 | 42.6 s/kimg | p=0.217 | G=2.106 D=0.719 | 56.0°C
+2026-12-09 07:29:00,839 INFO agrosynth.train: kimg 785.7 | 45.1 s/kimg | p=0.217 | G=2.105 D=0.718 | 57.0°C
+2026-12-09 07:32:07,655 INFO agrosynth.train: kimg 789.6 | 47.0 s/kimg | p=0.219 | G=2.103 D=0.700 | 59.0°C
+2026-12-09 07:35:05,400 INFO agrosynth.train: kimg 793.6 | 44.8 s/kimg | p=0.219 | G=2.091 D=0.726 | 55.0°C
+2026-12-09 07:38:06,101 INFO agrosynth.train: kimg 797.6 | 45.5 s/kimg | p=0.222 | G=2.120 D=0.717 | 59.0°C
+2026-12-09 07:41:03,142 INFO agrosynth.train: kimg 801.5 | 44.6 s/kimg | p=0.222 | G=2.134 D=0.715 | 59.0°C
+<CONDA_ENV>\Lib\site-packages\torch\jit\_serialization.py:176: FutureWarning: `torch.jit.load` is deprecated. Please switch to `torch.export`.
+  warnings.warn(
+2026-12-09 07:41:23,843 INFO agrosynth.train: Éval 801.5 kimg : KID=0.01640 FID=63.21 sonde=0.853 NN/val=0.975 div=0.908 (20s)
+2026-12-09 07:41:24,343 INFO agrosynth.train: Checkpoint : ckpt-000801.pt
+2026-12-09 07:44:33,208 INFO agrosynth.train: kimg 805.5 | 47.6 s/kimg | p=0.223 | G=2.110 D=0.719 | 58.0°C
+2026-12-09 07:47:31,427 INFO agrosynth.train: kimg 809.5 | 44.9 s/kimg | p=0.225 | G=2.065 D=0.728 | 57.0°C
+2026-12-09 07:50:35,166 INFO agrosynth.train: kimg 813.4 | 46.3 s/kimg | p=0.227 | G=2.017 D=0.731 | 53.0°C
+2026-12-09 07:53:40,106 INFO agrosynth.train: kimg 817.4 | 46.6 s/kimg | p=0.229 | G=2.145 D=0.708 | 55.0°C
+2026-12-09 07:56:38,710 INFO agrosynth.train: kimg 821.4 | 45.0 s/kimg | p=0.232 | G=2.045 D=0.722 | 59.0°C
+2026-12-09 07:59:49,227 INFO agrosynth.train: kimg 825.3 | 48.0 s/kimg | p=0.232 | G=2.069 D=0.748 | 54.0°C
+2026-12-09 08:02:46,509 INFO agrosynth.train: kimg 829.3 | 44.6 s/kimg | p=0.233 | G=2.057 D=0.729 | 60.0°C
+2026-12-09 08:05:43,055 INFO agrosynth.train: kimg 833.3 | 44.5 s/kimg | p=0.233 | G=2.018 D=0.754 | 59.0°C
+2026-12-09 08:08:42,933 INFO agrosynth.train: kimg 837.2 | 45.3 s/kimg | p=0.233 | G=2.031 D=0.747 | 59.0°C
+2026-12-09 08:11:46,759 INFO agrosynth.train: kimg 841.2 | 46.3 s/kimg | p=0.233 | G=1.922 D=0.755 | 55.0°C
+2026-12-09 08:14:47,196 INFO agrosynth.train: kimg 845.2 | 45.4 s/kimg | p=0.235 | G=2.047 D=0.742 | 56.0°C
+2026-12-09 08:17:43,813 INFO agrosynth.train: kimg 849.2 | 44.5 s/kimg | p=0.234 | G=1.959 D=0.764 | 56.0°C
+2026-12-09 08:20:48,638 INFO agrosynth.train: kimg 853.1 | 46.5 s/kimg | p=0.233 | G=1.999 D=0.751 | 59.0°C
+2026-12-09 08:20:49,366 INFO agrosynth.train: Checkpoint : ckpt-000853.pt
+2026-12-09 08:23:40,081 INFO agrosynth.train: kimg 857.1 | 43.0 s/kimg | p=0.234 | G=2.047 D=0.744 | 59.0°C
+2026-12-09 08:26:45,699 INFO agrosynth.train: kimg 861.1 | 46.7 s/kimg | p=0.234 | G=2.105 D=0.741 | 58.0°C
+2026-12-09 08:29:43,703 INFO agrosynth.train: kimg 865.0 | 44.8 s/kimg | p=0.234 | G=1.993 D=0.758 | 59.0°C
+2026-12-09 08:32:40,994 INFO agrosynth.train: kimg 869.0 | 44.6 s/kimg | p=0.235 | G=2.094 D=0.731 | 53.0°C
+2026-12-09 08:35:32,823 INFO agrosynth.train: kimg 873.0 | 43.3 s/kimg | p=0.236 | G=2.096 D=0.741 | 58.0°C
+2026-12-09 08:38:22,823 INFO agrosynth.train: kimg 876.9 | 42.8 s/kimg | p=0.236 | G=2.004 D=0.752 | 57.0°C
+2026-12-09 08:41:23,604 INFO agrosynth.train: kimg 880.9 | 45.5 s/kimg | p=0.239 | G=2.163 D=0.712 | 59.0°C
+2026-12-09 08:44:20,689 INFO agrosynth.train: kimg 884.9 | 44.6 s/kimg | p=0.242 | G=2.078 D=0.728 | 59.0°C
+2026-12-09 08:47:24,114 INFO agrosynth.train: kimg 888.8 | 46.2 s/kimg | p=0.245 | G=2.093 D=0.735 | 54.0°C
+2026-12-09 08:50:13,810 INFO agrosynth.train: kimg 892.8 | 42.7 s/kimg | p=0.247 | G=1.999 D=0.750 | 60.0°C
+2026-12-09 08:53:15,686 INFO agrosynth.train: kimg 896.8 | 45.8 s/kimg | p=0.250 | G=2.049 D=0.755 | 60.0°C
+2026-12-09 08:56:14,340 INFO agrosynth.train: kimg 900.7 | 45.0 s/kimg | p=0.252 | G=2.069 D=0.734 | 58.0°C
+<CONDA_ENV>\Lib\site-packages\torch\jit\_serialization.py:176: FutureWarning: `torch.jit.load` is deprecated. Please switch to `torch.export`.
+  warnings.warn(
+2026-12-09 08:56:34,417 INFO agrosynth.train: Éval 900.7 kimg : KID=0.01294 FID=59.31 sonde=0.882 NN/val=0.963 div=0.924 (20s)
+2026-12-09 08:56:34,933 INFO agrosynth.train: Checkpoint : ckpt-000900.pt
+2026-12-09 08:59:35,465 INFO agrosynth.train: kimg 904.7 | 45.5 s/kimg | p=0.252 | G=2.034 D=0.756 | 58.0°C
+2026-12-09 09:02:43,352 INFO agrosynth.train: kimg 908.7 | 47.3 s/kimg | p=0.251 | G=1.964 D=0.767 | 59.0°C
+2026-12-09 09:05:43,648 INFO agrosynth.train: kimg 912.6 | 45.4 s/kimg | p=0.253 | G=2.012 D=0.736 | 55.0°C
+2026-12-09 09:08:43,701 INFO agrosynth.train: kimg 916.6 | 45.3 s/kimg | p=0.254 | G=2.075 D=0.753 | 56.0°C
+2026-12-09 09:11:42,993 INFO agrosynth.train: kimg 920.6 | 45.2 s/kimg | p=0.254 | G=1.992 D=0.764 | 59.0°C
+2026-12-09 09:14:55,064 INFO agrosynth.train: kimg 924.5 | 48.4 s/kimg | p=0.253 | G=1.976 D=0.761 | 59.0°C
+2026-12-09 09:18:02,165 INFO agrosynth.train: kimg 928.5 | 47.1 s/kimg | p=0.253 | G=1.979 D=0.760 | 58.0°C
+2026-12-09 09:21:06,930 INFO agrosynth.train: kimg 932.5 | 46.5 s/kimg | p=0.254 | G=2.011 D=0.750 | 54.0°C
+2026-12-09 09:24:13,942 INFO agrosynth.train: kimg 936.4 | 47.1 s/kimg | p=0.256 | G=2.111 D=0.738 | 54.0°C
+2026-12-09 09:27:20,785 INFO agrosynth.train: kimg 940.4 | 47.1 s/kimg | p=0.257 | G=2.098 D=0.755 | 58.0°C
+2026-12-09 09:30:36,243 INFO agrosynth.train: kimg 944.4 | 49.2 s/kimg | p=0.257 | G=2.062 D=0.741 | 59.0°C
+2026-12-09 09:33:41,125 INFO agrosynth.train: kimg 948.4 | 46.6 s/kimg | p=0.259 | G=2.055 D=0.727 | 58.0°C
+2026-12-09 09:36:48,394 INFO agrosynth.train: kimg 952.3 | 47.2 s/kimg | p=0.259 | G=2.003 D=0.753 | 56.0°C
+2026-12-09 09:36:49,131 INFO agrosynth.train: Checkpoint : ckpt-000952.pt
+2026-12-09 09:39:49,305 INFO agrosynth.train: kimg 956.3 | 45.4 s/kimg | p=0.261 | G=2.026 D=0.762 | 58.0°C
+2026-12-09 09:42:52,859 INFO agrosynth.train: kimg 960.3 | 46.2 s/kimg | p=0.262 | G=2.026 D=0.771 | 57.0°C
+2026-12-09 09:45:54,241 INFO agrosynth.train: kimg 964.2 | 45.7 s/kimg | p=0.263 | G=2.017 D=0.751 | 60.0°C
+2026-12-09 09:48:57,242 INFO agrosynth.train: kimg 968.2 | 46.1 s/kimg | p=0.264 | G=2.088 D=0.746 | 60.0°C
+2026-12-09 09:52:01,995 INFO agrosynth.train: kimg 972.2 | 46.5 s/kimg | p=0.263 | G=1.963 D=0.767 | 56.0°C
+2026-12-09 09:55:01,415 INFO agrosynth.train: kimg 976.1 | 45.2 s/kimg | p=0.263 | G=1.977 D=0.767 | 60.0°C
+2026-12-09 09:58:06,346 INFO agrosynth.train: kimg 980.1 | 46.6 s/kimg | p=0.263 | G=2.051 D=0.759 | 59.0°C
+2026-12-09 10:01:01,066 INFO agrosynth.train: kimg 984.1 | 44.0 s/kimg | p=0.263 | G=1.962 D=0.773 | 57.0°C
+2026-12-09 10:04:01,914 INFO agrosynth.train: kimg 988.0 | 45.5 s/kimg | p=0.263 | G=2.020 D=0.750 | 59.0°C
+2026-12-09 10:07:05,554 INFO agrosynth.train: kimg 992.0 | 46.2 s/kimg | p=0.266 | G=1.998 D=0.727 | 59.0°C
+2026-12-09 10:10:14,307 INFO agrosynth.train: kimg 996.0 | 47.5 s/kimg | p=0.270 | G=2.136 D=0.728 | 58.0°C
+2026-12-09 10:13:19,804 INFO agrosynth.train: kimg 999.9 | 46.7 s/kimg | p=0.271 | G=2.023 D=0.744 | 56.0°C
+2026-12-09 10:16:21,353 INFO agrosynth.train: kimg 1003.9 | 45.7 s/kimg | p=0.271 | G=2.042 D=0.750 | 56.0°C
+<CONDA_ENV>\Lib\site-packages\torch\jit\_serialization.py:176: FutureWarning: `torch.jit.load` is deprecated. Please switch to `torch.export`.
+  warnings.warn(
+2026-12-09 10:16:41,726 INFO agrosynth.train: Éval 1003.9 kimg : KID=0.00971 FID=55.44 sonde=0.897 NN/val=0.942 div=0.911 (20s)
+2026-12-09 10:16:42,234 INFO agrosynth.train: Checkpoint : ckpt-001003.pt
+2026-12-09 10:19:36,116 INFO agrosynth.train: kimg 1007.9 | 43.8 s/kimg | p=0.273 | G=2.014 D=0.753 | 58.0°C
+2026-12-09 10:22:31,099 INFO agrosynth.train: kimg 1011.8 | 44.1 s/kimg | p=0.275 | G=1.934 D=0.756 | 61.0°C
+2026-12-09 10:25:30,132 INFO agrosynth.train: kimg 1015.8 | 45.1 s/kimg | p=0.275 | G=1.973 D=0.759 | 61.0°C
+2026-12-09 10:28:35,321 INFO agrosynth.train: kimg 1019.8 | 46.6 s/kimg | p=0.276 | G=1.948 D=0.765 | 58.0°C
+2026-12-09 10:31:33,238 INFO agrosynth.train: kimg 1023.7 | 44.8 s/kimg | p=0.278 | G=2.093 D=0.736 | 61.0°C
+2026-12-09 10:34:40,636 INFO agrosynth.train: kimg 1027.7 | 47.2 s/kimg | p=0.278 | G=1.989 D=0.759 | 61.0°C
+2026-12-09 10:37:48,697 INFO agrosynth.train: kimg 1031.7 | 47.4 s/kimg | p=0.279 | G=1.995 D=0.760 | 62.0°C
+2026-12-09 10:40:58,441 INFO agrosynth.train: kimg 1035.6 | 47.8 s/kimg | p=0.280 | G=1.973 D=0.765 | 58.0°C
+2026-12-09 10:43:59,856 INFO agrosynth.train: kimg 1039.6 | 45.7 s/kimg | p=0.283 | G=2.030 D=0.733 | 58.0°C
+2026-12-09 10:47:01,946 INFO agrosynth.train: kimg 1043.6 | 45.9 s/kimg | p=0.283 | G=1.920 D=0.782 | 58.0°C
+2026-12-09 10:49:57,995 INFO agrosynth.train: kimg 1047.6 | 44.3 s/kimg | p=0.285 | G=2.013 D=0.765 | 57.0°C
+2026-12-09 10:53:02,532 INFO agrosynth.train: kimg 1051.5 | 46.5 s/kimg | p=0.284 | G=2.001 D=0.761 | 58.0°C
+2026-12-09 10:53:03,261 INFO agrosynth.train: Checkpoint : ckpt-001051.pt
+2026-12-09 10:56:00,479 INFO agrosynth.train: kimg 1055.5 | 44.6 s/kimg | p=0.284 | G=1.971 D=0.750 | 57.0°C
+2026-12-09 10:59:04,871 INFO agrosynth.train: kimg 1059.5 | 46.4 s/kimg | p=0.284 | G=2.006 D=0.772 | 60.0°C
+2026-12-09 11:02:00,165 INFO agrosynth.train: kimg 1063.4 | 44.1 s/kimg | p=0.284 | G=1.964 D=0.756 | 57.0°C
+2026-12-09 11:04:56,775 INFO agrosynth.train: kimg 1067.4 | 44.5 s/kimg | p=0.285 | G=1.971 D=0.769 | 60.0°C
+2026-12-09 11:07:57,603 INFO agrosynth.train: kimg 1071.4 | 45.5 s/kimg | p=0.287 | G=2.034 D=0.731 | 59.0°C
+2026-12-09 11:10:50,568 INFO agrosynth.train: kimg 1075.3 | 43.6 s/kimg | p=0.289 | G=1.963 D=0.766 | 58.0°C
+2026-12-09 11:13:52,692 INFO agrosynth.train: kimg 1079.3 | 45.9 s/kimg | p=0.289 | G=2.045 D=0.742 | 57.0°C
+2026-12-09 11:17:02,211 INFO agrosynth.train: kimg 1083.3 | 47.7 s/kimg | p=0.289 | G=2.039 D=0.764 | 56.0°C
+2026-12-09 11:19:58,983 INFO agrosynth.train: kimg 1087.2 | 44.5 s/kimg | p=0.291 | G=1.987 D=0.758 | 60.0°C
+2026-12-09 11:22:59,645 INFO agrosynth.train: kimg 1091.2 | 45.5 s/kimg | p=0.292 | G=2.028 D=0.753 | 57.0°C
+2026-12-09 11:26:00,837 INFO agrosynth.train: kimg 1095.2 | 45.6 s/kimg | p=0.292 | G=1.951 D=0.755 | 57.0°C
+2026-12-09 11:29:05,964 INFO agrosynth.train: kimg 1099.1 | 46.6 s/kimg | p=0.291 | G=1.971 D=0.766 | 60.0°C
+2026-12-09 11:32:04,695 INFO agrosynth.train: kimg 1103.1 | 44.9 s/kimg | p=0.293 | G=1.983 D=0.748 | 53.0°C
+<CONDA_ENV>\Lib\site-packages\torch\jit\_serialization.py:176: FutureWarning: `torch.jit.load` is deprecated. Please switch to `torch.export`.
+  warnings.warn(
+2026-12-09 11:32:24,741 INFO agrosynth.train: Éval 1103.1 kimg : KID=0.00999 FID=55.73 sonde=0.895 NN/val=0.954 div=0.902 (20s)
+2026-12-09 11:32:25,248 INFO agrosynth.train: Checkpoint : ckpt-001103.pt
+2026-12-09 11:35:28,270 INFO agrosynth.train: kimg 1107.1 | 46.1 s/kimg | p=0.293 | G=1.990 D=0.782 | 59.0°C
+2026-12-09 11:38:31,562 INFO agrosynth.train: kimg 1111.0 | 46.2 s/kimg | p=0.292 | G=1.979 D=0.760 | 60.0°C
+2026-12-09 11:41:24,743 INFO agrosynth.train: kimg 1115.0 | 43.6 s/kimg | p=0.292 | G=1.995 D=0.763 | 58.0°C
+2026-12-09 11:44:22,090 INFO agrosynth.train: kimg 1119.0 | 44.7 s/kimg | p=0.293 | G=2.042 D=0.733 | 60.0°C
+2026-12-09 11:47:14,881 INFO agrosynth.train: kimg 1122.9 | 43.5 s/kimg | p=0.292 | G=1.959 D=0.751 | 59.0°C
+2026-12-09 11:50:10,541 INFO agrosynth.train: kimg 1126.9 | 44.2 s/kimg | p=0.294 | G=2.001 D=0.717 | 55.0°C
+2026-12-09 11:53:12,439 INFO agrosynth.train: kimg 1130.9 | 45.8 s/kimg | p=0.294 | G=1.952 D=0.747 | 60.0°C
+2026-12-09 11:56:10,936 INFO agrosynth.train: kimg 1134.8 | 45.0 s/kimg | p=0.297 | G=2.011 D=0.754 | 57.0°C
+2026-12-09 11:59:24,414 INFO agrosynth.train: kimg 1138.8 | 48.7 s/kimg | p=0.298 | G=2.024 D=0.728 | 59.0°C
+2026-12-09 12:02:23,630 INFO agrosynth.train: kimg 1142.8 | 45.1 s/kimg | p=0.298 | G=1.988 D=0.752 | 58.0°C
+2026-12-09 12:05:18,101 INFO agrosynth.train: kimg 1146.8 | 43.9 s/kimg | p=0.299 | G=2.034 D=0.750 | 57.0°C
+2026-12-09 12:08:17,674 INFO agrosynth.train: kimg 1150.7 | 45.2 s/kimg | p=0.302 | G=2.072 D=0.736 | 57.0°C
+2026-12-09 12:08:18,425 INFO agrosynth.train: Checkpoint : ckpt-001150.pt
+2026-12-09 12:11:12,619 INFO agrosynth.train: kimg 1154.7 | 43.9 s/kimg | p=0.302 | G=1.997 D=0.735 | 58.0°C
+2026-12-09 12:14:05,089 INFO agrosynth.train: kimg 1158.7 | 43.4 s/kimg | p=0.307 | G=2.076 D=0.722 | 60.0°C
+2026-12-09 12:16:59,656 INFO agrosynth.train: kimg 1162.6 | 44.0 s/kimg | p=0.310 | G=1.986 D=0.762 | 58.0°C
+2026-12-09 12:19:58,235 INFO agrosynth.train: kimg 1166.6 | 45.0 s/kimg | p=0.309 | G=2.050 D=0.752 | 57.0°C
+2026-12-09 12:23:04,664 INFO agrosynth.train: kimg 1170.6 | 47.0 s/kimg | p=0.311 | G=2.009 D=0.754 | 58.0°C
+2026-12-09 12:25:56,772 INFO agrosynth.train: kimg 1174.5 | 43.3 s/kimg | p=0.311 | G=1.974 D=0.736 | 58.0°C
+2026-12-09 12:28:55,163 INFO agrosynth.train: kimg 1178.5 | 44.9 s/kimg | p=0.312 | G=1.999 D=0.759 | 59.0°C
+2026-12-09 12:32:00,694 INFO agrosynth.train: kimg 1182.5 | 46.7 s/kimg | p=0.312 | G=1.999 D=0.753 | 59.0°C
+2026-12-09 12:35:08,429 INFO agrosynth.train: kimg 1186.4 | 47.3 s/kimg | p=0.314 | G=1.965 D=0.761 | 54.0°C
+2026-12-09 12:38:08,829 INFO agrosynth.train: kimg 1190.4 | 45.4 s/kimg | p=0.314 | G=1.976 D=0.751 | 58.0°C
+2026-12-09 12:41:03,670 INFO agrosynth.train: kimg 1194.4 | 44.0 s/kimg | p=0.317 | G=2.060 D=0.722 | 61.0°C
+2026-12-09 12:44:04,855 INFO agrosynth.train: kimg 1198.3 | 45.6 s/kimg | p=0.318 | G=1.946 D=0.773 | 58.0°C
+2026-12-09 12:47:07,550 INFO agrosynth.train: kimg 1202.3 | 46.0 s/kimg | p=0.318 | G=1.950 D=0.770 | 58.0°C
+<CONDA_ENV>\Lib\site-packages\torch\jit\_serialization.py:176: FutureWarning: `torch.jit.load` is deprecated. Please switch to `torch.export`.
+  warnings.warn(
+2026-12-09 12:47:27,421 INFO agrosynth.train: Éval 1202.3 kimg : KID=0.00842 FID=54.80 sonde=0.924 NN/val=0.947 div=0.905 (20s)
+2026-12-09 12:47:27,920 INFO agrosynth.train: Checkpoint : ckpt-001202.pt
+2026-12-09 12:50:25,508 INFO agrosynth.train: kimg 1206.3 | 44.7 s/kimg | p=0.319 | G=1.966 D=0.763 | 58.0°C
+2026-12-09 12:53:26,836 INFO agrosynth.train: kimg 1210.2 | 45.7 s/kimg | p=0.319 | G=1.981 D=0.746 | 61.0°C
+2026-12-09 12:56:27,831 INFO agrosynth.train: kimg 1214.2 | 45.6 s/kimg | p=0.319 | G=1.967 D=0.762 | 61.0°C
+2026-12-09 12:59:22,397 INFO agrosynth.train: kimg 1218.2 | 44.0 s/kimg | p=0.320 | G=1.980 D=0.732 | 60.0°C
+2026-12-09 13:02:19,797 INFO agrosynth.train: kimg 1222.1 | 44.7 s/kimg | p=0.319 | G=1.969 D=0.747 | 61.0°C
+2026-12-09 13:05:31,119 INFO agrosynth.train: kimg 1226.1 | 48.2 s/kimg | p=0.319 | G=1.937 D=0.763 | 58.0°C
+2026-12-09 13:08:37,387 INFO agrosynth.train: kimg 1230.1 | 46.9 s/kimg | p=0.320 | G=1.909 D=0.779 | 60.0°C
+2026-12-09 13:11:42,539 INFO agrosynth.train: kimg 1234.0 | 46.6 s/kimg | p=0.321 | G=1.951 D=0.761 | 59.0°C
+2026-12-09 13:14:39,253 INFO agrosynth.train: kimg 1238.0 | 44.5 s/kimg | p=0.324 | G=1.943 D=0.738 | 61.0°C
+2026-12-09 13:17:45,127 INFO agrosynth.train: kimg 1242.0 | 46.8 s/kimg | p=0.325 | G=2.047 D=0.728 | 57.0°C
+2026-12-09 13:20:38,871 INFO agrosynth.train: kimg 1246.0 | 43.8 s/kimg | p=0.325 | G=1.943 D=0.766 | 61.0°C
+2026-12-09 13:23:37,043 INFO agrosynth.train: kimg 1249.9 | 44.9 s/kimg | p=0.325 | G=2.030 D=0.752 | 61.0°C
+2026-12-09 13:26:34,015 INFO agrosynth.train: kimg 1253.9 | 44.6 s/kimg | p=0.327 | G=1.898 D=0.773 | 61.0°C
+2026-12-09 13:26:34,759 INFO agrosynth.train: Checkpoint : ckpt-001253.pt
+2026-12-09 13:29:37,858 INFO agrosynth.train: kimg 1257.9 | 46.1 s/kimg | p=0.328 | G=1.937 D=0.761 | 56.0°C
+2026-12-09 13:32:39,944 INFO agrosynth.train: kimg 1261.8 | 45.9 s/kimg | p=0.328 | G=1.926 D=0.762 | 62.0°C
+2026-12-09 13:35:37,779 INFO agrosynth.train: kimg 1265.8 | 44.8 s/kimg | p=0.331 | G=1.975 D=0.738 | 58.0°C
+2026-12-09 13:38:30,479 INFO agrosynth.train: kimg 1269.8 | 43.5 s/kimg | p=0.329 | G=1.851 D=0.791 | 59.0°C
+2026-12-09 13:41:25,067 INFO agrosynth.train: kimg 1273.7 | 44.0 s/kimg | p=0.330 | G=1.983 D=0.747 | 60.0°C
+2026-12-09 13:44:35,325 INFO agrosynth.train: kimg 1277.7 | 47.9 s/kimg | p=0.331 | G=1.930 D=0.773 | 61.0°C
+2026-12-09 13:47:34,908 INFO agrosynth.train: kimg 1281.7 | 45.2 s/kimg | p=0.332 | G=1.949 D=0.765 | 62.0°C
+2026-12-09 13:50:34,998 INFO agrosynth.train: kimg 1285.6 | 45.4 s/kimg | p=0.331 | G=1.946 D=0.766 | 65.0°C
+2026-12-09 13:53:48,021 INFO agrosynth.train: kimg 1289.6 | 48.6 s/kimg | p=0.332 | G=1.938 D=0.748 | 65.0°C
+2026-12-09 13:56:51,287 INFO agrosynth.train: kimg 1293.6 | 46.2 s/kimg | p=0.334 | G=1.950 D=0.745 | 67.0°C
+2026-12-09 13:59:46,308 INFO agrosynth.train: kimg 1297.5 | 44.1 s/kimg | p=0.335 | G=1.978 D=0.735 | 67.0°C
+2026-12-09 14:02:39,364 INFO agrosynth.train: kimg 1301.5 | 43.6 s/kimg | p=0.335 | G=1.925 D=0.760 | 68.0°C
+<CONDA_ENV>\Lib\site-packages\torch\jit\_serialization.py:176: FutureWarning: `torch.jit.load` is deprecated. Please switch to `torch.export`.
+  warnings.warn(
+2026-12-09 14:02:59,691 INFO agrosynth.train: Éval 1301.5 kimg : KID=0.00685 FID=54.61 sonde=0.923 NN/val=0.933 div=0.912 (20s)
+2026-12-09 14:03:00,216 INFO agrosynth.train: Checkpoint : ckpt-001301.pt
+2026-12-09 21:33:54,562 WARNING agrosynth.train: MODE REPLI EXPLICITE (--allow-reference-fallback) : bascule homogène tout-en-ref (implémentation PyTorch de référence). Débit attendu : 85,23 kimg/h (batch_size=32, 64x64 px, FP16). Cause du repli : Plugins CUDA natifs introuvables dans le cache configuré : upfirdn2d / upfirdn2d_plugin (<LOCALAPPDATA>\torch_extensions\torch_extensions\Cache\py311_cu130\upfirdn2d_plugin\upfirdn2d_plugin.pyd) ; bias_act / bias_act_plugin (<LOCALAPPDATA>\torch_extensions\torch_extensions\Cache\py311_cu130\bias_act_plugin\bias_act_plugin.pyd)
+2026-12-09 21:34:14,559 INFO agrosynth.train: Reprise depuis ckpt-001301.pt (1301.5 kimg)
+<CONDA_ENV>\Lib\site-packages\torch\jit\_serialization.py:176: FutureWarning: `torch.jit.load` is deprecated. Please switch to `torch.export`.
+  warnings.warn(
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+I0000 00:00:1796852150.973361   32856 port.cc:153] oneDNN custom operations are on. You may see slightly different numerical results due to floating-point round-off errors from different computation orders. To turn them off, set the environment variable `TF_ENABLE_ONEDNN_OPTS=0`.
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+I0000 00:00:1796852217.309873   32856 port.cc:153] oneDNN custom operations are on. You may see slightly different numerical results due to floating-point round-off errors from different computation orders. To turn them off, set the environment variable `TF_ENABLE_ONEDNN_OPTS=0`.
+2026-12-09 21:37:04,691 INFO agrosynth.train: Entraînement de 1301504 à 2000000 images (mode ref)
+2026-12-09 21:40:46,788 INFO agrosynth.train: kimg 1305.5 | 56.0 s/kimg | p=0.336 | G=1.969 D=0.745 | 61.0°C
+2026-12-09 21:44:07,911 INFO agrosynth.train: kimg 1309.4 | 50.7 s/kimg | p=0.337 | G=1.964 D=0.749 | 66.0°C
+2026-12-09 21:47:28,006 INFO agrosynth.train: kimg 1313.4 | 50.4 s/kimg | p=0.338 | G=1.967 D=0.748 | 63.0°C
+2026-12-09 21:50:43,310 INFO agrosynth.train: kimg 1317.4 | 49.2 s/kimg | p=0.340 | G=2.013 D=0.731 | 65.0°C
+2026-12-09 21:54:01,339 INFO agrosynth.train: kimg 1321.3 | 49.9 s/kimg | p=0.340 | G=1.891 D=0.780 | 63.0°C
+2026-12-09 21:57:18,802 INFO agrosynth.train: kimg 1325.3 | 49.8 s/kimg | p=0.342 | G=1.961 D=0.743 | 61.0°C
+2026-12-09 22:00:37,851 INFO agrosynth.train: kimg 1329.3 | 50.2 s/kimg | p=0.344 | G=1.932 D=0.759 | 61.0°C
+2026-12-09 22:03:50,732 INFO agrosynth.train: kimg 1333.2 | 48.6 s/kimg | p=0.345 | G=1.916 D=0.765 | 62.0°C
+2026-12-09 22:07:13,811 INFO agrosynth.train: kimg 1337.2 | 51.2 s/kimg | p=0.344 | G=1.904 D=0.766 | 62.0°C
+2026-12-09 22:10:27,949 INFO agrosynth.train: kimg 1341.2 | 48.9 s/kimg | p=0.345 | G=1.937 D=0.756 | 62.0°C
+2026-12-09 22:13:47,154 INFO agrosynth.train: kimg 1345.2 | 50.2 s/kimg | p=0.346 | G=1.941 D=0.747 | 63.0°C
+2026-12-09 22:17:01,829 INFO agrosynth.train: kimg 1349.1 | 49.1 s/kimg | p=0.349 | G=1.937 D=0.759 | 62.0°C
+2026-12-09 22:20:21,767 INFO agrosynth.train: kimg 1353.1 | 50.4 s/kimg | p=0.350 | G=1.914 D=0.766 | 65.0°C
+2026-12-09 22:20:23,223 INFO agrosynth.train: Checkpoint : ckpt-001353.pt
+2026-12-09 22:23:45,648 INFO agrosynth.train: kimg 1357.1 | 51.0 s/kimg | p=0.350 | G=1.950 D=0.756 | 63.0°C
+2026-12-09 22:26:56,178 INFO agrosynth.train: kimg 1361.0 | 48.0 s/kimg | p=0.350 | G=1.920 D=0.766 | 64.0°C
+2026-12-09 22:30:10,533 INFO agrosynth.train: kimg 1365.0 | 49.0 s/kimg | p=0.353 | G=1.915 D=0.740 | 62.0°C
+2026-12-09 22:33:34,895 INFO agrosynth.train: kimg 1369.0 | 51.5 s/kimg | p=0.353 | G=1.928 D=0.767 | 62.0°C
+2026-12-09 22:36:58,737 INFO agrosynth.train: kimg 1372.9 | 51.4 s/kimg | p=0.354 | G=1.884 D=0.774 | 65.0°C
+2026-12-09 22:40:54,103 INFO agrosynth.train: kimg 1376.9 | 59.3 s/kimg | p=0.354 | G=1.862 D=0.766 | 62.0°C
+2026-12-09 22:44:38,698 INFO agrosynth.train: kimg 1380.9 | 56.6 s/kimg | p=0.355 | G=1.916 D=0.780 | 63.0°C
+2026-12-09 22:48:15,081 INFO agrosynth.train: kimg 1384.8 | 54.5 s/kimg | p=0.356 | G=1.947 D=0.738 | 62.0°C
+2026-12-09 22:51:37,530 INFO agrosynth.train: kimg 1388.8 | 51.0 s/kimg | p=0.358 | G=1.952 D=0.747 | 62.0°C
+2026-12-09 22:54:57,405 INFO agrosynth.train: kimg 1392.8 | 50.4 s/kimg | p=0.360 | G=1.958 D=0.750 | 65.0°C
+2026-12-09 22:58:10,321 INFO agrosynth.train: kimg 1396.7 | 48.6 s/kimg | p=0.360 | G=1.918 D=0.752 | 60.0°C
+2026-12-09 23:01:32,818 INFO agrosynth.train: kimg 1400.7 | 51.0 s/kimg | p=0.362 | G=1.867 D=0.767 | 65.0°C
+<CONDA_ENV>\Lib\site-packages\torch\jit\_serialization.py:176: FutureWarning: `torch.jit.load` is deprecated. Please switch to `torch.export`.
+  warnings.warn(
+2026-12-09 23:01:55,567 INFO agrosynth.train: Éval 1400.7 kimg : KID=0.00659 FID=53.79 sonde=0.907 NN/val=0.934 div=0.920 (22s)
+2026-12-09 23:01:56,121 INFO agrosynth.train: Checkpoint : ckpt-001400.pt
+2026-12-09 23:05:15,716 INFO agrosynth.train: kimg 1404.7 | 50.3 s/kimg | p=0.364 | G=1.910 D=0.768 | 61.0°C
+2026-12-09 23:08:32,844 INFO agrosynth.train: kimg 1408.6 | 49.7 s/kimg | p=0.365 | G=1.905 D=0.767 | 63.0°C
+2026-12-09 23:11:48,525 INFO agrosynth.train: kimg 1412.6 | 49.3 s/kimg | p=0.367 | G=1.916 D=0.757 | 61.0°C
+2026-12-09 23:14:59,255 INFO agrosynth.train: kimg 1416.6 | 48.1 s/kimg | p=0.369 | G=1.934 D=0.756 | 61.0°C
+2026-12-09 23:18:04,223 INFO agrosynth.train: kimg 1420.5 | 46.6 s/kimg | p=0.367 | G=1.878 D=0.782 | 60.0°C
+2026-12-09 23:21:24,688 INFO agrosynth.train: kimg 1424.5 | 50.5 s/kimg | p=0.367 | G=1.935 D=0.764 | 60.0°C
+2026-12-09 23:24:35,471 INFO agrosynth.train: kimg 1428.5 | 48.1 s/kimg | p=0.369 | G=1.917 D=0.762 | 63.0°C
+2026-12-09 23:27:48,716 INFO agrosynth.train: kimg 1432.4 | 48.7 s/kimg | p=0.369 | G=1.927 D=0.751 | 59.0°C
+2026-12-09 23:31:09,627 INFO agrosynth.train: kimg 1436.4 | 50.6 s/kimg | p=0.371 | G=1.955 D=0.744 | 63.0°C
+2026-12-09 23:34:35,395 INFO agrosynth.train: kimg 1440.4 | 51.8 s/kimg | p=0.371 | G=1.959 D=0.758 | 59.0°C
+2026-12-09 23:37:47,441 INFO agrosynth.train: kimg 1444.4 | 48.4 s/kimg | p=0.371 | G=1.877 D=0.768 | 60.0°C
+2026-12-09 23:41:00,735 INFO agrosynth.train: kimg 1448.3 | 48.7 s/kimg | p=0.370 | G=1.865 D=0.787 | 62.0°C
+2026-12-09 23:44:14,518 INFO agrosynth.train: kimg 1452.3 | 48.8 s/kimg | p=0.370 | G=1.888 D=0.766 | 60.0°C
+2026-12-09 23:44:15,345 INFO agrosynth.train: Checkpoint : ckpt-001452.pt
+2026-12-09 23:47:29,392 INFO agrosynth.train: kimg 1456.3 | 48.9 s/kimg | p=0.372 | G=1.895 D=0.785 | 59.0°C
+2026-12-09 23:50:41,395 INFO agrosynth.train: kimg 1460.2 | 48.4 s/kimg | p=0.372 | G=1.871 D=0.773 | 59.0°C
+2026-12-09 23:54:02,646 INFO agrosynth.train: kimg 1464.2 | 50.7 s/kimg | p=0.372 | G=1.936 D=0.754 | 64.0°C
+2026-12-09 23:57:03,683 INFO agrosynth.train: kimg 1468.2 | 45.6 s/kimg | p=0.375 | G=1.989 D=0.734 | 63.0°C
+2026-12-10 00:00:23,452 INFO agrosynth.train: kimg 1472.1 | 50.3 s/kimg | p=0.376 | G=1.954 D=0.758 | 61.0°C
+2026-12-10 00:03:36,937 INFO agrosynth.train: kimg 1476.1 | 48.7 s/kimg | p=0.375 | G=1.869 D=0.773 | 61.0°C
+2026-12-10 00:06:49,259 INFO agrosynth.train: kimg 1480.1 | 48.4 s/kimg | p=0.375 | G=1.905 D=0.747 | 63.0°C
+2026-12-10 00:10:01,995 INFO agrosynth.train: kimg 1484.0 | 48.5 s/kimg | p=0.375 | G=1.845 D=0.785 | 62.0°C
+2026-12-10 00:13:19,874 INFO agrosynth.train: kimg 1488.0 | 49.8 s/kimg | p=0.376 | G=1.926 D=0.759 | 61.0°C
+2026-12-10 00:16:28,310 INFO agrosynth.train: kimg 1492.0 | 47.5 s/kimg | p=0.376 | G=1.896 D=0.769 | 62.0°C
+2026-12-10 00:19:33,320 INFO agrosynth.train: kimg 1495.9 | 46.6 s/kimg | p=0.376 | G=1.849 D=0.786 | 61.0°C
+2026-12-10 00:22:50,909 INFO agrosynth.train: kimg 1499.9 | 49.8 s/kimg | p=0.376 | G=1.861 D=0.763 | 61.0°C
+2026-12-10 00:26:03,150 INFO agrosynth.train: kimg 1503.9 | 48.4 s/kimg | p=0.376 | G=1.911 D=0.757 | 58.0°C
+<CONDA_ENV>\Lib\site-packages\torch\jit\_serialization.py:176: FutureWarning: `torch.jit.load` is deprecated. Please switch to `torch.export`.
+  warnings.warn(
+2026-12-10 00:26:24,282 INFO agrosynth.train: Éval 1503.9 kimg : KID=0.00649 FID=52.97 sonde=0.926 NN/val=0.936 div=0.919 (21s)
+2026-12-10 00:26:24,825 INFO agrosynth.train: Checkpoint : ckpt-001503.pt
+2026-12-10 00:29:29,157 INFO agrosynth.train: kimg 1507.8 | 46.4 s/kimg | p=0.380 | G=1.947 D=0.734 | 60.0°C
+2026-12-10 00:32:43,982 INFO agrosynth.train: kimg 1511.8 | 49.1 s/kimg | p=0.378 | G=1.925 D=0.755 | 62.0°C
+2026-12-10 00:36:01,488 INFO agrosynth.train: kimg 1515.8 | 49.7 s/kimg | p=0.380 | G=1.918 D=0.755 | 62.0°C
+2026-12-10 00:39:17,357 INFO agrosynth.train: kimg 1519.7 | 49.3 s/kimg | p=0.381 | G=1.905 D=0.756 | 62.0°C
+2026-12-10 00:42:29,145 INFO agrosynth.train: kimg 1523.7 | 48.3 s/kimg | p=0.381 | G=1.843 D=0.768 | 61.0°C
+2026-12-10 00:45:49,752 INFO agrosynth.train: kimg 1527.7 | 50.5 s/kimg | p=0.382 | G=1.877 D=0.749 | 58.0°C
+2026-12-10 00:49:11,627 INFO agrosynth.train: kimg 1531.6 | 50.9 s/kimg | p=0.383 | G=1.899 D=0.763 | 61.0°C
+2026-12-10 00:52:16,560 INFO agrosynth.train: kimg 1535.6 | 46.6 s/kimg | p=0.381 | G=1.853 D=0.774 | 62.0°C
+2026-12-10 00:55:27,586 INFO agrosynth.train: kimg 1539.6 | 48.1 s/kimg | p=0.382 | G=1.950 D=0.749 | 62.0°C
+2026-12-10 00:58:32,147 INFO agrosynth.train: kimg 1543.6 | 46.5 s/kimg | p=0.382 | G=1.901 D=0.773 | 62.0°C
+2026-12-10 01:01:46,878 INFO agrosynth.train: kimg 1547.5 | 49.0 s/kimg | p=0.384 | G=1.920 D=0.734 | 58.0°C
+2026-12-10 01:04:54,082 INFO agrosynth.train: kimg 1551.5 | 47.2 s/kimg | p=0.387 | G=1.950 D=0.735 | 62.0°C
+2026-12-10 01:04:54,871 INFO agrosynth.train: Checkpoint : ckpt-001551.pt
+2026-12-10 01:07:59,588 INFO agrosynth.train: kimg 1555.5 | 46.5 s/kimg | p=0.386 | G=1.856 D=0.779 | 62.0°C
+2026-12-10 01:11:03,455 INFO agrosynth.train: kimg 1559.4 | 46.3 s/kimg | p=0.386 | G=1.868 D=0.759 | 59.0°C
+2026-12-10 01:14:22,461 INFO agrosynth.train: kimg 1563.4 | 50.1 s/kimg | p=0.386 | G=1.820 D=0.780 | 58.0°C
+2026-12-10 01:17:36,622 INFO agrosynth.train: kimg 1567.4 | 48.9 s/kimg | p=0.387 | G=1.930 D=0.755 | 61.0°C
+2026-12-10 01:20:34,158 INFO agrosynth.train: kimg 1571.3 | 44.7 s/kimg | p=0.390 | G=1.885 D=0.756 | 58.0°C
+2026-12-10 01:23:36,537 INFO agrosynth.train: kimg 1575.3 | 45.9 s/kimg | p=0.390 | G=1.920 D=0.739 | 59.0°C
+2026-12-10 01:26:57,586 INFO agrosynth.train: kimg 1579.3 | 50.6 s/kimg | p=0.391 | G=1.914 D=0.766 | 59.0°C
+2026-12-10 01:30:00,599 INFO agrosynth.train: kimg 1583.2 | 46.1 s/kimg | p=0.390 | G=1.871 D=0.770 | 56.0°C
+2026-12-10 01:33:02,611 INFO agrosynth.train: kimg 1587.2 | 45.8 s/kimg | p=0.392 | G=1.847 D=0.777 | 59.0°C
+2026-12-10 01:36:14,879 INFO agrosynth.train: kimg 1591.2 | 48.4 s/kimg | p=0.393 | G=1.834 D=0.781 | 62.0°C
+2026-12-10 01:39:37,666 INFO agrosynth.train: kimg 1595.1 | 51.1 s/kimg | p=0.396 | G=1.855 D=0.759 | 57.0°C
+2026-12-10 01:42:53,034 INFO agrosynth.train: kimg 1599.1 | 49.2 s/kimg | p=0.395 | G=1.885 D=0.750 | 58.0°C
+2026-12-10 01:45:52,943 INFO agrosynth.train: kimg 1603.1 | 45.3 s/kimg | p=0.398 | G=1.909 D=0.766 | 62.0°C
+<CONDA_ENV>\Lib\site-packages\torch\jit\_serialization.py:176: FutureWarning: `torch.jit.load` is deprecated. Please switch to `torch.export`.
+  warnings.warn(
+2026-12-10 01:46:14,172 INFO agrosynth.train: Éval 1603.1 kimg : KID=0.00626 FID=53.36 sonde=0.915 NN/val=0.953 div=0.937 (21s)
+2026-12-10 01:46:14,717 INFO agrosynth.train: Checkpoint : ckpt-001603.pt
+2026-12-10 01:49:24,112 INFO agrosynth.train: kimg 1607.0 | 47.7 s/kimg | p=0.398 | G=1.874 D=0.753 | 58.0°C
+2026-12-10 01:52:29,814 INFO agrosynth.train: kimg 1611.0 | 46.8 s/kimg | p=0.400 | G=1.857 D=0.767 | 62.0°C
+2026-12-10 01:55:32,263 INFO agrosynth.train: kimg 1615.0 | 46.0 s/kimg | p=0.399 | G=1.819 D=0.784 | 57.0°C
+2026-12-10 01:58:37,562 INFO agrosynth.train: kimg 1618.9 | 46.7 s/kimg | p=0.400 | G=1.909 D=0.756 | 61.0°C
+2026-12-10 02:01:45,017 INFO agrosynth.train: kimg 1622.9 | 47.2 s/kimg | p=0.399 | G=1.915 D=0.742 | 61.0°C
+2026-12-10 02:04:55,995 INFO agrosynth.train: kimg 1626.9 | 48.1 s/kimg | p=0.397 | G=1.846 D=0.773 | 62.0°C
+2026-12-10 02:08:11,779 INFO agrosynth.train: kimg 1630.8 | 49.3 s/kimg | p=0.398 | G=1.951 D=0.739 | 58.0°C
+2026-12-10 02:11:20,457 INFO agrosynth.train: kimg 1634.8 | 47.5 s/kimg | p=0.400 | G=1.891 D=0.740 | 62.0°C
+2026-12-10 02:14:24,767 INFO agrosynth.train: kimg 1638.8 | 46.4 s/kimg | p=0.402 | G=1.908 D=0.751 | 58.0°C
+2026-12-10 02:17:20,126 INFO agrosynth.train: kimg 1642.8 | 44.2 s/kimg | p=0.404 | G=1.908 D=0.736 | 61.0°C
+2026-12-10 02:20:25,118 INFO agrosynth.train: kimg 1646.7 | 46.6 s/kimg | p=0.405 | G=1.809 D=0.786 | 62.0°C
+2026-12-10 02:23:39,473 INFO agrosynth.train: kimg 1650.7 | 49.0 s/kimg | p=0.407 | G=1.894 D=0.746 | 60.0°C
+2026-12-10 02:23:40,260 INFO agrosynth.train: Checkpoint : ckpt-001650.pt
+2026-12-10 02:26:53,182 INFO agrosynth.train: kimg 1654.7 | 48.6 s/kimg | p=0.407 | G=1.859 D=0.779 | 61.0°C
+2026-12-10 02:30:17,655 INFO agrosynth.train: kimg 1658.6 | 51.5 s/kimg | p=0.407 | G=1.827 D=0.777 | 61.0°C
+2026-12-10 02:33:32,975 INFO agrosynth.train: kimg 1662.6 | 49.2 s/kimg | p=0.410 | G=1.905 D=0.740 | 55.0°C
+2026-12-10 02:36:35,784 INFO agrosynth.train: kimg 1666.6 | 46.0 s/kimg | p=0.408 | G=1.854 D=0.775 | 59.0°C
+2026-12-10 02:39:37,572 INFO agrosynth.train: kimg 1670.5 | 45.8 s/kimg | p=0.410 | G=2.002 D=0.736 | 61.0°C
+2026-12-10 02:42:55,111 INFO agrosynth.train: kimg 1674.5 | 49.8 s/kimg | p=0.409 | G=1.844 D=0.770 | 61.0°C
+2026-12-10 02:46:00,574 INFO agrosynth.train: kimg 1678.5 | 46.7 s/kimg | p=0.409 | G=1.864 D=0.777 | 55.0°C
+2026-12-10 02:49:02,925 INFO agrosynth.train: kimg 1682.4 | 45.9 s/kimg | p=0.410 | G=1.919 D=0.747 | 62.0°C
+2026-12-10 02:52:12,256 INFO agrosynth.train: kimg 1686.4 | 47.7 s/kimg | p=0.413 | G=1.943 D=0.729 | 62.0°C
+2026-12-10 02:55:21,197 INFO agrosynth.train: kimg 1690.4 | 47.6 s/kimg | p=0.414 | G=1.964 D=0.742 | 61.0°C
+2026-12-10 02:58:40,701 INFO agrosynth.train: kimg 1694.3 | 50.3 s/kimg | p=0.415 | G=1.849 D=0.769 | 60.0°C
+2026-12-10 03:01:48,588 INFO agrosynth.train: kimg 1698.3 | 47.3 s/kimg | p=0.418 | G=1.879 D=0.750 | 57.0°C
+2026-12-10 03:04:46,499 INFO agrosynth.train: kimg 1702.3 | 44.8 s/kimg | p=0.421 | G=1.944 D=0.737 | 60.0°C
+<CONDA_ENV>\Lib\site-packages\torch\jit\_serialization.py:176: FutureWarning: `torch.jit.load` is deprecated. Please switch to `torch.export`.
+  warnings.warn(
+2026-12-10 03:05:07,418 INFO agrosynth.train: Éval 1702.3 kimg : KID=0.00580 FID=52.28 sonde=0.912 NN/val=0.939 div=0.916 (21s)
+2026-12-10 03:05:07,947 INFO agrosynth.train: Checkpoint : ckpt-001702.pt
+2026-12-10 03:08:16,337 INFO agrosynth.train: kimg 1706.2 | 47.4 s/kimg | p=0.423 | G=1.820 D=0.768 | 62.0°C
+2026-12-10 03:11:38,213 INFO agrosynth.train: kimg 1710.2 | 50.8 s/kimg | p=0.426 | G=1.857 D=0.745 | 57.0°C
+2026-12-10 03:14:46,714 INFO agrosynth.train: kimg 1714.2 | 47.5 s/kimg | p=0.424 | G=1.816 D=0.777 | 57.0°C
+2026-12-10 03:17:54,336 INFO agrosynth.train: kimg 1718.1 | 47.2 s/kimg | p=0.425 | G=1.808 D=0.766 | 58.0°C
+2026-12-10 03:21:00,541 INFO agrosynth.train: kimg 1722.1 | 46.9 s/kimg | p=0.426 | G=1.812 D=0.762 | 61.0°C
+2026-12-10 03:24:16,334 INFO agrosynth.train: kimg 1726.1 | 49.3 s/kimg | p=0.427 | G=1.836 D=0.771 | 61.0°C
+2026-12-10 03:27:27,509 INFO agrosynth.train: kimg 1730.0 | 48.2 s/kimg | p=0.430 | G=1.871 D=0.750 | 60.0°C
+2026-12-10 03:30:32,050 INFO agrosynth.train: kimg 1734.0 | 46.5 s/kimg | p=0.429 | G=1.844 D=0.789 | 61.0°C
+2026-12-10 03:33:36,773 INFO agrosynth.train: kimg 1738.0 | 46.5 s/kimg | p=0.430 | G=1.849 D=0.771 | 57.0°C
+2026-12-10 03:36:51,381 INFO agrosynth.train: kimg 1742.0 | 49.0 s/kimg | p=0.429 | G=1.789 D=0.793 | 61.0°C
+2026-12-10 03:39:48,688 INFO agrosynth.train: kimg 1745.9 | 44.7 s/kimg | p=0.430 | G=1.826 D=0.776 | 59.0°C
+2026-12-10 03:43:02,276 INFO agrosynth.train: kimg 1749.9 | 48.8 s/kimg | p=0.430 | G=1.829 D=0.781 | 57.0°C
+2026-12-10 03:46:13,386 INFO agrosynth.train: kimg 1753.9 | 48.1 s/kimg | p=0.430 | G=1.816 D=0.776 | 55.0°C
+2026-12-10 03:46:14,152 INFO agrosynth.train: Checkpoint : ckpt-001753.pt
+2026-12-10 03:49:14,764 INFO agrosynth.train: kimg 1757.8 | 45.5 s/kimg | p=0.432 | G=1.889 D=0.765 | 60.0°C
+2026-12-10 03:52:19,118 INFO agrosynth.train: kimg 1761.8 | 46.4 s/kimg | p=0.434 | G=1.847 D=0.772 | 60.0°C
+2026-12-10 03:55:17,445 INFO agrosynth.train: kimg 1765.8 | 44.9 s/kimg | p=0.436 | G=1.894 D=0.755 | 55.0°C
+2026-12-10 03:58:27,165 INFO agrosynth.train: kimg 1769.7 | 47.8 s/kimg | p=0.435 | G=1.813 D=0.790 | 60.0°C
+2026-12-10 04:01:41,152 INFO agrosynth.train: kimg 1773.7 | 48.9 s/kimg | p=0.435 | G=1.828 D=0.778 | 59.0°C
+2026-12-10 04:04:54,468 INFO agrosynth.train: kimg 1777.7 | 48.7 s/kimg | p=0.438 | G=1.876 D=0.749 | 57.0°C
+2026-12-10 04:08:02,455 INFO agrosynth.train: kimg 1781.6 | 47.3 s/kimg | p=0.438 | G=1.822 D=0.767 | 57.0°C
+2026-12-10 04:11:16,756 INFO agrosynth.train: kimg 1785.6 | 48.9 s/kimg | p=0.437 | G=1.825 D=0.779 | 60.0°C
+2026-12-10 04:14:28,271 INFO agrosynth.train: kimg 1789.6 | 48.2 s/kimg | p=0.439 | G=1.867 D=0.769 | 60.0°C
+2026-12-10 04:17:38,589 INFO agrosynth.train: kimg 1793.5 | 47.9 s/kimg | p=0.441 | G=1.821 D=0.776 | 60.0°C
+2026-12-10 04:20:44,320 INFO agrosynth.train: kimg 1797.5 | 46.8 s/kimg | p=0.442 | G=1.865 D=0.769 | 59.0°C
+2026-12-10 04:23:44,514 INFO agrosynth.train: kimg 1801.5 | 45.4 s/kimg | p=0.442 | G=1.831 D=0.794 | 57.0°C
+<CONDA_ENV>\Lib\site-packages\torch\jit\_serialization.py:176: FutureWarning: `torch.jit.load` is deprecated. Please switch to `torch.export`.
+  warnings.warn(
+2026-12-10 04:24:05,314 INFO agrosynth.train: Éval 1801.5 kimg : KID=0.00605 FID=53.76 sonde=0.929 NN/val=0.922 div=0.910 (21s)
+2026-12-10 04:24:05,859 INFO agrosynth.train: Checkpoint : ckpt-001801.pt
+2026-12-10 04:27:13,569 INFO agrosynth.train: kimg 1805.4 | 47.3 s/kimg | p=0.440 | G=1.824 D=0.788 | 57.0°C
+2026-12-10 04:30:23,824 INFO agrosynth.train: kimg 1809.4 | 47.9 s/kimg | p=0.441 | G=1.860 D=0.759 | 61.0°C
+2026-12-10 04:33:23,007 INFO agrosynth.train: kimg 1813.4 | 45.1 s/kimg | p=0.444 | G=1.828 D=0.759 | 56.0°C
+2026-12-10 04:36:34,428 INFO agrosynth.train: kimg 1817.3 | 48.2 s/kimg | p=0.443 | G=1.767 D=0.801 | 59.0°C
+2026-12-10 04:39:47,739 INFO agrosynth.train: kimg 1821.3 | 48.7 s/kimg | p=0.444 | G=1.893 D=0.770 | 58.0°C
+2026-12-10 04:42:52,833 INFO agrosynth.train: kimg 1825.3 | 46.6 s/kimg | p=0.445 | G=1.836 D=0.773 | 61.0°C
+2026-12-10 04:45:53,949 INFO agrosynth.train: kimg 1829.2 | 45.6 s/kimg | p=0.444 | G=1.848 D=0.763 | 60.0°C
+2026-12-10 04:48:52,568 INFO agrosynth.train: kimg 1833.2 | 45.0 s/kimg | p=0.444 | G=1.877 D=0.762 | 58.0°C
+2026-12-10 04:51:55,934 INFO agrosynth.train: kimg 1837.2 | 46.2 s/kimg | p=0.447 | G=1.906 D=0.751 | 60.0°C
+2026-12-10 04:55:07,955 INFO agrosynth.train: kimg 1841.2 | 48.4 s/kimg | p=0.448 | G=1.904 D=0.746 | 60.0°C
+2026-12-10 04:58:07,155 INFO agrosynth.train: kimg 1845.1 | 45.1 s/kimg | p=0.450 | G=1.848 D=0.751 | 57.0°C
+2026-12-10 05:01:19,933 INFO agrosynth.train: kimg 1849.1 | 48.6 s/kimg | p=0.452 | G=1.784 D=0.782 | 59.0°C
+2026-12-10 05:04:20,509 INFO agrosynth.train: kimg 1853.1 | 45.5 s/kimg | p=0.451 | G=1.851 D=0.763 | 59.0°C
+2026-12-10 05:04:21,307 INFO agrosynth.train: Checkpoint : ckpt-001853.pt
+2026-12-10 05:07:17,231 INFO agrosynth.train: kimg 1857.0 | 44.3 s/kimg | p=0.452 | G=1.802 D=0.778 | 58.0°C
+2026-12-10 05:10:25,566 INFO agrosynth.train: kimg 1861.0 | 47.4 s/kimg | p=0.452 | G=1.860 D=0.746 | 59.0°C
+2026-12-10 05:13:35,022 INFO agrosynth.train: kimg 1865.0 | 47.7 s/kimg | p=0.453 | G=1.790 D=0.771 | 59.0°C
+2026-12-10 05:16:43,364 INFO agrosynth.train: kimg 1868.9 | 47.4 s/kimg | p=0.453 | G=1.820 D=0.765 | 60.0°C
+2026-12-10 05:19:44,460 INFO agrosynth.train: kimg 1872.9 | 45.6 s/kimg | p=0.452 | G=1.726 D=0.797 | 60.0°C
+2026-12-10 05:22:52,783 INFO agrosynth.train: kimg 1876.9 | 47.4 s/kimg | p=0.451 | G=1.794 D=0.770 | 56.0°C
+2026-12-10 05:25:51,379 INFO agrosynth.train: kimg 1880.8 | 45.0 s/kimg | p=0.451 | G=1.870 D=0.786 | 57.0°C
+2026-12-10 05:29:04,865 INFO agrosynth.train: kimg 1884.8 | 48.7 s/kimg | p=0.451 | G=1.852 D=0.747 | 56.0°C
+2026-12-10 05:32:06,106 INFO agrosynth.train: kimg 1888.8 | 45.7 s/kimg | p=0.452 | G=1.838 D=0.770 | 61.0°C
+2026-12-10 05:35:22,287 INFO agrosynth.train: kimg 1892.7 | 49.4 s/kimg | p=0.454 | G=1.774 D=0.779 | 56.0°C
+2026-12-10 05:38:24,200 INFO agrosynth.train: kimg 1896.7 | 45.8 s/kimg | p=0.456 | G=1.827 D=0.772 | 60.0°C
+2026-12-10 05:41:27,998 INFO agrosynth.train: kimg 1900.7 | 46.3 s/kimg | p=0.457 | G=1.893 D=0.749 | 54.0°C
+<CONDA_ENV>\Lib\site-packages\torch\jit\_serialization.py:176: FutureWarning: `torch.jit.load` is deprecated. Please switch to `torch.export`.
+  warnings.warn(
+2026-12-10 05:41:48,213 INFO agrosynth.train: Éval 1900.7 kimg : KID=0.00518 FID=51.01 sonde=0.910 NN/val=0.928 div=0.908 (20s)
+2026-12-10 05:41:48,753 INFO agrosynth.train: Checkpoint : ckpt-001900.pt
+2026-12-10 05:44:50,169 INFO agrosynth.train: kimg 1904.6 | 45.7 s/kimg | p=0.456 | G=1.840 D=0.771 | 60.0°C
+2026-12-10 05:47:44,276 INFO agrosynth.train: kimg 1908.6 | 43.9 s/kimg | p=0.456 | G=1.774 D=0.785 | 59.0°C
+2026-12-10 05:50:43,570 INFO agrosynth.train: kimg 1912.6 | 45.2 s/kimg | p=0.458 | G=1.855 D=0.777 | 57.0°C
+2026-12-10 05:53:53,939 INFO agrosynth.train: kimg 1916.5 | 48.0 s/kimg | p=0.459 | G=1.792 D=0.776 | 56.0°C
+2026-12-10 05:56:58,211 INFO agrosynth.train: kimg 1920.5 | 46.4 s/kimg | p=0.462 | G=1.817 D=0.753 | 60.0°C
+2026-12-10 06:00:12,011 INFO agrosynth.train: kimg 1924.5 | 48.8 s/kimg | p=0.462 | G=1.786 D=0.793 | 57.0°C
+2026-12-10 06:03:20,158 INFO agrosynth.train: kimg 1928.4 | 47.4 s/kimg | p=0.462 | G=1.837 D=0.763 | 60.0°C
+2026-12-10 06:06:35,530 INFO agrosynth.train: kimg 1932.4 | 49.2 s/kimg | p=0.463 | G=1.798 D=0.788 | 55.0°C
+2026-12-10 06:09:41,081 INFO agrosynth.train: kimg 1936.4 | 46.7 s/kimg | p=0.464 | G=1.876 D=0.750 | 57.0°C
+2026-12-10 06:12:54,227 INFO agrosynth.train: kimg 1940.4 | 48.7 s/kimg | p=0.465 | G=1.867 D=0.753 | 60.0°C
+2026-12-10 06:15:52,995 INFO agrosynth.train: kimg 1944.3 | 45.0 s/kimg | p=0.469 | G=1.866 D=0.764 | 57.0°C
+2026-12-10 06:18:47,154 INFO agrosynth.train: kimg 1948.3 | 43.9 s/kimg | p=0.471 | G=1.822 D=0.772 | 54.0°C
+2026-12-10 06:21:40,094 INFO agrosynth.train: kimg 1952.3 | 43.6 s/kimg | p=0.469 | G=1.780 D=0.783 | 57.0°C
+2026-12-10 06:21:40,880 INFO agrosynth.train: Checkpoint : ckpt-001952.pt
+2026-12-10 06:24:38,727 INFO agrosynth.train: kimg 1956.2 | 44.8 s/kimg | p=0.470 | G=1.784 D=0.764 | 58.0°C
+2026-12-10 06:27:39,336 INFO agrosynth.train: kimg 1960.2 | 45.5 s/kimg | p=0.470 | G=1.843 D=0.769 | 60.0°C
+2026-12-10 06:30:40,896 INFO agrosynth.train: kimg 1964.2 | 45.7 s/kimg | p=0.471 | G=1.826 D=0.759 | 58.0°C
+2026-12-10 06:33:35,698 INFO agrosynth.train: kimg 1968.1 | 44.0 s/kimg | p=0.472 | G=1.839 D=0.753 | 57.0°C
+2026-12-10 06:36:40,406 INFO agrosynth.train: kimg 1972.1 | 46.5 s/kimg | p=0.474 | G=1.816 D=0.762 | 59.0°C
+2026-12-10 06:39:49,625 INFO agrosynth.train: kimg 1976.1 | 47.7 s/kimg | p=0.475 | G=1.824 D=0.765 | 57.0°C
+2026-12-10 06:42:54,776 INFO agrosynth.train: kimg 1980.0 | 46.6 s/kimg | p=0.473 | G=1.795 D=0.783 | 55.0°C
+2026-12-10 06:46:00,715 INFO agrosynth.train: kimg 1984.0 | 46.8 s/kimg | p=0.476 | G=1.806 D=0.762 | 57.0°C
+2026-12-10 06:49:15,683 INFO agrosynth.train: kimg 1988.0 | 49.1 s/kimg | p=0.478 | G=1.845 D=0.762 | 56.0°C
+2026-12-10 06:52:27,366 INFO agrosynth.train: kimg 1991.9 | 48.3 s/kimg | p=0.479 | G=1.789 D=0.778 | 55.0°C
+2026-12-10 06:55:36,990 INFO agrosynth.train: kimg 1995.9 | 47.8 s/kimg | p=0.480 | G=1.786 D=0.772 | 59.0°C
+2026-12-10 06:58:38,310 INFO agrosynth.train: kimg 1999.9 | 45.7 s/kimg | p=0.481 | G=1.793 D=0.776 | 56.0°C
+2026-12-10 06:58:45,233 INFO agrosynth.train: kimg 2000.0 | 53.3 s/kimg | p=0.481 | G=1.653 D=0.788 | 55.0°C
+<CONDA_ENV>\Lib\site-packages\torch\jit\_serialization.py:176: FutureWarning: `torch.jit.load` is deprecated. Please switch to `torch.export`.
+  warnings.warn(
+2026-12-10 06:59:06,152 INFO agrosynth.train: Éval 2000.0 kimg : KID=0.00537 FID=51.55 sonde=0.935 NN/val=0.927 div=0.922 (21s)
+2026-12-10 06:59:06,715 INFO agrosynth.train: Checkpoint : ckpt-002000.pt
+2026-12-10 06:59:06,722 INFO agrosynth.train: Fin : plafond total_kimg atteint

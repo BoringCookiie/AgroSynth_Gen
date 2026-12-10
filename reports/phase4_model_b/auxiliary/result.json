@@ -1,0 +1,6 @@
+{
+  "best_epoch": 19,
+  "val_f1_macro": 0.8773827840542723,
+  "val_ce": 0.3516695185874899,
+  "train_csv_sha256": "d6516d16115c5a153cbc3b77538e4aeaf0087ebd7be38561682699e3ba75a6f2"
+}

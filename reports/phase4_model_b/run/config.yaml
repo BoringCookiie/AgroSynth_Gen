@@ -1,0 +1,65 @@
+run_name: model_b_cls_seed42
+mode: ref
+auxiliary:
+  checkpoint: experiments/auxiliary_cls_seed42/best.pt
+  lambda_cls: 0.1
+data:
+  train_split: data/splits/v2/train_reduced.csv
+  val_split: data/splits/v2/val.csv
+  train_zip: data/processed/gan_train_reduced_64_v2.zip
+  resolution: 64
+  classes:
+  - healthy
+  - early_blight
+  - late_blight
+  - septoria_leaf_spot
+  - tylcv
+model:
+  z_dim: 512
+  w_dim: 512
+  mapping_layers: 2
+  channel_base: 16384
+  channel_max: 512
+  num_fp16_res: 4
+  conv_clamp: 256
+  mbstd_group_size: 4
+training:
+  seed: 42
+  batch_size: 32
+  lr: 0.0025
+  beta2: 0.99
+  eps: 1.0e-08
+  r1_gamma: 0.0256
+  pl_weight: 2
+  g_reg_interval: 4
+  d_reg_interval: 16
+  ema_kimg: 10
+  ema_rampup: 0.05
+  mirror: false
+  ada_target: 0.6
+  ada_interval: 4
+  ada_kimg: 500
+  augpipe: bgc
+  calibration_kimg: 400
+  total_kimg: 2000
+  kimg_per_tick: 4
+  checkpoint_kimg: 50
+  checkpoint_minutes: 50
+  eval_kimg: 100
+sampling:
+  seed: 42
+  grid_cols: 8
+evaluation:
+  gen_per_class: 480
+  kid_subsets: 100
+  kid_subset_size: 200
+  lpips_per_class: 100
+  early_stop:
+    patience_evals: 3
+    ada_p_saturation: 0.85
+    diversity_drop: 0.2
+    nn_ratio_min: 0.5
+metric_nets_url: https://nvlabs-fi-cdn.nvidia.com/stylegan2-ada-pytorch/pretrained/metrics/
+metric_nets:
+  inception-2015-12-05.pt: f58cb9b6ec323ed63459aa4fb441fe750cfe39fafad6da5cb504a16f19e958f4
+  vgg16.pt: b437eb095feaeb0b83eb3fa11200ebca4548ee39a07fb944a417ddc516cc07c3
